@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>歯の未来年齢診断 — BlueTeeth® Project</title>
+  <meta name="description" content="あなたの歯は100歳まで残る？13の質問で歯の未来年齢を診断します。"/>
+  <style>
+    :root{
+      --bg:#f4f7ff;
+      --white:#fff;
+      --text:#0f1623;
+      --muted:#5c6880;
+      --line:rgba(0,0,0,0.07);
+      --brand:#0a1f5c;
+      --accent:#0064d0;
+      --shadow:0 8px 40px rgba(0,0,0,0.09);
+      --shadow-lg:0 20px 64px rgba(0,0,0,0.13);
+      --r:20px;
+      --c-green:#059669;
+      --c-teal:#0891b2;
+      --c-amber:#d97706;
+      --c-red:#dc2626;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;
+      background:var(--bg);color:var(--text);
+      min-height:100svh;display:flex;flex-direction:column;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none}
+
+    /* ── SCREENS ── */
+    .screen{
+      display:none;flex-direction:column;
+      align-items:center;justify-content:center;
+      min-height:100svh;padding:40px 20px 48px;
+    }
+    .screen.active{display:flex;animation:fadeUp .45s ease}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+    /* ── PROGRESS ── */
+    .prog-wrap{position:fixed;top:0;left:0;right:0;z-index:50;height:4px;background:rgba(0,0,0,0.06)}
+    .prog-bar{height:100%;background:var(--accent);transition:width .5s cubic-bezier(.4,0,.2,1)}
+    .q-counter{
+      position:fixed;top:12px;right:16px;z-index:51;
+      font-size:12px;font-weight:700;color:var(--muted);
+      background:var(--white);padding:5px 13px;border-radius:999px;
+      border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,0.07);
+      display:none;
+    }
+    .q-counter.show{display:block}
+
+    /* ── INTRO ── */
+    .intro-logo{font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+    .intro-title{
+      font-size:clamp(38px,7.5vw,76px);font-weight:800;
+      letter-spacing:-0.04em;line-height:1.04;text-align:center;
+      max-width:700px;margin-bottom:18px;
+    }
+    .intro-title span{
+      background:linear-gradient(135deg,#003cb0,#0099ff 60%,#44c8ff);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .intro-sub{font-size:clamp(15px,2vw,18px);color:var(--muted);text-align:center;max-width:500px;line-height:1.72;margin-bottom:36px}
+    .intro-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+    .chip{font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;background:var(--white);border:1px solid var(--line);color:var(--muted)}
+    .start-btn{
+      height:60px;padding:0 52px;border-radius:999px;
+      background:var(--accent);color:#fff;
+      font-size:17px;font-weight:700;border:none;cursor:pointer;
+      box-shadow:0 8px 32px rgba(0,100,208,0.3);
+      transition:transform .2s,box-shadow .2s;
+    }
+    .start-btn:hover{transform:scale(1.04);box-shadow:0 12px 40px rgba(0,100,208,0.4)}
+    .intro-note{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
+
+    /* ── QUESTION ── */
+    .q-screen{justify-content:flex-start;padding-top:80px}
+    .q-card{
+      width:100%;max-width:700px;
+      background:var(--white);border-radius:28px;
+      border:1px solid var(--line);box-shadow:var(--shadow-lg);
+      padding:44px 42px 38px;
+    }
+    .q-cat{
+      font-size:11px;font-weight:700;letter-spacing:0.16em;
+      text-transform:uppercase;margin-bottom:12px;
+      display:flex;align-items:center;gap:7px;
+    }
+    .q-cat-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+    .q-text{font-size:clamp(19px,3.2vw,26px);font-weight:800;letter-spacing:-0.03em;line-height:1.25;margin-bottom:32px}
+    .q-opts{display:grid;gap:10px}
+    .q-opt{
+      padding:17px 20px;border-radius:14px;
+      border:1.5px solid var(--line);background:var(--bg);
+      font-size:15px;font-weight:600;color:var(--text);text-align:left;
+      cursor:pointer;display:flex;align-items:center;gap:12px;
+      transition:border-color .18s,background .18s,transform .15s;
+    }
+    .q-opt:hover{border-color:var(--accent);background:#eef5ff;transform:translateX(4px)}
+    .q-opt.selected{border-color:var(--accent);background:var(--accent);color:#fff;transform:translateX(4px)}
+    .q-dot{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;flex-shrink:0;display:grid;place-items:center;font-size:11px}
+    .q-opt.selected .q-dot::after{content:"✓";font-weight:900}
+    .q-back{margin-top:18px;font-size:13px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px}
+    .q-back:hover{color:var(--text)}
+
+    /* ── LOADING ── */
+    .load-screen{text-align:center;gap:0}
+    .load-ring{
+      width:72px;height:72px;border-radius:50%;
+      border:4px solid var(--line);border-top-color:var(--accent);
+      animation:spin 1s linear infinite;margin-bottom:20px;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .load-screen p{font-size:16px;font-weight:700;color:var(--muted)}
+    .load-screen small{font-size:13px;color:var(--muted);margin-top:6px}
+
+    /* ── RESULT ── */
+    .result-screen{background:linear-gradient(180deg,#eef4ff,#f4f8ff);justify-content:flex-start;padding-top:60px}
+    .res-card{
+      width:100%;max-width:760px;
+      background:var(--white);border-radius:32px;
+      border:1px solid var(--line);box-shadow:var(--shadow-lg);
+      overflow:hidden;
+    }
+
+    /* header */
+    .res-header{padding:44px 44px 36px;text-align:center;border-bottom:1px solid var(--line)}
+    .res-eyebrow{font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+    .res-main-title{font-size:clamp(20px,3.5vw,28px);font-weight:800;letter-spacing:-0.03em;line-height:1.2;margin-bottom:32px}
+
+    /* gauge */
+    .gauge-wrap{position:relative;width:220px;height:122px;margin:0 auto 24px}
+    .g-svg{width:100%;height:100%}
+    .g-bg{stroke:#eef0f6;stroke-width:18;fill:none}
+    .g-fill{stroke-width:18;fill:none;stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)}
+    .gauge-num{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+    .g-age{font-size:54px;font-weight:800;letter-spacing:-0.05em;line-height:1}
+    .g-unit{font-size:13px;color:var(--muted);margin-top:3px}
+
+    .res-tagline{font-size:17px;font-weight:700;letter-spacing:-0.01em;margin-bottom:6px}
+    .res-sub{font-size:14px;color:var(--muted);max-width:500px;margin:0 auto;line-height:1.72}
+
+    /* category scores */
+    .res-cats{padding:36px 44px;border-bottom:1px solid var(--line)}
+    .res-cats-title{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:0.06em;margin-bottom:20px}
+    .cat-row{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:14px;margin-bottom:14px}
+    .cat-row:last-child{margin-bottom:0}
+    .cat-icon{font-size:18px;line-height:1}
+    .cat-bar-wrap{background:var(--bg);border-radius:999px;height:10px;overflow:hidden}
+    .cat-bar{height:100%;border-radius:999px;transition:width 1.2s cubic-bezier(.4,0,.2,1);width:0}
+    .cat-info{display:flex;flex-direction:column;gap:4px}
+    .cat-name-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+    .cat-name{font-size:13px;font-weight:700}
+    .cat-badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+
+    /* max risk */
+    .res-risk{padding:32px 44px;border-bottom:1px solid var(--line)}
+    .risk-box{border-radius:18px;padding:24px 22px}
+    .risk-label{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+    .risk-box h3{font-size:19px;font-weight:800;letter-spacing:-0.02em;margin-bottom:8px}
+    .risk-box p{font-size:14px;line-height:1.72}
+
+    /* recs */
+    .res-recs{padding:32px 44px;border-bottom:1px solid var(--line)}
+    .recs-title{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:0.06em;margin-bottom:18px}
+    .rec-list{display:grid;gap:12px}
+    .rec-item{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+    .rec-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+    .rec-body h4{font-size:14px;font-weight:700;margin-bottom:4px}
+    .rec-body p{font-size:13px;color:var(--muted);line-height:1.65}
+
+    /* cta */
+    .res-cta{padding:32px 44px;text-align:center}
+    .cta-note{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.65}
+    .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+    .btn-primary{height:52px;padding:0 34px;border-radius:999px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(0,100,208,0.26);transition:transform .2s,box-shadow .2s}
+    .btn-primary:hover{transform:scale(1.03);box-shadow:0 10px 32px rgba(0,100,208,0.36)}
+    .btn-ghost{height:52px;padding:0 28px;border-radius:999px;background:transparent;color:var(--accent);font-size:15px;font-weight:700;border:1.5px solid rgba(0,100,208,0.3);cursor:pointer;transition:background .2s}
+    .btn-ghost:hover{background:rgba(0,100,208,0.05)}
+    .retry-link{font-size:13px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:inherit}
+    .retry-link:hover{color:var(--text)}
+
+    @media(max-width:640px){
+      .q-card{padding:28px 22px 24px}
+      .res-header,.res-cats,.res-risk,.res-recs,.res-cta{padding-left:24px;padding-right:24px}
+      .cat-row{grid-template-columns:22px 1fr}
+      .cat-badge{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<div class="prog-wrap" id="prog-wrap" style="display:none"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+<div class="q-counter" id="q-counter"></div>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <p class="intro-logo">BlueTeeth® Project</p>
+  <p style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:var(--muted);margin-bottom:16px">歯の価値文化をつくる社会運動型ブランド</p>
+  <h1 class="intro-title">あなたの歯は<br><span>100歳まで残る？</span></h1>
+  <p class="intro-sub">13の質問に答えるだけで、あなたの「歯の未来年齢」を診断します。どこにリスクがあるかが分かります。</p>
+  <div class="intro-chips">
+    <span class="chip">🕐 約2〜3分</span>
+    <span class="chip">🔒 登録不要・無料</span>
+    <span class="chip">📊 カテゴリ別診断</span>
+  </div>
+  <button class="start-btn" onclick="startQuiz()">診断スタート →</button>
+  <p class="intro-note">回答は保存されません。個人情報の入力は一切不要です。</p>
+</div>
+
+<!-- QUESTION -->
+<div class="screen q-screen" id="screen-q"></div>
+
+<!-- LOADING -->
+<div class="screen load-screen" id="screen-loading">
+  <div class="load-ring"></div>
+  <p>あなたの回答を分析中...</p>
+  <small>歯のリスクを計算しています</small>
+</div>
+
+<!-- RESULT -->
+<div class="screen result-screen" id="screen-result">
+  <div class="res-card">
+
+    <!-- header -->
+    <div class="res-header">
+      <p class="res-eyebrow">あなたの診断結果</p>
+      <h2 class="res-main-title" id="res-main-title"></h2>
+      <div class="gauge-wrap">
+        <svg class="g-svg" viewBox="0 0 220 122">
+          <path class="g-bg" d="M28 114 A82 82 0 0 1 192 114"/>
+          <path class="g-fill" id="g-fill" stroke="#0064d0" d="M28 114 A82 82 0 0 1 192 114" stroke-dasharray="257" stroke-dashoffset="257"/>
+        </svg>
+        <div class="gauge-num">
+          <div class="g-age" id="res-age">--</div>
+          <div class="g-unit">歳まで残るポテンシャル</div>
+        </div>
+      </div>
+      <p class="res-tagline" id="res-tagline"></p>
+      <p class="res-sub" id="res-sub"></p>
+    </div>
+
+    <!-- category scores -->
+    <div class="res-cats">
+      <p class="res-cats-title">CATEGORY SCORE — カテゴリ別診断</p>
+      <div id="cat-rows"></div>
+    </div>
+
+    <!-- max risk -->
+    <div class="res-risk">
+      <div class="risk-box" id="risk-box">
+        <p class="risk-label" id="risk-label"></p>
+        <h3 id="risk-title"></h3>
+        <p id="risk-body"></p>
+      </div>
+    </div>
+
+    <!-- recommendations -->
+    <div class="res-recs">
+      <p class="recs-title">TODAY'S ACTION — 今すぐできること</p>
+      <div class="rec-list" id="rec-list"></div>
+    </div>
+
+    <!-- cta -->
+    <div class="res-cta">
+      <p class="cta-note" id="cta-note"></p>
+      <div class="cta-btns">
+        <button class="btn-primary" onclick="window.open('https://blueteeth.netlify.app/','_blank')">BlueTeeth® Programを体験する →</button>
+        <button class="btn-ghost" onclick="shareResult()">結果をシェア</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px;margin-bottom:8px">歯の価値文化をつくる社会運動型ブランド｜BlueTeeth® Project</p>
+      <button class="retry-link" onclick="retryQuiz()">↺ もう一度診断する</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── QUESTIONS ──────────────────────────────────────────────
+
+// catKey: MAINTENANCE / DAILY / LIFESTYLE / CONDITION
+const QS = [
+  {
+    cat:'メンテナンス', catKey:'MAINTENANCE', color:'#0891b2',
+    q:'歯科医院でのプロフェッショナルケア（クリーニング・検診）に最後に行ったのはいつですか？',
+    opts:[
+      {t:'3ヶ月以内（定期通院している）', s:3},
+      {t:'半年以内に行った', s:2},
+      {t:'1年以内に行った', s:1},
+      {t:'1年以上行っていない / 行ったことがない', s:0},
+    ]
+  },
+  {
+    cat:'日常ケア', catKey:'DAILY', color:'#0064d0',
+    q:'1日に歯磨きをする回数はどのくらいですか？',
+    opts:[
+      {t:'毎食後＋就寝前（3〜4回）', s:3},
+      {t:'朝と夜の2回', s:2},
+      {t:'1日1回だけ', s:1},
+      {t:'時々忘れる / ほとんどしない', s:0},
+    ]
+  },
+  {
+    cat:'日常ケア', catKey:'DAILY', color:'#0064d0',
+    q:'フロスや歯間ブラシを使っていますか？',
+    opts:[
+      {t:'毎日使っている', s:3},
+      {t:'週に3〜4回使っている', s:2},
+      {t:'たまに使う程度', s:1},
+      {t:'ほとんど使わない', s:0},
+    ]
+  },
+  {
+    cat:'生活習慣', catKey:'LIFESTYLE', color:'#d97706',
+    q:'甘い飲み物（炭酸・ジュース・砂糖入りコーヒーなど）を飲む頻度はどのくらいですか？',
+    opts:[
+      {t:'ほとんど飲まない', s:3},
+      {t:'月に数回程度', s:2},
+      {t:'週に3〜4回飲む', s:1},
+      {t:'毎日1本以上飲む', s:0},
+    ]
+  },
+  {
+    cat:'生活習慣', catKey:'LIFESTYLE', color:'#d97706',
+    q:'口呼吸（口で呼吸すること）の自覚はありますか？',
+    opts:[
+      {t:'まったくない（鼻呼吸できている）', s:3},
+      {t:'少しある気がする', s:2},
+      {t:'よく口呼吸している', s:1},
+      {t:'ほとんど口呼吸している', s:0},
+    ]
+  },
+  {
+    cat:'生活習慣', catKey:'LIFESTYLE', color:'#d97706',
+    q:'歯ぎしりや食いしばりをしていますか？',
+    opts:[
+      {t:'していない（指摘されたこともない）', s:3},
+      {t:'たまにしていると思う', s:2},
+      {t:'よくしている', s:1},
+      {t:'毎日のようにある / 顎が痛い', s:0},
+    ]
+  },
+  {
+    cat:'歯の現状', catKey:'CONDITION', color:'#7c3aed',
+    q:'歯並びやかみ合わせの状態はどうですか？',
+    opts:[
+      {t:'きれいで問題ない', s:3},
+      {t:'少しガタつきがある', s:2},
+      {t:'かなりガタついている', s:1},
+      {t:'かみ合わせに問題がある / 矯正が必要と言われた', s:0},
+    ]
+  },
+  {
+    cat:'歯の現状', catKey:'CONDITION', color:'#7c3aed',
+    q:'冷たいものや甘いもので歯がしみることはありますか？（知覚過敏）',
+    opts:[
+      {t:'まったくしみない', s:3},
+      {t:'たまにしみることがある', s:2},
+      {t:'よくしみる', s:1},
+      {t:'常にしみる / 痛みがある', s:0},
+    ]
+  },
+  {
+    cat:'メンテナンス', catKey:'MAINTENANCE', color:'#0891b2',
+    q:'歯医者に行くタイミングはどれが当てはまりますか？',
+    opts:[
+      {t:'定期検診で予防的に通っている', s:3},
+      {t:'気になることがあれば行く', s:2},
+      {t:'痛くなってから行く', s:1},
+      {t:'症状が重くなるまで行かない / ほとんど行かない', s:0},
+    ]
+  },
+  {
+    cat:'歯の現状', catKey:'CONDITION', color:'#7c3aed',
+    q:'現在、詰め物・かぶせ物などの治療済みの歯はいくつありますか？',
+    opts:[
+      {t:'なし（治療したことがない）', s:3},
+      {t:'1〜3本程度', s:2},
+      {t:'4〜7本ある', s:1},
+      {t:'8本以上 / ほとんど治療済み', s:0},
+    ]
+  },
+  {
+    cat:'歯の現状', catKey:'CONDITION', color:'#7c3aed',
+    q:'虫歯・歯周病などで歯を抜いた経験はありますか？（親知らずを除く）',
+    opts:[
+      {t:'まったくない', s:3},
+      {t:'1本抜いたことがある', s:2},
+      {t:'2〜3本抜いた経験がある', s:1},
+      {t:'4本以上抜いた / 現在入れ歯・ブリッジがある', s:0},
+    ]
+  },
+  {
+    cat:'歯の現状', catKey:'CONDITION', color:'#7c3aed',
+    q:'歯周病（歯肉炎・歯槽膿漏）と診断・指摘されたことはありますか？',
+    opts:[
+      {t:'ない（健康と言われている）', s:3},
+      {t:'軽度の歯肉炎と言われたことがある', s:2},
+      {t:'歯周病と言われて治療した経験がある', s:1},
+      {t:'重度の歯周病 / 現在治療中', s:0},
+    ]
+  },
+  {
+    cat:'歯の現状', catKey:'CONDITION', color:'#7c3aed',
+    q:'現在の自分の歯全体の状態を正直に評価すると？',
+    opts:[
+      {t:'全部そろっていて、特に問題なし', s:3},
+      {t:'一部気になる歯があるが、機能はしている', s:2},
+      {t:'いくつか問題があって、治療が必要だと思う', s:1},
+      {t:'かなり深刻な状態だと思う', s:0},
+    ]
+  },
+];
+
+// Category definitions
+const CATS = {
+  MAINTENANCE: { label:'メンテナンス', icon:'🏥', desc:'歯科受診・予防ケアの習慣', max:6 },
+  DAILY:       { label:'日常ケア',     icon:'🪥', desc:'歯磨き・フロスの習慣',     max:6 },
+  LIFESTYLE:   { label:'生活習慣',     icon:'🍃', desc:'食習慣・口呼吸・歯ぎしり', max:9 },
+  CONDITION:   { label:'歯の現状',     icon:'🦷', desc:'治療歴・抜歯・歯周病・現状',max:18 },
+};
+
+function catRating(pct){
+  if(pct >= 0.83) return {label:'優秀',  color:'#059669', bg:'rgba(5,150,105,0.10)' };
+  if(pct >= 0.62) return {label:'良好',  color:'#0891b2', bg:'rgba(8,145,178,0.10)' };
+  if(pct >= 0.38) return {label:'要改善',color:'#d97706', bg:'rgba(217,119,6,0.12)' };
+  return               {label:'注意',   color:'#dc2626', bg:'rgba(220,38,38,0.10)' };
+}
+
+// Risk advice per category
+const RISK_ADVICE = {
+  MAINTENANCE:{
+    title:'定期メンテナンスができていません',
+    body:'歯科医院でのプロフェッショナルケアが不足しています。自己ケアでは取れない汚れ・歯石が蓄積し、虫歯・歯周病のリスクが高まります。まず現状を把握するために受診することが最優先です。',
+    recs:[
+      {n:1, title:'今すぐ歯科受診の予約を', body:'「いつか行こう」では遅くなります。今週中に予約を入れましょう。まず現状の把握が最重要です。'},
+      {n:2, title:'3〜4ヶ月に1回の定期検診を習慣に', body:'予防的なプロケアが歯を守る最強の習慣です。自分のメンテナンス周期を決めましょう。'},
+      {n:3, title:'BlueTeeth® Programで現状可視化', body:'マイクロスコープと青色染色で、今の歯の状態をリアルに知ることができます。'},
+    ]
+  },
+  DAILY:{
+    title:'日常の歯ケアに課題があります',
+    body:'歯磨きやフロスの習慣が不十分です。毎日のセルフケアは歯の寿命を決める最も重要な習慣。特にフロスは歯と歯の間の虫歯・歯周病を防ぐ唯一の方法です。',
+    recs:[
+      {n:1, title:'就寝前のフロスを今夜から始める', body:'1日1回、就寝前のフロスが最も効果的です。「歯磨き後にフロス」をセットにしましょう。'},
+      {n:2, title:'歯磨きの質を上げる', body:'時間は最低2分。歯と歯茎の境目を意識して、力を入れすぎずに丁寧に磨くことが大切です。'},
+      {n:3, title:'電動歯ブラシの導入を検討', body:'電動歯ブラシは手磨きより約2倍の清潔効果。続けやすさも上がります。'},
+    ]
+  },
+  LIFESTYLE:{
+    title:'生活習慣が歯にダメージを与えています',
+    body:'甘い飲み物・口呼吸・歯ぎしりのいずれかが歯の老化を加速させています。これらは意識するだけで改善できますが、放置すると治療では取り戻せないダメージになります。',
+    recs:[
+      {n:1, title:'甘い飲み物を水・お茶に置き換える', body:'砂糖入り飲料は1本飲むたびに口内が約40分間酸性になります。水かお茶に変えるだけで大きく変わります。'},
+      {n:2, title:'歯ぎしり・食いしばりの対策を', body:'就寝中の歯ぎしりはマウスピース（ナイトガード）で対策できます。歯科医に相談しましょう。'},
+      {n:3, title:'口呼吸の改善に取り組む', body:'口呼吸は乾燥・細菌増殖・歯並び悪化につながります。鼻呼吸トレーニングや耳鼻科への相談も有効です。'},
+    ]
+  },
+  CONDITION:{
+    title:'歯の現状にリスクが蓄積しています',
+    body:'治療済みの歯の数・抜歯経験・歯周病の指摘など、過去のダメージが現在の歯のリスクを高めています。これ以上悪化させないために、今すぐ予防的なアプローチを始めることが重要です。',
+    recs:[
+      {n:1, title:'現状を正確に把握する', body:'マイクロスコープを使った精密診断で、今の歯の状態を細部まで確認しましょう。問題の早期発見が鍵です。'},
+      {n:2, title:'歯周病の再発防止に注力', body:'歯周病は治療後も再発リスクが高い疾患です。3〜4ヶ月ごとのメンテナンスで継続的に管理することが大切です。'},
+      {n:3, title:'これ以上失わないための設計を', body:'「100歳からの逆算矯正®」の思想で、今ある歯を守る治療計画を立てましょう。BlueTeeth® Programで現状確認から始められます。'},
+    ]
+  },
+};
+
+// Overall results
+const OVERALL = [
+  {min:36, age:97, color:'#059669',
+   title:'素晴らしい！歯は健康に長生きできる状態です',
+   tagline:'👏 ほぼ完璧な歯の習慣です',
+   sub:'歯のケア・習慣・現状のすべてが高いレベルにあります。このまま継続すれば、100歳まで自分の歯で食べられる可能性が非常に高いです。',
+   ctaNote:'さらに深く歯の未来を守りたい方には、BlueTeeth® Programでの可視化診断がおすすめです。'},
+  {min:27, age:88, color:'#0891b2',
+   title:'良好！少しの改善でさらに伸びます',
+   tagline:'🙂 概ね良好。改善点も見えてきました',
+   sub:'基本的なケアはできています。下のカテゴリ別スコアで弱いところを特定し、ピンポイントで改善することで歯の寿命は大きく伸びます。',
+   ctaNote:'カテゴリ別スコアの「要改善」エリアに注目してください。その改善が歯の未来を変えます。'},
+  {min:17, age:76, color:'#d97706',
+   title:'要改善。今から変えれば間に合います',
+   tagline:'⚠️ 歯のリスクが蓄積しています',
+   sub:'複数のカテゴリにリスクが見られます。今すぐ習慣を見直すことで、歯を失う未来を変えることができます。まず最大リスクの改善から始めましょう。',
+   ctaNote:'「最大リスク」に集中して改善することが最も効果的です。一つ変えると他も連鎖して良くなります。'},
+  {min:0, age:61, color:'#dc2626',
+   title:'緊急。今すぐケアが必要な状態です',
+   tagline:'🔴 歯のリスクが非常に高い状態です',
+   sub:'このまま放置すると、将来的に歯を失うリスクが非常に高い状態です。遅すぎることはありません。今すぐ、一つずつ改善を始めてください。',
+   ctaNote:'今すぐ歯科受診の予約を入れることが、最初の一歩です。現状を正確に知ることから始まります。'},
+];
+
+let current = 0, scores = [], answers = {};
+
+function startQuiz(){
+  current = 0; scores = []; answers = {};
+  show('screen-q');
+  document.getElementById('prog-wrap').style.display = 'block';
+  document.getElementById('q-counter').classList.add('show');
+  renderQ();
+}
+
+function renderQ(){
+  const q = QS[current];
+  const total = QS.length;
+  document.getElementById('prog-bar').style.width = (current/total*100)+'%';
+  document.getElementById('q-counter').textContent = (current+1)+' / '+total;
+
+  document.getElementById('screen-q').innerHTML = `
+    <div class="q-card">
+      <p class="q-cat">
+        <span class="q-cat-dot" style="background:${q.color}"></span>
+        <span style="color:${q.color}">${q.cat}</span>
+      </p>
+      <h2 class="q-text">${q.q}</h2>
+      <div class="q-opts">
+        ${q.opts.map(o=>`
+          <button class="q-opt" onclick="answer(${o.s},this)">
+            <span class="q-dot"></span>
+            ${o.t}
+          </button>
+        `).join('')}
+      </div>
+      ${current>0?'<button class="q-back" onclick="goBack()">← 前の質問に戻る</button>':''}
+    </div>
+  `;
+}
+
+function answer(score, btn){
+  document.querySelectorAll('.q-opt').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  scores[current] = score;
+  setTimeout(()=>{
+    current++;
+    if(current >= QS.length) showResult();
+    else renderQ();
+  }, 280);
+}
+
+function goBack(){ if(current>0){current--;renderQ();} }
+
+function showResult(){
+  show('screen-loading');
+  document.getElementById('prog-bar').style.width='100%';
+  document.getElementById('q-counter').textContent='完了';
+  setTimeout(()=>{
+    buildResult();
+    show('screen-result');
+    document.getElementById('prog-wrap').style.display='none';
+    document.getElementById('q-counter').classList.remove('show');
+  }, 1200);
+}
+
+function buildResult(){
+  const total = scores.reduce((a,b)=>a+b,0);
+  const maxTotal = QS.length * 3; // 39
+
+  // Calc category scores
+  const catScores = {};
+  Object.keys(CATS).forEach(k=>catScores[k]={score:0,max:0});
+  QS.forEach((q,i)=>{
+    catScores[q.catKey].score += (scores[i]||0);
+    catScores[q.catKey].max   += 3;
+  });
+
+  // Overall result
+  const overall = OVERALL.find(r=>total>=r.min)||OVERALL[OVERALL.length-1];
+
+  // Fill overall
+  document.getElementById('res-main-title').textContent = overall.title;
+  document.getElementById('res-age').textContent = overall.age;
+  document.getElementById('res-age').style.color = overall.color;
+  document.getElementById('res-tagline').textContent = overall.tagline;
+  document.getElementById('res-sub').textContent = overall.sub;
+  document.getElementById('cta-note').textContent = overall.ctaNote;
+
+  // Gauge animation
+  requestAnimationFrame(()=>{
+    const pct = (overall.age - 50) / 60;
+    const offset = 257 - 257 * Math.min(Math.max(pct,0),1);
+    const gp = document.getElementById('g-fill');
+    gp.style.stroke = overall.color;
+    setTimeout(()=>{ gp.style.strokeDashoffset = offset; }, 80);
+  });
+
+  // Category bars
+  let worstKey = null, worstPct = 1;
+  const catHTML = Object.entries(catScores).map(([k,v])=>{
+    const pct = v.score / v.max;
+    const r = catRating(pct);
+    const c = CATS[k];
+    if(pct < worstPct){ worstPct=pct; worstKey=k; }
+    return `
+      <div class="cat-row">
+        <span class="cat-icon">${c.icon}</span>
+        <div class="cat-info">
+          <div class="cat-name-row">
+            <span class="cat-name">${c.label}</span>
+            <span class="cat-badge" style="background:${r.bg};color:${r.color}">${r.label}</span>
+          </div>
+          <div class="cat-bar-wrap">
+            <div class="cat-bar" data-w="${pct*100}" style="background:${r.color};width:0%"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('cat-rows').innerHTML = catHTML;
+  setTimeout(()=>{
+    document.querySelectorAll('.cat-bar').forEach(b=>{
+      b.style.width = b.dataset.w + '%';
+    });
+  }, 100);
+
+  // Worst category risk box
+  const risk = RISK_ADVICE[worstKey];
+  const worstCat = CATS[worstKey];
+  const worstRating = catRating(worstPct);
+  document.getElementById('risk-box').style.background = worstRating.bg;
+  document.getElementById('risk-box').style.border = '1px solid ' + worstRating.color + '33';
+  document.getElementById('risk-label').innerHTML = `<span style="color:${worstRating.color}">⚠ 最大リスク</span> — ${worstCat.icon} ${worstCat.label}`;
+  document.getElementById('risk-title').style.color = worstRating.color;
+  document.getElementById('risk-title').textContent = risk.title;
+  document.getElementById('risk-body').style.color = '#3a4560';
+  document.getElementById('risk-body').textContent = risk.body;
+
+  // Recommendations (from worst category)
+  document.getElementById('rec-list').innerHTML = risk.recs.map(r=>`
+    <div class="rec-item">
+      <div class="rec-num" style="background:${worstRating.color}">${r.n}</div>
+      <div class="rec-body">
+        <h4>${r.title}</h4>
+        <p>${r.body}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function retryQuiz(){
+  show('screen-intro');
+  document.getElementById('prog-wrap').style.display='none';
+  document.getElementById('q-counter').classList.remove('show');
+}
+
+function shareResult(){
+  const age = document.getElementById('res-age').textContent;
+  const text = `私の歯の未来年齢は「${age}歳」でした！あなたも診断してみてください。\n#BlueTeeth #歯の未来年齢診断`;
+  if(navigator.share){
+    navigator.share({title:'歯の未来年齢診断',text,url:location.href}).catch(()=>{});
+  } else {
+    navigator.clipboard.writeText(text+'\n'+location.href).then(()=>{
+      alert('クリップボードにコピーしました！');
+    });
+  }
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
