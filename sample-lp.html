@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BlueTeeth® — 100歳、自分の歯で食べていますか？</title>
+  <meta name="description" content="歯を失ってから気づくのではない。100歳まで自分の歯で食べることを前提に、今の選択を逆算する。"/>
+  <style>
+    :root{
+      --bg:#f8f9fc;
+      --white:#fff;
+      --text:#0d1321;
+      --muted:#5a6478;
+      --muted2:#9aa3b5;
+      --line:rgba(0,0,0,0.07);
+      --brand:#0a1f5c;
+      --blue:#0064d0;
+      --cyan:#0891b2;
+      --pink:#db2777;
+      --green:#059669;
+      --shadow-sm:0 2px 16px rgba(0,0,0,0.06);
+      --shadow:0 8px 40px rgba(0,0,0,0.10);
+      --shadow-lg:0 20px 64px rgba(0,0,0,0.14);
+      --max:1000px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(calc(100% - 40px),var(--max));margin:0 auto}
+
+    /* ── SAMPLE BADGE ── */
+    .sample-notice{background:#1a1a2e;color:rgba(255,255,255,0.7);text-align:center;padding:10px 20px;font-size:12px;font-weight:600;letter-spacing:0.06em}
+    .sample-notice a{color:#38bdf8;text-decoration:underline}
+
+    /* ── HEADER ── */
+    .site-header{position:sticky;top:0;z-index:90;background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:0 24px}
+    .header-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+    .logo{font-size:18px;font-weight:800;color:var(--brand);letter-spacing:-0.03em}
+    .logo span{color:var(--cyan)}
+    .header-nav{display:flex;align-items:center;gap:28px}
+    .header-nav a{font-size:13px;font-weight:600;color:var(--muted);transition:color .2s}
+    .header-nav a:hover{color:var(--text)}
+    .header-cta{background:var(--brand);color:#fff;font-size:13px;font-weight:700;padding:8px 20px;border-radius:999px;transition:background .2s}
+    .header-cta:hover{background:var(--blue)}
+
+    /* ── HERO ── */
+    .hero{padding:100px 24px 80px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:rgba(8,145,178,0.08);border:1px solid rgba(8,145,178,0.18);font-size:12px;font-weight:700;letter-spacing:0.08em;color:var(--cyan);margin-bottom:28px}
+    .hero-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+    .hero h1{font-size:clamp(36px,6.5vw,72px);font-weight:800;letter-spacing:-0.05em;line-height:1.06;margin-bottom:20px;color:var(--text)}
+    .hero h1 em{font-style:normal;color:var(--cyan)}
+    .hero-sub{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:520px;margin:0 auto 40px;line-height:1.75}
+    .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:56px}
+    .btn-primary{display:inline-flex;align-items:center;gap:8px;padding:16px 36px;border-radius:999px;background:var(--brand);color:#fff;font-size:16px;font-weight:700;box-shadow:0 8px 28px rgba(10,31,92,0.25);transition:transform .2s,box-shadow .2s}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(10,31,92,0.32)}
+    .btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:16px 36px;border-radius:999px;background:transparent;color:var(--text);font-size:16px;font-weight:700;border:1.5px solid var(--line);transition:border-color .2s,background .2s}
+    .btn-ghost:hover{border-color:var(--brand);background:rgba(10,31,92,0.03)}
+    .hero-note{font-size:12px;color:var(--muted2)}
+
+    /* ── STAT BAR ── */
+    .stat-bar{background:var(--brand);color:#fff;padding:32px 24px}
+    .stat-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center}
+    .stat-item{padding:0 20px;border-right:1px solid rgba(255,255,255,0.12)}
+    .stat-item:last-child{border-right:none}
+    .stat-num{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-0.04em;color:#fff;line-height:1}
+    .stat-num span{font-size:0.55em;font-weight:700;opacity:0.7}
+    .stat-label{font-size:12px;color:rgba(255,255,255,0.55);margin-top:6px;font-weight:600}
+
+    /* ── QUESTION SECTION ── */
+    .sec{padding:88px 0}
+    .sec.alt{background:var(--white)}
+    .sec-eyebrow{font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:10px}
+    .sec-title{font-size:clamp(26px,4vw,42px);font-weight:800;letter-spacing:-0.03em;line-height:1.12;margin-bottom:16px}
+    .sec-lead{font-size:16px;color:var(--muted);max-width:600px;line-height:1.8;margin-bottom:48px}
+
+    /* ── QUIZ CTA ── */
+    .quiz-box{background:linear-gradient(135deg,rgba(219,39,119,0.06),rgba(219,39,119,0.02));border:1px solid rgba(219,39,119,0.18);border-radius:28px;padding:48px;text-align:center;position:relative;overflow:hidden}
+    .quiz-box::before{content:"";position:absolute;top:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:rgba(219,39,119,0.06);pointer-events:none}
+    .quiz-num{font-size:clamp(72px,12vw,120px);font-weight:800;letter-spacing:-0.06em;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(219,39,119,0.2);margin-bottom:-8px}
+    .quiz-box h2{font-size:clamp(22px,3.5vw,32px);font-weight:800;letter-spacing:-0.03em;margin-bottom:12px}
+    .quiz-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0 28px}
+    .chip{font-size:12px;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--white);border:1px solid var(--line);color:var(--muted)}
+
+    /* ── PROGRAM ── */
+    .program-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+    .program-visual{background:linear-gradient(135deg,#061840,#0a2a70 60%,#0a3a80);border-radius:28px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:40px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+    .program-visual::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(56,189,248,0.25),transparent 65%);pointer-events:none}
+    .program-visual .icon-stack{font-size:48px;margin-bottom:16px;position:relative}
+    .program-visual h3{font-size:clamp(18px,3vw,24px);font-weight:800;letter-spacing:-0.02em;margin-bottom:8px;position:relative}
+    .program-visual p{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;max-width:260px;position:relative}
+    .program-steps{display:grid;gap:16px}
+    .step-item{display:flex;gap:16px;align-items:flex-start;padding:20px;background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm)}
+    .step-n{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+    .step-body h4{font-size:15px;font-weight:800;margin-bottom:4px}
+    .step-body p{font-size:13px;color:var(--muted);line-height:1.6}
+
+    /* ── STORY ── */
+    .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .story-card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:32px 28px;box-shadow:var(--shadow-sm)}
+    .story-card blockquote{font-size:clamp(17px,2.2vw,20px);font-weight:700;letter-spacing:-0.02em;line-height:1.55;color:var(--text);margin-bottom:16px;position:relative;padding-left:16px;border-left:3px solid var(--cyan)}
+    .story-card .context{font-size:13px;color:var(--muted);line-height:1.7}
+
+    /* ── WHAT ── */
+    .what-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .what-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px 22px;box-shadow:var(--shadow-sm);transition:transform .3s}
+    .what-card:hover{transform:translateY(-3px)}
+    .what-card .icon{font-size:32px;margin-bottom:14px}
+    .what-card h4{font-size:16px;font-weight:800;margin-bottom:8px;letter-spacing:-0.01em}
+    .what-card p{font-size:13px;color:var(--muted);line-height:1.7}
+
+    /* ── FINAL CTA ── */
+    .final-cta{background:linear-gradient(135deg,#061840,#0a2a70 55%,#083a80);padding:80px 24px;text-align:center;color:#fff;position:relative;overflow:hidden}
+    .final-cta::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% -10%,rgba(56,189,248,0.2),transparent 60%);pointer-events:none}
+    .final-cta h2{font-size:clamp(24px,4vw,44px);font-weight:800;letter-spacing:-0.04em;line-height:1.1;margin-bottom:16px;position:relative}
+    .final-cta h2 em{font-style:normal;color:#38bdf8}
+    .final-cta p{font-size:16px;color:rgba(255,255,255,0.6);max-width:500px;margin:0 auto 36px;line-height:1.75;position:relative}
+    .cta-stack{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative}
+
+    /* ── FOOTER ── */
+    footer{background:var(--white);border-top:1px solid var(--line);padding:32px 24px;text-align:center}
+    footer p{font-size:12px;color:var(--muted2)}
+    footer strong{color:var(--muted)}
+
+    @media(max-width:860px){
+      .stat-inner{grid-template-columns:repeat(2,1fr)}
+      .stat-item:nth-child(2){border-right:none}
+      .stat-item:nth-child(3){border-top:1px solid rgba(255,255,255,0.12)}
+      .stat-item{padding:16px 10px}
+      .program-grid{grid-template-columns:1fr}
+      .story-grid{grid-template-columns:1fr}
+      .what-grid{grid-template-columns:1fr}
+      .header-nav{display:none}
+    }
+    @media(max-width:560px){
+      .sec{padding:64px 0}
+      .hero{padding:72px 20px 60px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- SAMPLE NOTICE -->
+<div class="sample-notice">
+  ⚠ これはC向けサイトのサンプル・構想ページです。実際の公開サイトではありません。
+  <a href="/">← ブランドマップに戻る</a>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">Blue<span>Teeth</span>®</div>
+    <nav class="header-nav">
+      <a href="#about">BlueTeethとは</a>
+      <a href="#program">プログラム</a>
+      <a href="#philosophy">思想</a>
+    </nav>
+    <a href="shindan.html" class="header-cta">歯の未来年齢を診断する</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">歯の価値文化をつくる社会運動型ブランド</div>
+  <h1>100歳、<br>自分の歯で<br><em>食べていますか？</em></h1>
+  <p class="hero-sub">歯を失ってから気づくのではない。<br>100歳まで食べることを前提に、今の選択を逆算する。</p>
+  <div class="hero-btns">
+    <a href="shindan.html" class="btn-primary">🔍 歯の未来年齢を診断する（無料）</a>
+    <a href="#program" class="btn-ghost">BlueTeeth® Programとは</a>
+  </div>
+  <p class="hero-note">13の質問・約2分・登録不要</p>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-inner">
+    <div class="stat-item">
+      <div class="stat-num">25<span>年</span></div>
+      <div class="stat-label">矯正専門医の実臨床</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">80<span>%</span></div>
+      <div class="stat-label">日本人が歯を失う理由は予防できる</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100<span>歳</span></div>
+      <div class="stat-label">ゴールから逆算して守る</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3<span>つ</span></div>
+      <div class="stat-label">商標登録済みの独自メソッド</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTION -->
+<section class="sec alt" id="about">
+  <div class="wrap">
+    <p class="sec-eyebrow" style="color:var(--cyan)">The Question</p>
+    <h2 class="sec-title">あなたの歯は、<br>あと何年もちますか？</h2>
+    <p class="sec-lead">「治療が終わった」「今は痛くない」。それは「歯が守れている」とはちがう。日本人の8割が75歳までに歯を失う。でも、知っていれば防げた。</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:48px">
+      <div style="background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:var(--shadow-sm)">
+        <div style="font-size:28px;margin-bottom:10px">😰</div>
+        <p style="font-size:14px;font-weight:700;margin-bottom:6px;color:var(--text)">歯を失って<br>から気づく</p>
+        <p style="font-size:12px;color:var(--muted);line-height:1.65">「もっと早く知っていれば」。インプラント1本30万円。それより早く動けた。</p>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:var(--shadow-sm)">
+        <div style="font-size:28px;margin-bottom:10px">🔍</div>
+        <p style="font-size:14px;font-weight:700;margin-bottom:6px;color:var(--text)">今の状態を<br>正確に知る</p>
+        <p style="font-size:12px;color:var(--muted);line-height:1.65">見えない汚れ・隠れた歯周病・リスクを数値で可視化する。知ることが守ること。</p>
+      </div>
+      <div style="background:linear-gradient(135deg,rgba(8,145,178,0.07),rgba(0,100,208,0.04));border:1px solid rgba(8,145,178,0.2);border-radius:18px;padding:24px 20px">
+        <div style="font-size:28px;margin-bottom:10px">🦷</div>
+        <p style="font-size:14px;font-weight:700;margin-bottom:6px;color:var(--cyan)">100歳から<br>逆算して守る</p>
+        <p style="font-size:12px;color:var(--muted);line-height:1.65">ゴールを先に決める。100歳まで食べることを前提に、今何をすべきかを設計する。</p>
+      </div>
+    </div>
+
+    <!-- QUIZ BOX -->
+    <div class="quiz-box" id="shindan-cta">
+      <div class="quiz-num">13</div>
+      <h2>歯の未来年齢診断</h2>
+      <p style="font-size:15px;color:var(--muted);line-height:1.7;max-width:440px;margin:0 auto">あなたの歯は何歳まで残る？<br>13の質問で、カテゴリ別にリスクを可視化します。</p>
+      <div class="quiz-chips">
+        <span class="chip">約2分</span>
+        <span class="chip">登録不要・無料</span>
+        <span class="chip">メンテナンス・日常ケア・生活習慣・歯の現状</span>
+      </div>
+      <a href="shindan.html" class="btn-primary" style="font-size:17px;padding:18px 44px">🔍 今すぐ診断する →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="sec" id="program">
+  <div class="wrap">
+    <p class="sec-eyebrow" style="color:var(--blue)">BlueTeeth® Program</p>
+    <h2 class="sec-title">「見えない」を、<br>見えるようにする。</h2>
+    <p class="sec-lead">マイクロスコープ・青色染色・エアフロー。3つの技術で、あなたの歯の現在地を正確に可視化する。痛みが出てからでは遅い。今の状態を知ることが、100歳への第一歩。</p>
+
+    <div class="program-grid">
+      <div class="program-visual">
+        <div class="icon-stack">🔬</div>
+        <h3>歯の「今」を<br>見える化する体験</h3>
+        <p>青く染まって初めてわかる。そこに問題があったこと。</p>
+        <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;position:relative">
+          <span style="font-size:11px;font-weight:700;padding:5px 14px;border-radius:999px;background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.3);color:#38bdf8">マイクロスコープ</span>
+          <span style="font-size:11px;font-weight:700;padding:5px 14px;border-radius:999px;background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.3);color:#38bdf8">青色染色</span>
+          <span style="font-size:11px;font-weight:700;padding:5px 14px;border-radius:999px;background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.3);color:#38bdf8">エアフロー</span>
+        </div>
+      </div>
+
+      <div class="program-steps">
+        <div class="step-item">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <h4>マイクロスコープで精密診断</h4>
+            <p>肉眼の25倍の精度で歯の状態を確認。「見えていなかった問題」が初めてわかる。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <h4>青色染色でプラークを可視化</h4>
+            <p>歯に残った汚れが青く染まる。「磨けているつもり」が視覚的に覆される体験。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-n">3</div>
+          <div class="step-body">
+            <h4>エアフローで徹底クリーニング</h4>
+            <p>重曹パウダーで着色・バイオフィルムを除去。痛みなく、施術後すぐコーヒーもOK。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-n" style="background:var(--cyan)">4</div>
+          <div class="step-body">
+            <h4>100歳までの設計を一緒に考える</h4>
+            <p>「今の状態」と「100歳のゴール」をつないで、あなたのための予防計画を設計します。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;text-align:center">
+      <a href="https://blueteeth.netlify.app/" target="_blank" rel="noopener" class="btn-primary" style="font-size:16px">BlueTeeth® Programを体験する →</a>
+      <p style="font-size:13px;color:var(--muted2);margin-top:12px">まず歯の未来年齢診断から受けることをおすすめします</p>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="sec alt">
+  <div class="wrap">
+    <p class="sec-eyebrow" style="color:var(--cyan)">Why It Matters</p>
+    <h2 class="sec-title">歯を失った人が、<br>全員後悔することがある。</h2>
+    <p class="sec-lead">「もっと早く気づいていれば」。これは珍しい後悔ではない。日本人の多くが経験する後悔を、構造から変えることがBlueTeeth®の使命。</p>
+
+    <div class="story-grid">
+      <div class="story-card">
+        <blockquote>「歯ぐきが少し腫れているだけだと思っていた。気づいたときには、3本抜かなきゃいけなかった。」</blockquote>
+        <p class="context">歯周病は痛みなく進行する。自覚症状がないまま、静かに歯の土台を溶かしていく。早期発見があれば、違う未来があった。</p>
+      </div>
+      <div class="story-card">
+        <blockquote>「歯医者には毎年行っていた。でも、見えていない部分のケアを誰も教えてくれなかった。」</blockquote>
+        <p class="context">「問題が出たら治す」という歯科医療の構造が変わらない限り、後手に回り続ける。BlueTeeth®は、その構造を変えようとしている。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT -->
+<section class="sec" id="philosophy">
+  <div class="wrap">
+    <p class="sec-eyebrow" style="color:var(--blue)">Our Approach</p>
+    <h2 class="sec-title">「治す」から<br>「守る」へ。</h2>
+    <p class="sec-lead">BlueTeeth®は単なる歯科サービスではない。「100歳まで自分の歯で食べられる社会」をつくるための社会運動型ブランド。</p>
+
+    <div class="what-grid">
+      <div class="what-card">
+        <div class="icon">🔭</div>
+        <h4>ゴールから逆算する</h4>
+        <p>100歳まで食べることをゴールに設定して、今何をすべきかを逆算する。「いつかやろう」ではなく、今設計する。</p>
+      </div>
+      <div class="what-card">
+        <div class="icon">🔵</div>
+        <h4>見えない問題を見えるようにする</h4>
+        <p>青色染色・マイクロスコープで、自分の口の中を正確に知る。見えなければ、気づけない。気づければ、守れる。</p>
+      </div>
+      <div class="what-card">
+        <div class="icon">🌐</div>
+        <h4>歯の価値を文化にする</h4>
+        <p>「歯を守ることが当たり前」という文化をつくる。個人の問題ではなく、社会の選択として。これが私たちの「Why」。</p>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;background:linear-gradient(135deg,rgba(124,58,237,0.06),rgba(124,58,237,0.02));border:1px solid rgba(124,58,237,0.15);border-radius:24px;padding:36px 40px;display:flex;align-items:center;gap:32px">
+      <div style="font-size:48px;flex-shrink:0">📖</div>
+      <div>
+        <p style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#7c3aed;margin-bottom:6px">思想の核</p>
+        <h3 style="font-size:20px;font-weight:800;margin-bottom:8px">「100歳からの逆算矯正®」</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.7">矯正専門医として25年間、数千人の歯と向き合った中で確立された思想。なぜ今の治療だけでは足りないのか。その答えがここにある。</p>
+        <a href="/philosophy" style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-weight:700;color:#7c3aed">思想の全文を読む →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>あなたの歯の未来を、<br><em>今日知ってください。</em></h2>
+  <p>13の質問。約2分。無料。<br>それだけで、あなたの歯が何歳まで残るかがわかる。</p>
+  <div class="cta-stack">
+    <a href="shindan.html" class="btn-primary" style="font-size:17px;padding:18px 48px;background:#fff;color:var(--brand);box-shadow:0 8px 32px rgba(0,0,0,0.2)">🔍 歯の未来年齢を診断する →</a>
+    <a href="https://blueteeth.netlify.app/" target="_blank" rel="noopener" style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.55);margin-top:4px">または、BlueTeeth® Programを直接体験する →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-size:16px;font-weight:800;color:var(--brand);letter-spacing:-0.02em;margin-bottom:8px">BlueTeeth®</p>
+  <p><strong>歯の価値文化をつくる社会運動型ブランド</strong></p>
+  <p style="margin-top:6px">© 2026 BlueTeeth® Project ｜ 100歳からの逆算矯正® ｜ モンテ矯正歯科クリニック</p>
+  <p style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+    <a href="/" style="color:var(--muted2)">ブランドマップ（制作者・投資家向け）</a>　｜
+    <a href="merch.html" style="color:var(--muted2)">物販戦略</a>　｜
+    <a href="/join" style="color:var(--muted2)">参加する</a>
+  </p>
+</footer>
+
+</body>
+</html>
