@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>モンテ哲学 SNS画像ジェネレーター</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface2: #f9f9fb;
+      --border: rgba(0,0,0,0.08);
+      --text: #1d1d1f;
+      --text2: #6e6e73;
+      --accent: #0071e3;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans JP', 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    header span {
+      font-size: 0.8rem;
+      color: var(--text2);
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: calc(100vh - 56px);
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(10px);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      max-height: calc(100vh - 56px);
+      position: sticky;
+      top: 56px;
+    }
+    .sidebar-header {
+      padding: 14px 16px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text2);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+    .category-label {
+      padding: 12px 16px 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .post-item {
+      padding: 9px 16px;
+      cursor: pointer;
+      border-radius: 10px;
+      margin: 1px 8px;
+      transition: background 0.12s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .post-item:hover { background: rgba(0,113,227,0.06); }
+    .post-item.active {
+      background: var(--accent);
+      color: white;
+    }
+    .post-item .num {
+      font-size: 0.65rem;
+      opacity: 0.55;
+      min-width: 30px;
+      font-variant-numeric: tabular-nums;
+    }
+    .post-item.active .num { opacity: 0.7; }
+    .post-item .title { font-size: 0.8rem; font-weight: 500; line-height: 1.3; }
+
+    /* ── MAIN ── */
+    .main {
+      padding: 32px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06), 0 0 0 1px var(--border);
+      padding: 24px;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    /* ── CONTROLS ── */
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px 4px 12px;
+    }
+    .control-group label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text2);
+      white-space: nowrap;
+    }
+    .control-group select {
+      border: none;
+      background: transparent;
+      font-size: 0.78rem;
+      font-family: inherit;
+      color: var(--text);
+      cursor: pointer;
+      padding: 4px 4px 4px 0;
+      outline: none;
+    }
+
+    /* ── CANVAS PREVIEW ── */
+    #previewCanvas {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* ── ACTIONS ── */
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 24px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: -0.01em;
+      transition: opacity 0.15s, transform 0.1s, box-shadow 0.15s;
+      -webkit-font-smoothing: antialiased;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 2px 12px rgba(0,113,227,0.35);
+    }
+    .btn-ghost {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-dark {
+      background: var(--text);
+      color: white;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .btn:hover { opacity: 0.85; }
+
+    /* ── NAV ARROWS ── */
+    .nav-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .nav-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.12s;
+    }
+    .nav-btn:hover { background: #e8e8ed; }
+    .pos-label {
+      font-size: 0.78rem;
+      color: var(--text2);
+      font-variant-numeric: tabular-nums;
+      min-width: 50px;
+      text-align: center;
+    }
+
+    /* ── CAPTION CARD ── */
+    .caption-card { position: relative; }
+    .caption-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 10px;
+    }
+    .caption-text {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans JP', sans-serif;
+    }
+    .copy-btn {
+      margin-top: 10px;
+      padding: 8px 18px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text);
+      transition: background 0.12s;
+    }
+    .copy-btn:hover { background: #e8e8ed; }
+    .copy-btn.done { background: #34c759; color: white; border-color: #34c759; }
+
+    /* ── PROGRESS ── */
+    #batchProgress {
+      display: none;
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06), 0 0 0 1px var(--border);
+    }
+    #batchProgress p { font-size: 0.85rem; margin-bottom: 10px; font-weight: 500; }
+    #batchBar {
+      width: 100%; height: 6px;
+      border-radius: 3px;
+      accent-color: var(--accent);
+    }
+
+    /* ── TIPS ── */
+    .tips {
+      width: 100%;
+      max-width: 680px;
+      background: linear-gradient(135deg,#0071e3,#34aadc);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      color: white;
+    }
+    .tips h3 { font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; opacity: 0.8; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tips ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .tips li { font-size: 0.82rem; opacity: 0.9; padding-left: 14px; position: relative; }
+    .tips li::before { content: '›'; position: absolute; left: 0; opacity: 0.7; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>モンテ哲学 — SNS画像ジェネレーター</h1>
+  <span>← → キーでも切替可能</span>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">100投稿 — タップして選択</div>
+    <div id="postList"></div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- Preview Card -->
+    <div class="card">
+      <div class="controls">
+        <div class="control-group">
+          <label>デザイン</label>
+          <select id="themeSelect" onchange="render()">
+            <option value="white">ライト（白）</option>
+            <option value="black">ダーク（黒）</option>
+            <option value="warm">ウォーム（クリーム）</option>
+            <option value="navy">ネイビー × ゴールド</option>
+            <option value="apple_dark">Apple Dark</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>フォント</label>
+          <select id="fontSelect" onchange="render()">
+            <option value="sans">ゴシック（モダン）</option>
+            <option value="serif">明朝（格式）</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>レイアウト</label>
+          <select id="layoutSelect" onchange="render()">
+            <option value="center">中央揃え</option>
+            <option value="left">左揃え</option>
+          </select>
+        </div>
+      </div>
+
+      <canvas id="previewCanvas" width="1080" height="1080"></canvas>
+
+      <div class="actions">
+        <div class="nav-wrap">
+          <button class="nav-btn" onclick="prevPost()" title="前 (←)">‹</button>
+          <span class="pos-label" id="posLabel">1 / 100</span>
+          <button class="nav-btn" onclick="nextPost()" title="次 (→)">›</button>
+        </div>
+        <button class="btn btn-primary" onclick="downloadCurrent()">⬇ ダウンロード</button>
+        <button class="btn btn-dark" onclick="downloadAll()">📦 全100枚 一括DL</button>
+      </div>
+    </div>
+
+    <!-- Batch progress -->
+    <div id="batchProgress">
+      <p id="batchLabel">生成中...</p>
+      <progress id="batchBar" max="100" value="0"></progress>
+    </div>
+
+    <!-- Caption -->
+    <div class="card caption-card">
+      <div class="caption-label">キャプション — そのままコピーしてInstagramに貼る</div>
+      <div class="caption-text" id="captionText"></div>
+      <button class="copy-btn" id="copyBtn" onclick="copyCaption()">コピー</button>
+    </div>
+
+    <!-- Tips -->
+    <div class="tips">
+      <h3>投稿のコツ</h3>
+      <ul>
+        <li>毎日21時に1投稿 — ← → キーで翌日分を選べます</li>
+        <li>Instagram → Threads に同時投稿するのが最効率</li>
+        <li>画像保存後、Instagramのリール（動画）で使うとさらに拡散</li>
+        <li>#モンテ哲学 はキャプションにそのまま含まれています</li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   DATA: モンテ哲学 100投稿
+   ============================================================ */
+const POSTS = [
+  // 歯の価値 (1-10)
+  { num:"001", cat:"歯の価値", title:"歯は人生の資産",
+    lines:["歯は","ただの体の一部","ではありません。","","歯は","人生の資産","です。","","失ってから","気づく人が多い。"] },
+  { num:"002", cat:"歯の価値", title:"歯並びは健康の設計図",
+    lines:["歯並びは","見た目だけの","問題ではありません。","","歯並びは","人生の設計図","です。"] },
+  { num:"003", cat:"歯の価値", title:"歯は削るほど弱くなる",
+    lines:["歯は","削るほど","弱くなります。","","治療を繰り返すほど","歯の寿命は短くなる。","","だから","治療より予防。"] },
+  { num:"004", cat:"歯の価値", title:"歯は守る医療が必要",
+    lines:["歯科医療の本質は","「治す」ことではなく","「守る」こと。","","守る医療が","あなたの未来を","変えます。"] },
+  { num:"005", cat:"歯の価値", title:"歯の価値に気づくのはいつも遅い",
+    lines:["歯の価値に","気づくのは","いつも遅い。","","失ってから","噛めなくなってから","初めて気づく。"] },
+  { num:"006", cat:"歯の価値", title:"歯は人生の質を決める",
+    lines:["歯は","人生の質を","決めます。","","噛む力が","健康をつくり","笑顔をつくる。"] },
+  { num:"007", cat:"歯の価値", title:"歯は体の土台",
+    lines:["歯は","体の土台です。","","土台が崩れると","全体が崩れる。","","歯を守ることは","全身を守ること。"] },
+  { num:"008", cat:"歯の価値", title:"噛めることは幸せ",
+    lines:["噛めることは","当たり前ではなく","幸せです。","","好きなものを食べ","笑い","話せる。","","それは歯があるから。"] },
+  { num:"009", cat:"歯の価値", title:"歯を守ることは未来を守ること",
+    lines:["歯を守ることは","未来を守ること。","","今日の小さなケアが","10年後の","人生を変えます。"] },
+  { num:"010", cat:"歯の価値", title:"歯は一生のパートナー",
+    lines:["歯は","一生のパートナー。","","大切にするほど","長く共にいられる。","","100歳まで","共に歩みたい。"] },
+
+  // 矯正哲学 (11-20)
+  { num:"011", cat:"矯正哲学", title:"矯正は美容ではない",
+    lines:["矯正治療は","美容ではありません。","","歯並びを整えることで","むし歯・歯周病・","噛み合わせ","すべてが変わります。"] },
+  { num:"012", cat:"矯正哲学", title:"矯正は健康治療",
+    lines:["矯正治療は","健康治療です。","","見た目だけでなく","歯の寿命を延ばし","体全体の健康を","守ります。"] },
+  { num:"013", cat:"矯正哲学", title:"矯正は人生の基礎工事",
+    lines:["矯正治療は","人生の基礎工事。","","基礎がしっかりすると","その上に建つものが","変わります。"] },
+  { num:"014", cat:"矯正哲学", title:"矯正は未来への投資",
+    lines:["矯正治療は","未来への投資です。","","今の費用より","歯を失った後の","費用の方が","はるかに大きい。"] },
+  { num:"015", cat:"矯正哲学", title:"矯正は歯の寿命を延ばす",
+    lines:["正しい歯並びは","歯の寿命を","延ばします。","","一本一本の歯に","均等に力がかかる","それが設計の本質。"] },
+  { num:"016", cat:"矯正哲学", title:"矯正は100年設計",
+    lines:["矯正治療は","100年設計です。","","80歳でも","90歳でも","自分の歯で","噛めるために。"] },
+  { num:"017", cat:"矯正哲学", title:"矯正は山登り",
+    lines:["矯正治療は","山登りです。","","患者さんと","歯科衛生士と","歯科医師が","同じ山を登る。","","頂上は","一生使える歯。"] },
+  { num:"018", cat:"矯正哲学", title:"矯正はチーム医療",
+    lines:["矯正治療は","チーム医療です。","","一人では登れない山も","チームなら登れる。","","私たちは","あなたのチームです。"] },
+  { num:"019", cat:"矯正哲学", title:"矯正は未来を作る治療",
+    lines:["矯正治療は","未来を作る治療。","","今の歯並びが","10年後の健康を","決めます。"] },
+  { num:"020", cat:"矯正哲学", title:"矯正は人生を変える",
+    lines:["矯正治療が","人生を変えた","という人がいます。","","笑えるようになった","自信が持てた","食事が楽しくなった","","歯が変わると","人生が変わる。"] },
+
+  // 予防哲学 (21-30)
+  { num:"021", cat:"予防哲学", title:"事前の一手が事後の百手に勝る",
+    lines:["事前の一手が","事後の百手に勝る。","","今日の小さなケアが","将来の大きな","治療を防ぎます。"] },
+  { num:"022", cat:"予防哲学", title:"歯医者は守る場所",
+    lines:["歯医者は","「治す場所」","ではありません。","","「守る場所」","です。","","痛くなってから","来る場所ではない。"] },
+  { num:"023", cat:"予防哲学", title:"予防は最高の治療",
+    lines:["予防は","最高の治療。","","治さなくていい歯は","最も健康な歯。","","守ることが","最強の医療です。"] },
+  { num:"024", cat:"予防哲学", title:"歯は守れる臓器",
+    lines:["歯は","守れる臓器です。","","正しいケアと","定期的な管理で","一生使い続けることが","できます。"] },
+  { num:"025", cat:"予防哲学", title:"歯科医療は未来医療",
+    lines:["歯科医療は","未来医療です。","","今の歯を診るのではなく","10年後・20年後の","歯を診ています。"] },
+  { num:"026", cat:"予防哲学", title:"治療より予防",
+    lines:["治療より","予防。","","これは歯科医療の","根本原則です。","","歯は削るたびに","弱くなる。"] },
+  { num:"027", cat:"予防哲学", title:"気づいた人から歯を守れる",
+    lines:["歯の価値に","気づいた人から","守れます。","","今日がその","気づきの日に","なりますように。"] },
+  { num:"028", cat:"予防哲学", title:"小さなケアが未来を変える",
+    lines:["毎日の","小さなケアが","未来を変えます。","","3分の歯磨きが","10年後の","人生を守る。"] },
+  { num:"029", cat:"予防哲学", title:"歯は習慣で守れる",
+    lines:["歯は","習慣で守れます。","","正しい磨き方","定期検診","食習慣","","この積み重ねが","歯の未来を作る。"] },
+  { num:"030", cat:"予防哲学", title:"未来は今日のケアで変わる",
+    lines:["未来は","今日のケアで","変わります。","","10年後の笑顔は","今日の選択が","作ります。"] },
+
+  // 患者哲学 (31-40)
+  { num:"031", cat:"患者哲学", title:"歯医者は敵ではない",
+    lines:["歯医者は","敵ではありません。","","歯を守る","パートナーです。","","怖い場所ではなく","守ってくれる場所。"] },
+  { num:"032", cat:"患者哲学", title:"歯科医療は人生のサポート",
+    lines:["歯科医療は","人生のサポートです。","","歯が健康だと","食事が楽しく","笑顔が増え","人生が豊かになる。"] },
+  { num:"033", cat:"患者哲学", title:"歯の未来は自分で守れる",
+    lines:["歯の未来は","自分で守れます。","","知識と習慣と","定期的なケアで","一生の歯を","手に入れられる。"] },
+  { num:"034", cat:"患者哲学", title:"歯は自分の責任で守る",
+    lines:["歯は","自分の責任で守る。","","歯科医院は","道具と知識を提供する。","","でも守るのは","あなた自身。"] },
+  { num:"035", cat:"患者哲学", title:"歯は一生使う道具",
+    lines:["歯は","一生使う道具です。","","大切に使えば","一生使える。","","消耗品ではなく","宝物として扱う。"] },
+  { num:"036", cat:"患者哲学", title:"歯の健康は人生の健康",
+    lines:["歯の健康は","人生の健康です。","","口腔と全身は","つながっています。","","歯を守ることは","体全体を守ること。"] },
+  { num:"037", cat:"患者哲学", title:"歯を守る人は人生を守る",
+    lines:["歯を守る人は","人生を守る人。","","自分の体を大切に","する習慣が","人生全体を","豊かにします。"] },
+  { num:"038", cat:"患者哲学", title:"歯の価値を知る人は幸せ",
+    lines:["歯の価値を","知っている人は","幸せです。","","失う前に気づき","守る行動ができる。","","知識が人生を守る。"] },
+  { num:"039", cat:"患者哲学", title:"歯を大切にする人は豊か",
+    lines:["歯を大切にする人は","人生が豊かです。","","食事・笑顔・会話・","健康すべてが","歯の上に成り立つ。"] },
+  { num:"040", cat:"患者哲学", title:"歯は人生の資本",
+    lines:["歯は","人生の資本です。","","資本は使うのではなく","増やすもの。","","歯を守ることは","人生への投資。"] },
+
+  // 医療哲学 (41-50)
+  { num:"041", cat:"医療哲学", title:"医療は価値創造",
+    lines:["医療は","価値創造です。","","病気を治すだけでなく","人生の質を高める","それが本質的な","医療の仕事。"] },
+  { num:"042", cat:"医療哲学", title:"歯科医療は人生医療",
+    lines:["歯科医療は","人生医療です。","","歯を診ているのではなく","その人の","人生全体を","診ています。"] },
+  { num:"043", cat:"医療哲学", title:"歯科医療は未来を作る仕事",
+    lines:["歯科医療は","未来を作る仕事。","","今日の治療が","患者さんの","10年後・20年後を","作ります。"] },
+  { num:"044", cat:"医療哲学", title:"医療は愛",
+    lines:["医療の本質は","愛です。","","患者さんの未来を","本気で考える。","","その想いが","最高の医療を生む。"] },
+  { num:"045", cat:"医療哲学", title:"医療は信頼",
+    lines:["医療は","信頼でできています。","","技術より先に","信頼がある。","","信頼なき医療は","医療ではない。"] },
+  { num:"046", cat:"医療哲学", title:"医療は責任",
+    lines:["医療は","責任です。","","患者さんの歯の未来に","責任を持つ。","","その覚悟が","医療者の本質。"] },
+  { num:"047", cat:"医療哲学", title:"医療は文化",
+    lines:["医療は","文化です。","","歯を守る文化が","広がれば","社会全体の","健康が変わる。"] },
+  { num:"048", cat:"医療哲学", title:"医療はチーム",
+    lines:["医療は","チームでするもの。","","一人の力より","チームの力。","","患者さんも","チームの一員です。"] },
+  { num:"049", cat:"医療哲学", title:"医療は教育",
+    lines:["医療は","教育でもある。","","歯の価値を伝え","守り方を教える。","","知識が人を","守ります。"] },
+  { num:"050", cat:"医療哲学", title:"医療は社会貢献",
+    lines:["医療は","社会貢献です。","","一人の歯を守ることで","その人の人生が変わり","社会が変わる。"] },
+
+  // モンテ哲学 (51-60)
+  { num:"051", cat:"モンテ哲学", title:"人生は選択",
+    lines:["人生は","選択の連続。","","歯を守るか","守らないか","その選択が","10年後を作る。"] },
+  { num:"052", cat:"モンテ哲学", title:"未来は設計できる",
+    lines:["未来は","設計できます。","","建物と同じように","歯も人生も","設計図が","あれば変わる。"] },
+  { num:"053", cat:"モンテ哲学", title:"歯の未来も設計できる",
+    lines:["歯の未来は","設計できます。","","今日から始める","正しいケアと","定期検診が","設計図になる。"] },
+  { num:"054", cat:"モンテ哲学", title:"歯は守れる",
+    lines:["歯は","守れます。","","「年だから仕方ない」","ではありません。","","知識と習慣で","歯は一生守れる。"] },
+  { num:"055", cat:"モンテ哲学", title:"歯は失ってからでは遅い",
+    lines:["歯は","失ってからでは","遅い。","","だから今","この瞬間に","気づいてほしい。"] },
+  { num:"056", cat:"モンテ哲学", title:"歯は人生の宝",
+    lines:["歯は","人生の宝です。","","お金では買えない","本物の宝。","","今ある歯を","大切に。"] },
+  { num:"057", cat:"モンテ哲学", title:"歯は文化",
+    lines:["歯は","文化です。","","歯を守る文化が","ある社会は","健康で豊かな","社会です。"] },
+  { num:"058", cat:"モンテ哲学", title:"歯は価値",
+    lines:["歯は","価値そのものです。","","その価値を","伝えることが","私の使命。"] },
+  { num:"059", cat:"モンテ哲学", title:"歯は財産",
+    lines:["歯は","財産です。","","失ってから気づく","本物の財産。","","守るうちに","守ってください。"] },
+  { num:"060", cat:"モンテ哲学", title:"歯は誇り",
+    lines:["健康な歯は","誇りです。","","自分で守った","自分の歯。","","それは人生の","勲章です。"] },
+
+  // 文化哲学 (61-70)
+  { num:"061", cat:"文化哲学", title:"歯を守る文化を作る",
+    lines:["歯を守る文化を","作りたい。","","一人が気づき","一人が守り","それが広がっていく。"] },
+  { num:"062", cat:"文化哲学", title:"歯の価値を伝える",
+    lines:["歯の価値を","伝えること。","","それが私の","矯正専門医としての","使命です。"] },
+  { num:"063", cat:"文化哲学", title:"歯科医療は文化",
+    lines:["歯科医療は","文化です。","","技術だけでなく","思想と哲学が","医療を文化にする。"] },
+  { num:"064", cat:"文化哲学", title:"歯を大切にする社会",
+    lines:["歯を大切にする","社会を作りたい。","","歯が健康な人が増えれば","社会全体が","豊かになる。"] },
+  { num:"065", cat:"文化哲学", title:"歯を守る教育",
+    lines:["歯を守る教育が","必要です。","","子どもの頃から","歯の価値を知れば","大人になっても","守れる。"] },
+  { num:"066", cat:"文化哲学", title:"歯は人生教育",
+    lines:["歯のケアは","人生教育です。","","自分の体を大切に","する習慣が","人生全体を","変えていく。"] },
+  { num:"067", cat:"文化哲学", title:"歯科医療は未来教育",
+    lines:["歯科医療は","未来への教育。","","今日伝えた知識が","患者さんの","10年後を作る。"] },
+  { num:"068", cat:"文化哲学", title:"歯の文化は広がる",
+    lines:["歯の文化は","広がります。","","一人が守れば","その笑顔が","周りの人にも","伝わる。"] },
+  { num:"069", cat:"文化哲学", title:"歯を守る人を増やす",
+    lines:["歯を守る人を","一人でも多く","増やしたい。","","それが私が","矯正専門医で","ある理由。"] },
+  { num:"070", cat:"文化哲学", title:"歯の価値革命",
+    lines:["歯の価値革命を","起こしたい。","","「歯は消耗品」から","「歯は一生の財産」へ。","","この意識を変えることが","私の夢です。"] },
+
+  // 医院哲学 (71-80)
+  { num:"071", cat:"医院哲学", title:"医院はチーム",
+    lines:["医院は","チームです。","","歯科医師","歯科衛生士","スタッフ全員が","同じ方向を向く。"] },
+  { num:"072", cat:"医院哲学", title:"医院は成長の場所",
+    lines:["医院は","成長の場所。","","患者さんも","スタッフも","医師も","共に成長する。"] },
+  { num:"073", cat:"医院哲学", title:"医院は人生を支える",
+    lines:["医院は","人生を支える場所。","","歯を通して","患者さんの","人生全体を","支えたい。"] },
+  { num:"074", cat:"医院哲学", title:"医院は未来を作る",
+    lines:["医院は","未来を作る場所。","","一本の歯を守ることで","その人の","未来が変わる。"] },
+  { num:"075", cat:"医院哲学", title:"医院は信頼でできている",
+    lines:["医院は","信頼でできています。","","技術・知識・接遇","すべての積み重ねが","信頼になる。"] },
+  { num:"076", cat:"医院哲学", title:"医院は感謝",
+    lines:["医院は","感謝でできています。","","来てくださる患者さん","共に働くスタッフ","全員への感謝が","医院を作る。"] },
+  { num:"077", cat:"医院哲学", title:"医院は文化",
+    lines:["良い医院は","文化を持っています。","","技術だけでなく","思想・哲学・使命が","医院を文化にする。"] },
+  { num:"078", cat:"医院哲学", title:"医院は使命",
+    lines:["医院の本質は","使命です。","","何のために","この医院があるのか。","","その問いに答え続ける。"] },
+  { num:"079", cat:"医院哲学", title:"医院は教育",
+    lines:["医院は","教育の場所です。","","患者さんへの教育","スタッフへの教育","それが医院を","強くします。"] },
+  { num:"080", cat:"医院哲学", title:"医院は社会貢献",
+    lines:["医院は","社会貢献の場所。","","一人の歯を守ることが","積み重なって","社会を変えていく。"] },
+
+  // 人生哲学 (81-90)
+  { num:"081", cat:"人生哲学", title:"人生は選択の連続",
+    lines:["人生は","選択の連続です。","","歯を守る選択も","人生を守る選択も","今日からできる。"] },
+  { num:"082", cat:"人生哲学", title:"小さな選択が未来を変える",
+    lines:["小さな選択が","未来を変えます。","","今日の歯磨きが","10年後の笑顔を","作っています。"] },
+  { num:"083", cat:"人生哲学", title:"歯も人生も設計できる",
+    lines:["歯も人生も","設計できます。","","設計なき人生より","設計ある人生が","美しい。"] },
+  { num:"084", cat:"人生哲学", title:"未来は作れる",
+    lines:["未来は","作れます。","","歯の未来も","人生の未来も","今日の選択で","変わります。"] },
+  { num:"085", cat:"人生哲学", title:"行動が未来を作る",
+    lines:["行動が","未来を作ります。","","知っているだけでは","変わらない。","","動いた人だけが","変われる。"] },
+  { num:"086", cat:"人生哲学", title:"信念が未来を作る",
+    lines:["信念が","未来を作ります。","","「歯を守れる」","という信念が","守る行動を生む。"] },
+  { num:"087", cat:"人生哲学", title:"人生は価値創造",
+    lines:["人生は","価値創造です。","","歯を守ることで","笑顔という価値を","健康という価値を","作れる。"] },
+  { num:"088", cat:"人生哲学", title:"人生は貢献",
+    lines:["人生は","貢献です。","","健康な歯があれば","美味しく食べ","笑顔で","人生に貢献できる。"] },
+  { num:"089", cat:"人生哲学", title:"人生は成長",
+    lines:["人生は","成長です。","","歯を守る習慣が","人生全体を","成長させていく。"] },
+  { num:"090", cat:"人生哲学", title:"人生は感謝",
+    lines:["人生は","感謝です。","","今日も噛めること","笑えること","それ自体が","奇跡です。"] },
+
+  // モンテの使命 (91-100)
+  { num:"091", cat:"モンテの使命", title:"歯の価値を伝える",
+    lines:["私の使命は","歯の価値を","伝えること。","","一人でも多くの人に","歯の本当の価値を","知ってほしい。"] },
+  { num:"092", cat:"モンテの使命", title:"歯を守る文化を作る",
+    lines:["歯を守る文化を","日本に作りたい。","","「痛くなったら行く」","から","「守るために行く」へ。"] },
+  { num:"093", cat:"モンテの使命", title:"歯科医療を進化させる",
+    lines:["歯科医療を","進化させたい。","","治療する医療から","守る医療へ。","","この進化が","日本を変える。"] },
+  { num:"094", cat:"モンテの使命", title:"矯正治療を正しく伝える",
+    lines:["矯正治療を","正しく伝えたい。","","美容ではなく健康。","投資ではなく未来設計。","それが矯正の","本当の価値。"] },
+  { num:"095", cat:"モンテの使命", title:"歯を守る人を増やす",
+    lines:["歯を守る人を","増やしたい。","","一人の変化が","家族を変え","社会を変えていく。"] },
+  { num:"096", cat:"モンテの使命", title:"歯科医療の未来を作る",
+    lines:["歯科医療の","未来を作りたい。","","次世代の子どもたちに","歯を守る文化が","当たり前の社会を。"] },
+  { num:"097", cat:"モンテの使命", title:"歯で人生を守る",
+    lines:["歯で","人生を守る。","","それが矯正専門医","モンテの","存在意義です。"] },
+  { num:"098", cat:"モンテの使命", title:"歯の文化を広げる",
+    lines:["歯の文化を","広げていきたい。","","この哲学が","日本中に広がった時","社会が変わる。"] },
+  { num:"099", cat:"モンテの使命", title:"歯科医療を誇りにする",
+    lines:["歯科医療を","誇りにしたい。","","歯を守る仕事に","誇りを持って","毎日を生きる。"] },
+  { num:"100", cat:"モンテの使命", title:"歯の未来を守る",
+    lines:["歯の未来を","守ること。","","それが","モンテ哲学の","すべてです。","","あなたの歯の未来を","共に守りましょう。"] },
+];
+
+/* ============================================================
+   THEMES  — Apple-inspired
+   ============================================================ */
+const THEMES = {
+  white: {
+    bg: '#ffffff',
+    fg: '#1d1d1f',
+    titleColor: '#1d1d1f',
+    accent: '#0071e3',
+    sub: '#86868b',
+    numColor: '#0071e3',
+    logoColor: '#6e6e73',
+    gradient: null,
+  },
+  black: {
+    bg: '#000000',
+    fg: '#f5f5f7',
+    titleColor: '#f5f5f7',
+    accent: '#2997ff',
+    sub: '#6e6e73',
+    numColor: '#2997ff',
+    logoColor: '#6e6e73',
+    gradient: null,
+  },
+  warm: {
+    bg: '#faf6ef',
+    fg: '#1d1209',
+    titleColor: '#1d1209',
+    accent: '#8b5c2a',
+    sub: '#a07040',
+    numColor: '#8b5c2a',
+    logoColor: '#a07040',
+    gradient: null,
+  },
+  navy: {
+    bg: '#0d1b2e',
+    fg: '#f5f0e8',
+    titleColor: '#f5f0e8',
+    accent: '#c8a84b',
+    sub: '#6080a0',
+    numColor: '#c8a84b',
+    logoColor: '#c8a84b',
+    gradient: null,
+  },
+  apple_dark: {
+    bg: '#1c1c1e',
+    fg: '#f2f2f7',
+    titleColor: '#f2f2f7',
+    accent: '#30d158',
+    sub: '#48484a',
+    numColor: '#30d158',
+    logoColor: '#636366',
+    gradient: null,
+  },
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let currentIndex = 0;
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+function buildSidebar() {
+  const list = document.getElementById('postList');
+  let lastCat = '';
+  POSTS.forEach((p, i) => {
+    if (p.cat !== lastCat) {
+      const div = document.createElement('div');
+      div.className = 'category-label';
+      div.textContent = p.cat;
+      list.appendChild(div);
+      lastCat = p.cat;
+    }
+    const item = document.createElement('div');
+    item.className = 'post-item' + (i === 0 ? ' active' : '');
+    item.id = 'item-' + i;
+    item.innerHTML = `<span class="num">${p.num}</span><span class="title">${p.title}</span>`;
+    item.onclick = () => selectPost(i);
+    list.appendChild(item);
+  });
+}
+
+function selectPost(i) {
+  document.querySelectorAll('.post-item').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById('item-' + i);
+  el.classList.add('active');
+  el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  currentIndex = i;
+  document.getElementById('posLabel').textContent = `${i+1} / 100`;
+  render();
+  updateCaption();
+}
+
+/* ============================================================
+   RENDER — Apple aesthetic
+   ============================================================ */
+function getFontStack(weight) {
+  const sel = document.getElementById('fontSelect').value;
+  if (sel === 'serif') {
+    return `${weight} 1px 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif`;
+  }
+  return `${weight} 1px -apple-system, 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', Helvetica, sans-serif`;
+}
+
+function setFont(ctx, sizePx, weight='400') {
+  const sel = document.getElementById('fontSelect').value;
+  if (sel === 'serif') {
+    ctx.font = `${weight} ${sizePx}px 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif`;
+  } else {
+    ctx.font = `${weight} ${sizePx}px -apple-system, 'SF Pro JP', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', Helvetica, sans-serif`;
+  }
+}
+
+function render() {
+  const canvas = document.getElementById('previewCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = 1080, H = 1080;
+  const t = THEMES[document.getElementById('themeSelect').value];
+  const post = POSTS[currentIndex];
+  const align = document.getElementById('layoutSelect').value;
+  const textX = align === 'left' ? 100 : W / 2;
+  const textAlign = align === 'left' ? 'left' : 'center';
+
+  ctx.clearRect(0, 0, W, H);
+
+  /* ── Background ── */
+  ctx.fillStyle = t.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  /* ── Subtle background texture (very light grid) ── */
+  ctx.strokeStyle = t.fg;
+  ctx.globalAlpha = 0.025;
+  ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 80) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y < H; y += 80) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  /* ── Number badge (top) ── */
+  setFont(ctx, 28, '600');
+  ctx.fillStyle = t.numColor;
+  ctx.textAlign = 'center';
+  ctx.letterSpacing = '0.12em';
+  ctx.fillText(`モンテ哲学  ${post.num}`, W / 2, 108);
+
+  /* ── Thin separator line (top) ── */
+  ctx.strokeStyle = t.accent;
+  ctx.globalAlpha = 0.25;
+  ctx.lineWidth = 1;
+  const lineY = 130;
+  ctx.beginPath();
+  ctx.moveTo(align === 'left' ? 100 : 200, lineY);
+  ctx.lineTo(align === 'left' ? 500 : W - 200, lineY);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  /* ── Main body text ── */
+  const rawLines = post.lines;
+  const contentLines = rawLines.filter(l => l.trim() !== '');
+  const hasBreaks = rawLines.some(l => l === '');
+
+  // Dynamic font sizing based on content
+  let baseFontSize;
+  const maxLen = Math.max(...contentLines.map(l => l.length));
+  if (contentLines.length <= 3) {
+    baseFontSize = maxLen > 10 ? 80 : 96;
+  } else if (contentLines.length <= 5) {
+    baseFontSize = maxLen > 12 ? 70 : 82;
+  } else if (contentLines.length <= 7) {
+    baseFontSize = maxLen > 12 ? 62 : 72;
+  } else {
+    baseFontSize = maxLen > 12 ? 54 : 64;
+  }
+
+  const lineH = baseFontSize * 1.55;
+  const blockH = contentLines.length * lineH + (hasBreaks ? lineH * 0.4 : 0);
+  let curY = (H - blockH) / 2 + baseFontSize * 0.9;
+
+  ctx.textAlign = textAlign;
+
+  rawLines.forEach(line => {
+    if (line === '') {
+      curY += lineH * 0.45;
+      return;
+    }
+    // Shadow for depth
+    ctx.shadowColor = t.bg === '#ffffff' || t.bg === '#faf6ef'
+      ? 'rgba(0,0,0,0.04)'
+      : 'rgba(0,0,0,0.4)';
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 3;
+
+    setFont(ctx, baseFontSize, '700');
+    ctx.fillStyle = t.fg;
+    ctx.fillText(line, textX, curY);
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    curY += lineH;
+  });
+
+  /* ── Accent dot ── */
+  const dotY = H - 200;
+  ctx.fillStyle = t.accent;
+  ctx.globalAlpha = 0.9;
+  const dotX = align === 'left' ? 100 : W / 2;
+  ctx.beginPath();
+  ctx.arc(dotX, dotY, 3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  /* ── Bottom separator ── */
+  ctx.strokeStyle = t.accent;
+  ctx.globalAlpha = 0.2;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(align === 'left' ? 100 : 200, H - 175);
+  ctx.lineTo(align === 'left' ? 500 : W - 200, H - 175);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  /* ── Clinic name (bottom) ── */
+  setFont(ctx, 26, '400');
+  ctx.fillStyle = t.logoColor;
+  ctx.textAlign = align === 'left' ? 'left' : 'center';
+  ctx.fillText('モンテ矯正歯科', align === 'left' ? 100 : W / 2, H - 132);
+
+  setFont(ctx, 22, '300');
+  ctx.fillStyle = t.sub;
+  ctx.fillText('歯の価値文化をつくる', align === 'left' ? 100 : W / 2, H - 95);
+
+  return canvas;
+}
+
+/* ============================================================
+   CAPTION
+   ============================================================ */
+const HASHTAGS = '#モンテ哲学 #歯の価値 #矯正歯科 #予防歯科 #歯科医師 #歯並び #矯正専門医 #モンテ矯正歯科';
+
+function updateCaption() {
+  const p = POSTS[currentIndex];
+  const body = p.lines.map(l => l === '' ? '' : l).join('\n');
+  document.getElementById('captionText').textContent =
+    `モンテ哲学${p.num}\n\n${body}\n\n${HASHTAGS}`;
+}
+
+function copyCaption() {
+  navigator.clipboard.writeText(document.getElementById('captionText').textContent).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'コピーしました ✓';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'コピー'; btn.classList.remove('done'); }, 2000);
+  });
+}
+
+/* ============================================================
+   NAV & DOWNLOAD
+   ============================================================ */
+function prevPost() { if (currentIndex > 0) selectPost(currentIndex - 1); }
+function nextPost() { if (currentIndex < POSTS.length - 1) selectPost(currentIndex + 1); }
+
+function downloadCurrent() {
+  render();
+  const canvas = document.getElementById('previewCanvas');
+  const link = document.createElement('a');
+  link.download = `monte-philosophy-${POSTS[currentIndex].num}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+async function downloadAll() {
+  const prog = document.getElementById('batchProgress');
+  const bar  = document.getElementById('batchBar');
+  const lbl  = document.getElementById('batchLabel');
+  prog.style.display = 'block';
+  const saved = currentIndex;
+
+  for (let i = 0; i < POSTS.length; i++) {
+    currentIndex = i;
+    render();
+    const canvas = document.getElementById('previewCanvas');
+    await new Promise(r => setTimeout(r, 80));
+    const a = document.createElement('a');
+    a.download = `monte-philosophy-${POSTS[i].num}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    bar.value = i + 1;
+    lbl.textContent = `生成中... ${i+1} / 100 枚`;
+    await new Promise(r => setTimeout(r, 180));
+  }
+
+  lbl.textContent = '全100枚 完了 ✓';
+  selectPost(saved);
+  setTimeout(() => { prog.style.display = 'none'; }, 3000);
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+buildSidebar();
+render();
+updateCaption();
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') nextPost();
+  if (e.key === 'ArrowLeft')  prevPost();
+});
+</script>
+</body>
+</html>
