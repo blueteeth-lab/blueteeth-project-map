@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ホワイトニング | モンテ矯正歯科クリニック</title>
+  <meta name="description" content="歯の白さを、科学で。モンテ矯正歯科クリニックのホワイトニングは、あなたの歯質を精密に分析したうえで、最適なプランを提案します。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --bg-blue: #eef5ff;
+      --text: #1d1d1f;
+      --sub: #6e6e73;
+      --line: #d2d2d7;
+      --navy: #10233f;
+      --blue: #0071e3;
+      --blue-soft: #e8f1fd;
+      --gold: #c9a84c;
+      --gold-soft: #fdf8ee;
+      --max: 1160px;
+      --radius: 28px;
+      --shadow: 0 12px 40px rgba(0,0,0,0.06);
+      --font-en: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-jp: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-jp); color: var(--text); background: var(--bg); line-height: 1.85; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .section { padding: 110px 0; }
+    .eyebrow { font-family: var(--font-en); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sub); margin-bottom: 18px; }
+    .center { text-align: center; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 14px 30px; font-size: 15px; font-weight: 500; transition: 0.25s ease; cursor: pointer; border: none; white-space: nowrap; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #0077ed; transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: #b8973d; transform: translateY(-1px); }
+    .btn-secondary { border: 1px solid var(--blue); color: var(--blue); background: transparent; }
+    .btn-secondary:hover { background: var(--blue-soft); }
+
+    /* ナビ */
+    header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { font-family: var(--font-en); font-size: 15px; font-weight: 600; color: var(--navy); letter-spacing: 0.04em; }
+    .logo span { color: var(--gold); }
+    .nav { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .nav a { font-size: 13px; color: var(--text); }
+    .nav a:hover { color: var(--blue); }
+    .nav-cta { padding: 9px 16px; font-size: 13px; }
+
+    /* ヒーロー */
+    .hero { background: linear-gradient(160deg, var(--navy) 0%, #1a3a5c 100%); color: #fff; padding: 100px 0 80px; }
+    .hero-badge { display: inline-block; background: var(--gold); color: #fff; font-size: 11px; font-family: var(--font-en); letter-spacing: 0.15em; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; margin-bottom: 28px; }
+    .hero h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 700; line-height: 1.15; margin-bottom: 24px; }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero-sub { font-size: 17px; color: rgba(255,255,255,0.75); max-width: 520px; margin-bottom: 40px; line-height: 1.8; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-visual { margin-top: 60px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .hero-stat { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 24px; }
+    .hero-stat-num { font-family: var(--font-en); font-size: 36px; font-weight: 700; color: var(--gold); }
+    .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+    /* なぜモンテのホワイトニングか */
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 60px; }
+    .why-card { background: var(--bg-soft); border-radius: var(--radius); padding: 36px 32px; }
+    .why-icon { width: 48px; height: 48px; background: var(--blue-soft); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 20px; }
+    .why-card h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .why-card p { font-size: 14px; color: var(--sub); line-height: 1.8; }
+
+    /* ステップ */
+    .steps-bg { background: var(--bg-soft); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; margin-top: 60px; position: relative; }
+    .step { padding: 32px 24px; position: relative; }
+    .step-num { font-family: var(--font-en); font-size: 11px; font-weight: 600; letter-spacing: 0.15em; color: var(--blue); text-transform: uppercase; margin-bottom: 12px; }
+    .step h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .step p { font-size: 13px; color: var(--sub); line-height: 1.75; }
+    .step::after { content: "→"; position: absolute; right: -8px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--line); }
+    .step:last-child::after { display: none; }
+
+    /* プラン */
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 60px; }
+    .plan-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 36px 32px; position: relative; }
+    .plan-card.featured { border-color: var(--gold); background: var(--gold-soft); }
+    .plan-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #fff; font-size: 11px; padding: 4px 16px; border-radius: 999px; white-space: nowrap; font-family: var(--font-en); letter-spacing: 0.1em; }
+    .plan-name { font-size: 13px; font-family: var(--font-en); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sub); margin-bottom: 10px; }
+    .plan-price { font-family: var(--font-en); font-size: 40px; font-weight: 700; color: var(--navy); }
+    .plan-price span { font-size: 16px; font-weight: 400; color: var(--sub); }
+    .plan-desc { font-size: 13px; color: var(--sub); margin: 12px 0 24px; line-height: 1.75; }
+    .plan-list { list-style: none; margin-bottom: 28px; }
+    .plan-list li { font-size: 13px; color: var(--text); padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: flex-start; }
+    .plan-list li::before { content: "✓"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+    /* FAQ */
+    .faq-list { margin-top: 60px; display: flex; flex-direction: column; gap: 1px; }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; cursor: pointer; gap: 16px; }
+    .faq-q span { font-size: 15px; font-weight: 500; }
+    .faq-q::after { content: "+"; font-size: 20px; color: var(--sub); flex-shrink: 0; }
+    .faq-a { padding: 0 0 24px; font-size: 14px; color: var(--sub); line-height: 1.85; }
+
+    /* CTA */
+    .cta-section { background: linear-gradient(135deg, var(--navy), #1a3a5c); color: #fff; text-align: center; }
+    .cta-section h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; margin-bottom: 16px; }
+    .cta-section p { font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 36px; }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* フッター */
+    footer { background: var(--navy); color: rgba(255,255,255,0.5); padding: 40px 0; font-size: 12px; text-align: center; }
+    footer a { color: rgba(255,255,255,0.5); }
+    footer a:hover { color: #fff; }
+    .footer-nav { display: flex; gap: 24px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+      .hero { padding: 72px 0 60px; }
+      .hero-visual { grid-template-columns: 1fr 1fr; }
+      .nav { gap: 12px; }
+      .steps { grid-template-columns: 1fr; }
+      .step::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <a href="/" class="logo">Blue<span>Teeth</span>® <span style="color:var(--sub);font-weight:400;">/ Whitening</span></a>
+    <nav class="nav">
+      <a href="/">メインサイト</a>
+      <a href="/ortho/">矯正</a>
+      <a href="/map/">プロジェクトマップ</a>
+      <a href="#cta" class="btn btn-gold nav-cta">無料カウンセリング</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-badge">Whitening</div>
+    <h1>歯の白さを、<br /><em>科学で。</em></h1>
+    <p class="hero-sub">あなたの歯質を精密に分析したうえで、最適なホワイトニングプランを提案。一度きりの体験ではなく、長く続く白さをデザインします。</p>
+    <div class="hero-btns">
+      <a href="#plans" class="btn btn-gold">プランを見る</a>
+      <a href="#cta" class="btn btn-secondary" style="color:#fff;border-color:rgba(255,255,255,0.4);">無料カウンセリング</a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-stat">
+        <div class="hero-stat-num">2〜8</div>
+        <div class="hero-stat-label">シェード改善（目安）</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">60<span style="font-size:18px;">分〜</span></div>
+        <div class="hero-stat-label">施術時間</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">0</div>
+        <div class="hero-stat-label">カウンセリング費用</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow center">Why Monte</p>
+    <h2 class="center" style="font-size:clamp(26px,4vw,38px);font-weight:700;color:var(--navy);margin-bottom:16px;">なぜモンテのホワイトニングか</h2>
+    <p class="center" style="color:var(--sub);font-size:15px;max-width:520px;margin:0 auto;">市販品や格安サロンとの決定的な違いは、<br />「歯質診断」から始まる点にあります。</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🔬</div>
+        <h3>歯質分析から始める</h3>
+        <p>施術前に歯の状態を詳しく診断。エナメル質の厚さや着色の原因を特定し、あなたに最適な薬剤と濃度を選択します。</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h3>オフィス＋ホームの組み合わせ</h3>
+        <p>クリニックでの即効性の高いオフィスホワイトニングと、自宅でじっくり続けるホームホワイトニングを組み合わせ、持続する白さを実現します。</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🦷</div>
+        <h3>矯正専門医が監修</h3>
+        <p>矯正治療と並行してホワイトニングを行う場合も、歯への影響を最小限にしながら最大の効果を引き出せます。</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📋</div>
+        <h3>アフターケアまでサポート</h3>
+        <p>施術後の食事指導・ケア方法をていねいにお伝えします。白さを長持ちさせるための生活習慣も一緒に考えます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section steps-bg">
+  <div class="wrap">
+    <p class="eyebrow center">Flow</p>
+    <h2 class="center" style="font-size:clamp(26px,4vw,38px);font-weight:700;color:var(--navy);margin-bottom:16px;">施術の流れ</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Step 01</div>
+        <h3>無料カウンセリング</h3>
+        <p>現状の歯の色・状態・ご希望をヒアリング。最適なプランをご提案します。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 02</div>
+        <h3>歯質診断</h3>
+        <p>シェードガイドで現在の色を記録。エナメル質の状態を確認します。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 03</div>
+        <h3>施術</h3>
+        <p>クリニックにてオフィスホワイトニングを実施。即日効果を実感いただけます。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 04</div>
+        <h3>ホームケア</h3>
+        <p>カスタムトレーとジェルをお渡し。自宅でじっくり白さを定着させます。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 05</div>
+        <h3>定期チェック</h3>
+        <p>色の維持状況を確認。必要に応じてタッチアップのご提案も行います。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="plans">
+  <div class="wrap">
+    <p class="eyebrow center">Plans</p>
+    <h2 class="center" style="font-size:clamp(26px,4vw,38px);font-weight:700;color:var(--navy);margin-bottom:16px;">ホワイトニングプラン</h2>
+    <p class="center" style="color:var(--sub);font-size:15px;max-width:500px;margin:0 auto 0;">すべてのプランにカウンセリング・歯質診断が含まれます。</p>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-name">Home</div>
+        <div class="plan-price">¥38,000<span>〜</span></div>
+        <p class="plan-desc">自宅でじっくり続けたい方に。カスタムトレーとホームジェルのセット。</p>
+        <ul class="plan-list">
+          <li>歯質診断</li>
+          <li>カスタムトレー作製</li>
+          <li>ホームジェル2週間分</li>
+          <li>アフターカウンセリング</li>
+        </ul>
+        <a href="#cta" class="btn btn-secondary" style="width:100%;justify-content:center;">相談する</a>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Office + Home</div>
+        <div class="plan-price">¥68,000<span>〜</span></div>
+        <p class="plan-desc">即効性と持続性を両立。クリニック施術＋ホームケアのコンビネーション。</p>
+        <ul class="plan-list">
+          <li>歯質診断</li>
+          <li>オフィスホワイトニング（60分）</li>
+          <li>カスタムトレー作製</li>
+          <li>ホームジェル4週間分</li>
+          <li>1か月後チェックアップ</li>
+        </ul>
+        <a href="#cta" class="btn btn-gold" style="width:100%;justify-content:center;">このプランを選ぶ</a>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Premium</div>
+        <div class="plan-price">¥98,000<span>〜</span></div>
+        <p class="plan-desc">最上位の白さを求める方へ。複数回施術と長期サポートが付属します。</p>
+        <ul class="plan-list">
+          <li>歯質診断</li>
+          <li>オフィスホワイトニング（×2回）</li>
+          <li>カスタムトレー作製</li>
+          <li>ホームジェル8週間分</li>
+          <li>3か月・6か月チェックアップ</li>
+          <li>タッチアップ1回無料</li>
+        </ul>
+        <a href="#cta" class="btn btn-secondary" style="width:100%;justify-content:center;">相談する</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section steps-bg">
+  <div class="wrap">
+    <p class="eyebrow center">FAQ</p>
+    <h2 class="center" style="font-size:clamp(26px,4vw,38px);font-weight:700;color:var(--navy);margin-bottom:0;">よくある質問</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q"><span>ホワイトニングで歯が傷みますか？</span></div>
+        <div class="faq-a">適切な濃度と施術方法を守れば、歯のエナメル質を傷つけることはありません。当院では施術前の歯質診断を必ず行い、お一人おひとりに合った薬剤を選択しています。知覚過敏が強い方には低刺激のジェルをご提案します。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>矯正中でもホワイトニングできますか？</span></div>
+        <div class="faq-a">ブラケット矯正中は装置が邪魔になるためホワイトニングはお勧めできませんが、マウスピース矯正（インビザライン等）中であれば可能な場合があります。矯正治療終了後にホワイトニングを行うのが最も効果的です。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>効果はどのくらい続きますか？</span></div>
+        <div class="faq-a">個人差がありますが、適切なホームケアと定期的なタッチアップで1〜2年程度持続する方が多いです。コーヒー・赤ワイン・喫煙などの習慣によって色戻りが早まることがあります。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>クラウンやセラミックにも効果がありますか？</span></div>
+        <div class="faq-a">ホワイトニング剤は天然歯にのみ作用します。人工の被せ物（クラウン・セラミック等）には効果がありません。そのため施術前に歯の状態を確認し、必要に応じて人工歯の色に合わせた対応策をご提案します。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section" id="cta">
+  <div class="wrap">
+    <p class="eyebrow center" style="color:rgba(255,255,255,0.5);">Free Consultation</p>
+    <h2>まずは無料カウンセリングから。</h2>
+    <p>歯質診断・ご要望ヒアリングまで、費用は一切かかりません。<br />お気軽にご相談ください。</p>
+    <div class="cta-btns">
+      <a href="https://lin.ee/example" class="btn btn-gold">LINEで予約する</a>
+      <a href="tel:0000000000" class="btn btn-secondary" style="color:#fff;border-color:rgba(255,255,255,0.4);">電話で問い合わせる</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav class="footer-nav">
+      <a href="/">メインサイト</a>
+      <a href="/whitening/">ホワイトニング</a>
+      <a href="/ortho/">矯正</a>
+      <a href="/map/">プロジェクトマップ</a>
+    </nav>
+    <p>© 2025 モンテ矯正歯科クリニック</p>
+  </div>
+</footer>
+
+</body>
+</html>

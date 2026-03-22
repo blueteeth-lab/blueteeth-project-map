@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>思想を、手に取る。— BlueTeeth® Merch & Products</title>
+  <meta name="description" content="BlueTeeth®は物を売らない。100歳まで歯を守る人の哲学を、プロダクトという形で届ける。"/>
+  <style>
+    :root{
+      --bg:#f4f6fb;--white:#fff;--bg2:#eef1f8;
+      --text:#0f1623;--muted:#5c6880;--muted2:#8898b0;
+      --line:rgba(0,0,0,0.07);--line2:rgba(0,0,0,0.12);
+      --shadow-sm:0 2px 12px rgba(0,0,0,0.05);
+      --shadow:0 6px 32px rgba(0,0,0,0.09);
+      --shadow-lg:0 16px 56px rgba(0,0,0,0.12);
+      --max:1060px;
+      --brand:#0a1f5c;
+      --c1:#0064d0;
+      --c2:#0891b2;
+      --c3:#059669;
+      --c4:#7c3aed;
+      --c5:#db2777;
+      --r:20px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(calc(100% - 40px),var(--max));margin:0 auto}
+
+    /* ── COVER ── */
+    .cover{background:linear-gradient(135deg,#061840,#0a2a70 50%,#0a3a6a);color:#fff;padding:88px 24px 72px;text-align:center;position:relative;overflow:hidden}
+    .cover::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(0,145,178,0.35),transparent 65%);pointer-events:none}
+    .cover::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 40% at 80% 100%,rgba(0,100,208,0.15),transparent 60%);pointer-events:none}
+    .cover-badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;padding:7px 18px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);font-size:12px;font-weight:700;letter-spacing:0.08em;color:rgba(255,255,255,0.75);position:relative}
+    .cover-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#38bdf8;box-shadow:0 0 12px #38bdf8;flex-shrink:0}
+    .cover h1{font-size:clamp(40px,7vw,80px);font-weight:800;letter-spacing:-0.05em;line-height:1.0;position:relative;margin-bottom:16px}
+    .cover h1 span{color:#38bdf8}
+    .cover-copy{font-size:clamp(16px,2.2vw,20px);color:rgba(255,255,255,0.6);margin:0 auto 32px;max-width:560px;line-height:1.7;position:relative}
+    .cover-sub{font-size:13px;color:rgba(255,255,255,0.35);position:relative}
+
+    /* ── NAV ── */
+    .snav{position:sticky;top:0;z-index:80;background:rgba(255,255,255,0.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+    .snav-inner{width:min(calc(100% - 32px),var(--max));margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;gap:0}
+    .snav-inner::-webkit-scrollbar{display:none}
+    .snav-link{flex-shrink:0;padding:15px 16px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap}
+    .snav-link:hover{color:var(--text)}
+    .snav-link.on{color:var(--c2);border-color:var(--c2)}
+
+    /* ── SECTIONS ── */
+    .sec{padding:88px 0}
+    .sec.alt{background:var(--white)}
+    .eyebrow{font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:10px}
+    .sec-title{font-size:clamp(26px,4.5vw,44px);font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-bottom:14px}
+    .sec-lead{font-size:16px;color:var(--muted);max-width:640px;line-height:1.8;margin-bottom:48px}
+
+    /* ── PRODUCT CARDS ── */
+    .product-hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px;align-items:stretch}
+    .product-main{background:linear-gradient(135deg,#061840,#0a2a70 60%,#083a80);border-radius:28px;padding:48px 40px;color:#fff;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+    .product-main::before{content:"";position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(56,189,248,0.12);pointer-events:none}
+    .product-main .tag{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.3);font-size:11px;font-weight:700;letter-spacing:0.1em;color:#38bdf8;margin-bottom:20px}
+    .product-side{display:grid;gap:16px}
+    .product-card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px 24px;box-shadow:var(--shadow-sm);transition:transform .3s,box-shadow .3s}
+    .product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .product-card .label{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:8px}
+    .product-card h3{font-size:17px;font-weight:800;margin-bottom:6px;letter-spacing:-0.01em}
+    .product-card p{font-size:13px;color:var(--muted);line-height:1.7}
+    .tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+    .tag-sm{font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px}
+
+    /* ── COMPARISON ── */
+    .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+    .vs-col{padding:36px 32px}
+    .vs-col.bad{background:#faf5ff;border-right:1px solid var(--line)}
+    .vs-col.good{background:linear-gradient(135deg,rgba(8,145,178,0.06),rgba(0,100,208,0.03))}
+    .vs-head{font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+    .vs-item{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.65}
+    .vs-item:last-child{border-bottom:none}
+    .vs-item .bad-txt{color:var(--muted2);text-decoration:line-through}
+    .vs-item .good-txt{color:var(--text);font-weight:600}
+
+    /* ── INDUSTRY TABLE ── */
+    .industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .industry-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px 20px;box-shadow:var(--shadow-sm)}
+    .industry-card .icon{font-size:28px;margin-bottom:12px}
+    .industry-card .from{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .industry-card h4{font-size:15px;font-weight:800;margin-bottom:6px;letter-spacing:-0.01em}
+    .industry-card p{font-size:13px;color:var(--muted);line-height:1.65}
+    .industry-card .apply{margin-top:12px;padding:10px 14px;background:var(--bg);border-radius:12px;font-size:12px;color:var(--text);font-weight:600}
+    .industry-card .apply span{color:var(--c2);display:block;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px}
+
+    /* ── LANGUAGE TABLE ── */
+    .lang-table{width:100%;border-collapse:collapse}
+    .lang-table th{text-align:left;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:12px 16px;background:var(--bg2);color:var(--muted)}
+    .lang-table td{padding:16px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+    .lang-table tr:last-child td{border-bottom:none}
+    .lang-table td.ng{color:var(--muted2);background:#fafafa}
+    .lang-table td.ok{color:var(--text);font-weight:600}
+    .lang-table td.why{color:var(--muted);font-size:12px;line-height:1.6}
+
+    /* ── ROADMAP MINI ── */
+    .phase-list{display:grid;gap:16px}
+    .phase-item{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start;padding:24px;background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm)}
+    .phase-label{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;text-align:center;line-height:1.4}
+    .phase-item h4{font-size:15px;font-weight:800;margin-bottom:4px}
+    .phase-item p{font-size:13px;color:var(--muted);line-height:1.65}
+    .phase-item ul{margin-top:8px;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.8}
+
+    /* ── CTA ── */
+    footer .cta{text-align:center;padding:60px 24px;background:linear-gradient(135deg,#061840,#0a2a70 60%,#083a80);color:#fff}
+    footer .cta h2{font-size:clamp(22px,3.5vw,32px);font-weight:800;letter-spacing:-0.03em;margin-bottom:10px}
+    footer .cta p{font-size:15px;color:rgba(255,255,255,0.6);max-width:480px;margin:0 auto 24px;line-height:1.7}
+    footer .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    footer p.copy{padding:20px 0;text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:var(--white)}
+
+    @media(max-width:860px){
+      .product-hero{grid-template-columns:1fr}
+      .vs-grid{grid-template-columns:1fr}
+      .vs-col.bad{border-right:none;border-bottom:1px solid var(--line)}
+      .industry-grid{grid-template-columns:1fr}
+      .lang-table th:first-child,.lang-table td:first-child{display:none}
+    }
+    @media(max-width:560px){.sec{padding:64px 0}.cover{padding:64px 20px 56px}}
+  </style>
+</head>
+<body>
+
+<!-- COVER -->
+<header class="cover">
+  <div class="cover-badge">歯の価値文化をつくる社会運動型ブランド</div>
+  <h1>思想を、<br><span>手に取る。</span></h1>
+  <p class="cover-copy">BlueTeeth®は物を売らない。<br>「100歳まで歯を守る人の哲学」を、プロダクトという形で届ける。<br>りんかの紫に勝てるのは、本物の思想から生まれた本物の青だけ。</p>
+  <p class="cover-sub">BlueTeeth® Merch &amp; Products Strategy 2026</p>
+</header>
+
+<!-- NAV -->
+<nav class="snav">
+  <div class="snav-inner">
+    <a class="snav-link" href="/">ブランドマップ</a>
+    <a class="snav-link" href="/philosophy">思想の核</a>
+    <a class="snav-link" href="shindan.html" style="color:var(--c5)">🔍 診断</a>
+    <a class="snav-link on" href="merch.html">🛍 物販戦略</a>
+    <a class="snav-link" href="#products">プロダクト</a>
+    <a class="snav-link" href="#why">なぜ物販か</a>
+    <a class="snav-link" href="#language">言語設計</a>
+    <a class="snav-link" href="#industry">他業界から学ぶ</a>
+    <a class="snav-link" href="#roadmap">実装ロードマップ</a>
+    <a class="snav-link" href="/join">参加する</a>
+  </div>
+</nav>
+
+<!-- ── WHY ── -->
+<section id="why" class="sec alt">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--c2)">Why Products</p>
+    <h2 class="sec-title">なぜ、物販なのか</h2>
+    <p class="sec-lead">「思想は語れる。でも、触れることはできない。」プロダクトは思想を物質化する唯一の方法。そしてBlueTeeth®には、他のブランドが持ち得ない武器がある。</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div style="background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px 22px;box-shadow:var(--shadow-sm);border-top:4px solid var(--c2)">
+        <div style="font-size:32px;margin-bottom:14px">🔵</div>
+        <h4 style="font-size:16px;font-weight:800;margin-bottom:8px">ブランドに「青」がある</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7">ブランドカラーと臨床ツールが一致している。青色染め出しは「BlueTeeth」そのもの。この偶然の一致が、最強のプロダクトコンセプトを生む。</p>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px 22px;box-shadow:var(--shadow-sm);border-top:4px solid var(--c4)">
+        <div style="font-size:32px;margin-bottom:14px">🔬</div>
+        <h4 style="font-size:16px;font-weight:800;margin-bottom:8px">臨床の裏付けがある</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7">25年の実臨床から生まれた「本当に効くもの」を売れる。コスメブランドが真似できない「矯正専門医が実際に使っている」という文脈が差別化の核。</p>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px 22px;box-shadow:var(--shadow-sm);border-top:4px solid var(--c3)">
+        <div style="font-size:32px;margin-bottom:14px">📱</div>
+        <h4 style="font-size:16px;font-weight:800;margin-bottom:8px">SNS拡散の設計ができる</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7">青く染まる歯は、視覚的衝撃として自然に拡散する。プロダクトがそのままコンテンツになる。りんかの紫を超えるビジュアルインパクトが、最初からある。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section id="products" class="sec">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--c2)">Product Line</p>
+    <h2 class="sec-title">プロダクトラインアップ</h2>
+    <p class="sec-lead">すべてのプロダクトは「思想→体験→Program誘導」の導線上に設計する。売れることより、ブランドの入口になることを優先する。</p>
+
+    <div class="product-hero">
+
+      <!-- HERO PRODUCT -->
+      <div class="product-main">
+        <div class="tag">⭐ Core Product — 最優先</div>
+        <div style="font-size:56px;margin-bottom:20px">🔵</div>
+        <h2 style="font-size:clamp(22px,3.5vw,30px);font-weight:800;letter-spacing:-0.03em;margin-bottom:12px">BlueTeeth<br>Home Staining Kit</h2>
+        <p style="font-size:15px;color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:24px">「自分の歯磨きの真実を、見てください。」青色染め出しを家で体験するキット。歯に残った汚れが青く染まるその映像は、衝撃的でSNSで自然に拡散する。プロダクトでありコンテンツであり、BlueTeeth Programへの最強の入口。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px">
+          <span style="font-size:11px;font-weight:700;padding:5px 14px;border-radius:999px;background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.3);color:#38bdf8">SNS拡散型コンテンツ</span>
+          <span style="font-size:11px;font-weight:700;padding:5px 14px;border-radius:999px;background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.3);color:#38bdf8">Program誘導</span>
+          <span style="font-size:11px;font-weight:700;padding:5px 14px;border-radius:999px;background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.3);color:#38bdf8">歯科医師支持</span>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:20px">
+          <p style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:12px">キット内容（構想）</p>
+          <div style="display:grid;gap:8px">
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#38bdf8;flex-shrink:0"></span>青色染め出し液（安全グレード・食品添加物基準）</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#38bdf8;flex-shrink:0"></span>拡大手鏡（どこが染まったか確認用）</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#38bdf8;flex-shrink:0"></span>スコアシート（カテゴリ別チェック）</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#38bdf8;flex-shrink:0"></span>診断QR（歯の未来年齢診断へ誘導）</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:#38bdf8;flex-shrink:0"></span>「100歳からの逆算矯正」思想ブックレット</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDE PRODUCTS -->
+      <div class="product-side">
+
+        <div class="product-card" style="border-left:4px solid var(--c3)">
+          <p class="label" style="color:var(--c3)">Collaboration</p>
+          <h3>フロアフロス コラボ</h3>
+          <p>「矯正専門医が25年間患者に勧め続けたフロス」。製品ではなく推薦の思想を売る。フロアフロス（オーラルケア）との共同開発・限定パッケージ。BlueTeeth Academy受講者への配布も検討。</p>
+          <div class="tag-row">
+            <span class="tag-sm" style="background:rgba(5,150,105,0.1);color:var(--c3)">コラボ開発</span>
+            <span class="tag-sm" style="background:rgba(5,150,105,0.1);color:var(--c3)">限定パッケージ</span>
+            <span class="tag-sm" style="background:rgba(5,150,105,0.1);color:var(--c3)">権威性の文脈</span>
+          </div>
+        </div>
+
+        <div class="product-card" style="border-left:4px solid var(--c4)">
+          <p class="label" style="color:var(--c4)">Subscription</p>
+          <h3>BlueTeeth Ritual Box</h3>
+          <p>月額サブスクのオーラルケアボックス。「100歳まで歯を守る人の毎朝の儀式」をキュレーション。成分・理由・思想を全部語る。スキンケアルーティン文化を口腔ケアに持ち込む。</p>
+          <div class="tag-row">
+            <span class="tag-sm" style="background:rgba(124,58,237,0.1);color:var(--c4)">月額継続収益</span>
+            <span class="tag-sm" style="background:rgba(124,58,237,0.1);color:var(--c4)">コミュニティ形成</span>
+          </div>
+        </div>
+
+        <div class="product-card" style="border-left:4px solid var(--c5)">
+          <p class="label" style="color:var(--c5)">Original</p>
+          <h3>BlueTeeth オリジナル歯磨き粉</h3>
+          <p>りんかの紫への「本物の答え」。成分全公開・歯科医師監修・思想全語り。「映えより本質」で勝負する正直な歯磨き粉。フッ素・成分・なぜその処方かをすべて説明する。</p>
+          <div class="tag-row">
+            <span class="tag-sm" style="background:rgba(219,39,119,0.1);color:var(--c5)">差別化</span>
+            <span class="tag-sm" style="background:rgba(219,39,119,0.1);color:var(--c5)">透明性訴求</span>
+            <span class="tag-sm" style="background:rgba(219,39,119,0.1);color:var(--c5)">歯科医師支持</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 将来構想 -->
+    <div style="background:var(--bg2);border-radius:20px;padding:28px 24px;border:1px solid var(--line)">
+      <p style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px">将来構想 — Phase 3以降</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">
+        <div style="background:var(--white);border-radius:14px;padding:14px 16px;font-size:13px;font-weight:600">🪞 BlueTeeth Microscope Mirror<br><span style="font-size:12px;font-weight:400;color:var(--muted)">家庭用拡大鏡・歯科版スキンケアツール</span></div>
+        <div style="background:var(--white);border-radius:14px;padding:14px 16px;font-size:13px;font-weight:600">📗 書籍連動グッズ<br><span style="font-size:12px;font-weight:400;color:var(--muted)">「100歳からの逆算矯正」出版記念キット</span></div>
+        <div style="background:var(--white);border-radius:14px;padding:14px 16px;font-size:13px;font-weight:600">🏷 BlueTeeth認定グッズ<br><span style="font-size:12px;font-weight:400;color:var(--muted)">Academy修了者・認定者向けブランドグッズ</span></div>
+        <div style="background:var(--white);border-radius:14px;padding:14px 16px;font-size:13px;font-weight:600">🌏 海外展開パッケージ<br><span style="font-size:12px;font-weight:400;color:var(--muted)">英語版Blue Staining Kit・グローバル展開</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── VS COMPARISON ── -->
+<section class="sec alt">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--c5)">vs. りんかの紫</p>
+    <h2 class="sec-title">「映えるだけ」vs.「真実が見える」</h2>
+    <p class="sec-lead">りんかの紫歯磨き粉が成功した理由は、「ビジュアルの差別化」と「SNS映え」。BlueTeeth®の青はそれと同じ武器を持ちながら、臨床の真実という圧倒的な深みがある。</p>
+
+    <div class="vs-grid">
+      <div class="vs-col bad">
+        <div class="vs-head"><span style="font-size:16px">💜</span><span style="color:var(--c4)">りんかの紫（競合）</span></div>
+        <div class="vs-item"><span class="bad-txt">コスメとして設計された「紫」</span></div>
+        <div class="vs-item"><span class="bad-txt">映えるが、臨床的根拠は薄い</span></div>
+        <div class="vs-item"><span class="bad-txt">インフルエンサー発のブランド</span></div>
+        <div class="vs-item"><span class="bad-txt">歯科医師には支持されにくい</span></div>
+        <div class="vs-item"><span class="bad-txt">「なぜ紫か」の思想が語れない</span></div>
+      </div>
+      <div class="vs-col good">
+        <div class="vs-head"><span style="font-size:16px">🔵</span><span style="color:var(--c2)">BlueTeeth®（本物）</span></div>
+        <div class="vs-item"><span class="good-txt">臨床ツールとしての「青」が起点</span></div>
+        <div class="vs-item"><span class="good-txt">映えかつ、医学的に正しい</span></div>
+        <div class="vs-item"><span class="good-txt">矯正専門医25年の実臨床が裏付け</span></div>
+        <div class="vs-item"><span class="good-txt">歯科医師が「これは本物だ」と言える</span></div>
+        <div class="vs-item"><span class="good-txt">「なぜ青か」を100年分語れる</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LANGUAGE ── -->
+<section id="language" class="sec">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--c5)">Language Design</p>
+    <h2 class="sec-title">「歯に興味ない人」への言語</h2>
+    <p class="sec-lead">「歯磨きがんばろう」が響かない理由は一つ。恐怖と義務で売ろうとしているから。人は「なりたい自分」のために動く。「損しないため」ではなく「なりたい自分になるため」に語れ。</p>
+
+    <div style="background:linear-gradient(135deg,rgba(219,39,119,0.06),rgba(219,39,119,0.02));border:1px solid rgba(219,39,119,0.15);border-radius:20px;padding:24px 28px;margin-bottom:32px">
+      <p style="font-size:14px;font-weight:700;color:var(--c5);margin-bottom:8px">なぜ「歯磨きがんばろう」は響かないのか</p>
+      <p style="font-size:14px;color:var(--muted);line-height:1.75">「虫歯を防ぐために磨く」は義務感。「100歳で孫と焼肉を食べるために磨く」は動機。ゴールと自分が繋がった瞬間に、人は行動する。プロダクトのコピーも、全部このフレームで書く。</p>
+    </div>
+
+    <div style="overflow-x:auto;border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow-sm)">
+      <table class="lang-table" style="width:100%;min-width:600px">
+        <thead>
+          <tr>
+            <th style="width:30%">NG — 響かない言葉</th>
+            <th style="width:40%">OK — 刺さる言葉</th>
+            <th style="width:30%">なぜ刺さるか</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ng">虫歯予防しよう</td>
+            <td class="ok">40代以降の食事の質は、歯で決まる</td>
+            <td class="why">食の喜びというポジティブゴールに繋ぐ</td>
+          </tr>
+          <tr>
+            <td class="ng">歯磨きを丁寧に</td>
+            <td class="ok">毎朝1分の投資が、老後の100万円を守る</td>
+            <td class="why">経済合理性で語ると刺さる層がいる</td>
+          </tr>
+          <tr>
+            <td class="ng">定期検診に来て</td>
+            <td class="ok">今の歯の状態、本当に知ってますか？</td>
+            <td class="why">「知らないことへの不安」は健全に機能する</td>
+          </tr>
+          <tr>
+            <td class="ng">フロスしましょう</td>
+            <td class="ok">フロスしない人の口の中、見たことある？</td>
+            <td class="why">視覚化・好奇心・軽いショックで引き込む</td>
+          </tr>
+          <tr>
+            <td class="ng">歯周病は怖いです</td>
+            <td class="ok">歯を失った人が全員後悔することが一つある</td>
+            <td class="why">ストーリーの入口として機能する</td>
+          </tr>
+          <tr>
+            <td class="ng">予防歯科が大事</td>
+            <td class="ok">100歳まで自分の歯で食べた人に、共通点があった</td>
+            <td class="why">「自分もそうなれる」という希望を先に見せる</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── INDUSTRY ── -->
+<section id="industry" class="sec alt">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--c4)">Cross-Industry Principles</p>
+    <h2 class="sec-title">他業界の成功原理を歯科に当てはめる</h2>
+    <p class="sec-lead">「歯科を面白くする」ために、成功した他業界のフレームを借りる。原理は一つ — アイデンティティを売れ。</p>
+
+    <div class="industry-grid">
+
+      <div class="industry-card">
+        <div class="icon">☕</div>
+        <div class="from">From — コーヒー第三波</div>
+        <h4>コモディティをクラフトに変える</h4>
+        <p>スターバックス以降、コーヒーは「豆の産地・焙煎・作り手の思想」を語ることで価格帯を10倍にした。</p>
+        <div class="apply"><span>歯科への応用</span>歯磨き粉の成分・産地・なぜその処方かを語る。「本当の成分を知ってほしい」という誠実さがブランドになる。</div>
+      </div>
+
+      <div class="industry-card">
+        <div class="icon">🧴</div>
+        <div class="from">From — 韓国スキンケア文化</div>
+        <h4>ルーティンをアイデンティティにする</h4>
+        <p>スキンケアは「毛穴が気になる」から「グラス肌を目指す自分」というポジティブゴールに変えることで爆発した。</p>
+        <div class="apply"><span>歯科への応用</span>「虫歯予防」から「グラステeth（透明感のある歯）を目指す自分」へ。毎朝のケアを誇れる儀式にする。</div>
+      </div>
+
+      <div class="industry-card">
+        <div class="icon">👟</div>
+        <div class="from">From — スニーカー文化</div>
+        <h4>限定・コミュニティ・アイデンティティ</h4>
+        <p>Nikeのスニーカーは機能ではなくカルチャーで売れる。「これを持っている自分」という所属感が購買動機。</p>
+        <div class="apply"><span>歯科への応用</span>BlueTeeth認定者だけの限定キット。「BlueTeeth Programを体験した人」というコミュニティへの所属感。</div>
+      </div>
+
+      <div class="industry-card">
+        <div class="icon">🍷</div>
+        <div class="from">From — ワイン・日本酒文化</div>
+        <h4>教育がファンをつくる</h4>
+        <p>ワインは「飲むだけ」から「学ぶ・語る・選ぶ」文化になることで、ファンのLTVが激増した。</p>
+        <div class="apply"><span>歯科への応用</span>「歯のソムリエ」的な教育コンテンツ。「自分の歯を語れる人」を育てることでブランドファンになる。</div>
+      </div>
+
+      <div class="industry-card">
+        <div class="icon">🏋️</div>
+        <div class="from">From — フィットネス文化</div>
+        <h4>数値化・記録・コミュニティ</h4>
+        <p>Peloton・Nikeアプリは「記録・比較・仲間」で継続率を上げた。健康をゲーム化することで習慣化した。</p>
+        <div class="apply"><span>歯科への応用</span>歯の未来年齢診断のスコアを記録・改善。「口腔内の筋トレ記録」という概念でゲーム化できる。</div>
+      </div>
+
+      <div class="industry-card">
+        <div class="icon">🎸</div>
+        <div class="from">From — 音楽・アーティスト文化</div>
+        <h4>作り手の「Why」を見せる</h4>
+        <p>好きなアーティストのグッズは「物」ではなく「その人の思想との繋がり」を買っている。</p>
+        <div class="apply"><span>歯科への応用</span>矯正専門医の25年の思想・失敗・確信を語り続ける。プロダクトはその思想の体現物として機能する。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── ROADMAP ── -->
+<section id="roadmap" class="sec">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--c3)">Implementation Roadmap</p>
+    <h2 class="sec-title">物販・実装ロードマップ</h2>
+    <p class="sec-lead">ブランドの入口を固めてから物を売る。プロダクトは思想の拡張であり、収益手段より先にブランドの証明として機能させる。</p>
+
+    <div class="phase-list">
+      <div class="phase-item">
+        <div>
+          <div class="phase-label" style="background:rgba(5,150,105,0.12);color:var(--c3)">Phase 1<br>〜6ヶ月</div>
+        </div>
+        <div>
+          <h4>コンセプト確立 &amp; Home Staining Kit 設計</h4>
+          <p>まず「BlueTeeth = 青で見える化」のコンセプトを確立。プロダクトではなくコンセプトを先に市場に出す。</p>
+          <ul>
+            <li>Blue Staining Kit のプロトタイプ設計・成分検討</li>
+            <li>SNS用の「青染め出しビフォーアフター」コンテンツ制作</li>
+            <li>歯科医師への「なぜ青か」の思想展開・支持獲得</li>
+            <li>フロアフロスへのコラボ打診・条件交渉</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase-item">
+        <div>
+          <div class="phase-label" style="background:rgba(217,119,6,0.12);color:#b45309">Phase 2<br>6ヶ月〜1.5年</div>
+        </div>
+        <div>
+          <h4>Home Staining Kit 発売 &amp; コラボ展開</h4>
+          <p>入口コンテンツ・診断・書籍が揃ったタイミングで、プロダクトを一斉にローンチ。</p>
+          <ul>
+            <li>BlueTeeth Home Staining Kit 正式販売開始</li>
+            <li>フロアフロス コラボ限定パッケージ発売</li>
+            <li>書籍連動「100歳からの逆算矯正スターターキット」</li>
+            <li>Ritual Box サブスクβ版スタート</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase-item">
+        <div>
+          <div class="phase-label" style="background:rgba(124,58,237,0.12);color:var(--c4)">Phase 3<br>1.5〜3年</div>
+        </div>
+        <div>
+          <h4>BlueTeeth オリジナル歯磨き粉 &amp; 海外展開</h4>
+          <p>ブランドの権威性が確立した後、オリジナル処方の歯磨き粉で「りんかの紫への本物の答え」を出す。</p>
+          <ul>
+            <li>歯科医師監修・成分全公開のオリジナル歯磨き粉</li>
+            <li>BlueTeeth認定者向け限定グッズライン</li>
+            <li>英語版 Blue Staining Kit — 海外D2C展開</li>
+            <li>Microscope Mirror 等の上位プロダクト開発</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<footer>
+  <div class="cta">
+    <p style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:12px">歯の価値文化をつくる社会運動型ブランド</p>
+    <h2>まず、体験することから始まる</h2>
+    <p>プロダクトより先に、あなた自身が「歯の未来」を体験してほしい。BlueTeeth® Programで、この思想を自分ごとにする。</p>
+    <div class="cta-btns">
+      <a href="https://blueteeth.netlify.app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:999px;background:#fff;color:var(--brand);font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,0.2);transition:transform .2s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform=''">BlueTeeth® Programを体験する →</a>
+      <a href="shindan.html" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:999px;background:transparent;color:#fff;font-size:15px;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,0.3);transition:background .2s" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🔍 まず歯の未来年齢を診断する</a>
+      <a href="/" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:999px;background:transparent;color:#fff;font-size:15px;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,0.3);transition:background .2s" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">← ブランドマップに戻る</a>
+    </div>
+  </div>
+  <p class="copy">BlueTeeth® Project 2026 ｜ 歯の価値文化をつくる社会運動型ブランド ｜ Merch &amp; Products Strategy</p>
+</footer>
+
+</body>
+</html>

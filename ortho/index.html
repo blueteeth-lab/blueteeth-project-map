@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>矯正治療 | モンテ矯正歯科クリニック</title>
+  <meta name="description" content="歯並びの未来を、リアルに見てから決める。モンテ矯正歯科の矯正治療は、3Dシミュレーションで治療後の姿を確認してから始められます。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --bg-blue: #eef5ff;
+      --text: #1d1d1f;
+      --sub: #6e6e73;
+      --line: #d2d2d7;
+      --navy: #10233f;
+      --blue: #0071e3;
+      --blue-soft: #e8f1fd;
+      --max: 1160px;
+      --radius: 28px;
+      --shadow: 0 12px 40px rgba(0,0,0,0.06);
+      --font-en: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-jp: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-jp); color: var(--text); background: var(--bg); line-height: 1.85; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .section { padding: 110px 0; }
+    .eyebrow { font-family: var(--font-en); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sub); margin-bottom: 18px; }
+    .center { text-align: center; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 14px 30px; font-size: 15px; font-weight: 500; transition: 0.25s ease; cursor: pointer; border: none; white-space: nowrap; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #0077ed; transform: translateY(-1px); }
+    .btn-secondary { border: 1px solid var(--blue); color: var(--blue); background: transparent; }
+    .btn-secondary:hover { background: var(--blue-soft); }
+
+    /* ナビ */
+    header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { font-family: var(--font-en); font-size: 15px; font-weight: 600; color: var(--navy); letter-spacing: 0.04em; }
+    .logo span { color: var(--blue); }
+    .nav { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .nav a { font-size: 13px; color: var(--text); }
+    .nav a:hover { color: var(--blue); }
+    .nav-cta { padding: 9px 16px; font-size: 13px; }
+
+    /* ヒーロー */
+    .hero { background: linear-gradient(160deg, #0a1a2e 0%, var(--navy) 60%, #0d2d4a 100%); color: #fff; padding: 100px 0 80px; }
+    .hero-badge { display: inline-block; background: var(--blue); color: #fff; font-size: 11px; font-family: var(--font-en); letter-spacing: 0.15em; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; margin-bottom: 28px; }
+    .hero h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 700; line-height: 1.15; margin-bottom: 24px; }
+    .hero h1 em { color: #5bb0ff; font-style: normal; }
+    .hero-sub { font-size: 17px; color: rgba(255,255,255,0.75); max-width: 540px; margin-bottom: 40px; line-height: 1.8; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-tags { margin-top: 48px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-tag { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 999px; padding: 6px 16px; font-size: 12px; color: rgba(255,255,255,0.75); font-family: var(--font-en); }
+
+    /* 3D シミュレーション */
+    .sim-section { background: var(--bg-blue); }
+    .sim-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .sim-visual { background: var(--navy); border-radius: var(--radius); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.3); font-size: 14px; font-family: var(--font-en); flex-direction: column; gap: 12px; }
+    .sim-visual-icon { font-size: 48px; opacity: 0.5; }
+    .sim-label { background: var(--blue); color: #fff; font-size: 11px; padding: 3px 12px; border-radius: 999px; font-family: var(--font-en); letter-spacing: 0.1em; display: inline-block; margin-bottom: 16px; }
+    .sim-text h2 { font-size: clamp(24px,3.5vw,36px); font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+    .sim-text p { font-size: 14px; color: var(--sub); line-height: 1.85; margin-bottom: 12px; }
+    .sim-points { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .sim-point { display: flex; gap: 12px; align-items: flex-start; }
+    .sim-point-icon { width: 32px; height: 32px; background: var(--blue-soft); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .sim-point-text { font-size: 13px; color: var(--text); line-height: 1.7; }
+
+    /* 治療の種類 */
+    .types-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 60px; }
+    .type-card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .type-card.featured { border-color: var(--blue); }
+    .type-header { padding: 28px 28px 20px; background: var(--bg-soft); }
+    .type-card.featured .type-header { background: var(--navy); }
+    .type-tag { font-size: 11px; font-family: var(--font-en); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sub); margin-bottom: 8px; }
+    .type-card.featured .type-tag { color: rgba(255,255,255,0.5); }
+    .type-name { font-size: 22px; font-weight: 700; color: var(--navy); }
+    .type-card.featured .type-name { color: #fff; }
+    .type-body { padding: 24px 28px 28px; }
+    .type-desc { font-size: 13px; color: var(--sub); line-height: 1.8; margin-bottom: 20px; }
+    .type-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .type-list li { font-size: 13px; display: flex; gap: 8px; align-items: flex-start; }
+    .type-list li::before { content: "✓"; color: var(--blue); font-weight: 700; flex-shrink: 0; }
+    .type-price { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--sub); }
+    .type-price strong { font-size: 22px; font-family: var(--font-en); color: var(--navy); }
+
+    /* ステップ */
+    .steps-bg { background: var(--bg-soft); }
+    .timeline { margin-top: 60px; display: flex; flex-direction: column; gap: 0; }
+    .tl-item { display: grid; grid-template-columns: 80px 1fr; gap: 24px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-num { font-family: var(--font-en); font-size: 13px; font-weight: 600; color: var(--blue); letter-spacing: 0.1em; padding-top: 4px; }
+    .tl-content h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .tl-content p { font-size: 14px; color: var(--sub); line-height: 1.8; }
+    .tl-duration { display: inline-block; margin-top: 10px; font-size: 11px; font-family: var(--font-en); background: var(--blue-soft); color: var(--blue); padding: 3px 12px; border-radius: 999px; }
+
+    /* 実績 */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 60px; }
+    .stat-item { background: var(--bg); padding: 40px 32px; text-align: center; }
+    .stat-num { font-family: var(--font-en); font-size: 48px; font-weight: 700; color: var(--navy); line-height: 1; }
+    .stat-unit { font-size: 16px; font-weight: 400; }
+    .stat-label { font-size: 13px; color: var(--sub); margin-top: 8px; }
+
+    /* CTA */
+    .cta-section { background: linear-gradient(135deg, var(--navy), #0d2d4a); color: #fff; text-align: center; }
+    .cta-section h2 { font-size: clamp(28px,4vw,42px); font-weight: 700; margin-bottom: 16px; }
+    .cta-section p { font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 36px; }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* フッター */
+    footer { background: var(--navy); color: rgba(255,255,255,0.5); padding: 40px 0; font-size: 12px; text-align: center; }
+    footer a { color: rgba(255,255,255,0.5); }
+    footer a:hover { color: #fff; }
+    .footer-nav { display: flex; gap: 24px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+      .hero { padding: 72px 0 60px; }
+      .sim-inner { grid-template-columns: 1fr; }
+      .nav { gap: 12px; }
+      .tl-item { grid-template-columns: 60px 1fr; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <a href="/" class="logo">Blue<span>Teeth</span>® <span style="color:var(--sub);font-weight:400;">/ 矯正</span></a>
+    <nav class="nav">
+      <a href="/">メインサイト</a>
+      <a href="/whitening/">ホワイトニング</a>
+      <a href="/map/">プロジェクトマップ</a>
+      <a href="#cta" class="btn btn-primary nav-cta">無料相談</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-badge">Orthodontics</div>
+    <h1>歯並びの未来を、<br /><em>リアルに見てから</em>決める。</h1>
+    <p class="hero-sub">3Dシミュレーションで治療後の歯並びを事前に確認。「こんなはずじゃなかった」をなくした、納得してから始める矯正治療です。</p>
+    <div class="hero-btns">
+      <a href="#types" class="btn btn-primary">治療の種類を見る</a>
+      <a href="#cta" class="btn btn-secondary" style="color:#fff;border-color:rgba(255,255,255,0.4);">無料シミュレーション</a>
+    </div>
+    <div class="hero-tags">
+      <span class="hero-tag">マウスピース矯正</span>
+      <span class="hero-tag">ワイヤー矯正</span>
+      <span class="hero-tag">3Dシミュレーション</span>
+      <span class="hero-tag">Blue Teeth Program</span>
+      <span class="hero-tag">リテーナー管理</span>
+    </div>
+  </div>
+</section>
+
+<section class="section sim-section">
+  <div class="wrap">
+    <div class="sim-inner">
+      <div class="sim-visual">
+        <div class="sim-visual-icon">🦷</div>
+        <div>3D Simulation View</div>
+        <div style="font-size:11px;">Before → After</div>
+      </div>
+      <div class="sim-text">
+        <div class="sim-label">Real View Simulation</div>
+        <h2>始める前に、ゴールを見る。</h2>
+        <p>当院では最新の口腔内スキャナーで歯型を3Dデータ化。治療開始前に「矯正後の歯並び」をシミュレーションでお見せします。</p>
+        <p>「どう変わるか分からないから不安」という声に応え、視覚的に納得してから始められる環境を整えています。</p>
+        <div class="sim-points">
+          <div class="sim-point">
+            <div class="sim-point-icon">📱</div>
+            <div class="sim-point-text">スマートフォンでいつでも確認できるデータをお渡しします</div>
+          </div>
+          <div class="sim-point">
+            <div class="sim-point-icon">🔄</div>
+            <div class="sim-point-text">治療中の経過も定期的にシミュレーションと比較</div>
+          </div>
+          <div class="sim-point">
+            <div class="sim-point-icon">🎯</div>
+            <div class="sim-point-text">ゴールから逆算した治療計画で、期間と費用の見通しが明確</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="types">
+  <div class="wrap">
+    <p class="eyebrow center">Treatment Types</p>
+    <h2 class="center" style="font-size:clamp(26px,4vw,38px);font-weight:700;color:var(--navy);margin-bottom:16px;">矯正治療の種類</h2>
+    <p class="center" style="color:var(--sub);font-size:15px;max-width:500px;margin:0 auto;">歯並びの状態・ライフスタイル・ご希望に合わせて最適な方法をご提案します。</p>
+    <div class="types-grid">
+      <div class="type-card featured">
+        <div class="type-header">
+          <div class="type-tag">Recommended</div>
+          <div class="type-name">マウスピース矯正</div>
+        </div>
+        <div class="type-body">
+          <p class="type-desc">透明なマウスピースを使う目立ちにくい矯正。取り外しができるため食事・歯磨きがしやすく、仕事や学校での見た目が気になる方に特に人気です。</p>
+          <ul class="type-list">
+            <li>透明で目立ちにくい</li>
+            <li>取り外し可能（食事・歯磨き）</li>
+            <li>口腔内スキャナーで精密な型取り</li>
+            <li>3Dシミュレーションで治療後を確認</li>
+            <li>痛みが比較的少ない</li>
+          </ul>
+          <div class="type-price">
+            <strong>¥600,000</strong><span style="font-size:13px;color:var(--sub);">〜（税込）</span>
+          </div>
+        </div>
+      </div>
+      <div class="type-card">
+        <div class="type-header">
+          <div class="type-tag">Classic</div>
+          <div class="type-name">ワイヤー矯正</div>
+        </div>
+        <div class="type-body">
+          <p class="type-desc">金属のブラケットとワイヤーを使う従来型の矯正。対応できるケースが広く、複雑な歯並びにも対応可能。確実な効果が期待できます。</p>
+          <ul class="type-list">
+            <li>幅広いケースに対応</li>
+            <li>歯を細かくコントロール可能</li>
+            <li>医師の調整回数が少ない</li>
+            <li>費用を抑えやすい</li>
+          </ul>
+          <div class="type-price">
+            <strong>¥500,000</strong><span style="font-size:13px;color:var(--sub);">〜（税込）</span>
+          </div>
+        </div>
+      </div>
+      <div class="type-card">
+        <div class="type-header">
+          <div class="type-tag">Discreet</div>
+          <div class="type-name">裏側矯正</div>
+        </div>
+        <div class="type-body">
+          <p class="type-desc">歯の裏側にブラケットを装着する矯正。正面からは全く見えないため、接客業や人前に立つ仕事の方にも選ばれています。</p>
+          <ul class="type-list">
+            <li>外から見えない</li>
+            <li>ワイヤー矯正と同等の効果</li>
+            <li>スポーツ・演奏にも対応</li>
+          </ul>
+          <div class="type-price">
+            <strong>¥900,000</strong><span style="font-size:13px;color:var(--sub);">〜（税込）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section steps-bg">
+  <div class="wrap">
+    <p class="eyebrow center">Flow</p>
+    <h2 class="center" style="font-size:clamp(26px,4vw,38px);font-weight:700;color:var(--navy);margin-bottom:16px;">治療の流れ</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-num">Step 01</div>
+        <div class="tl-content">
+          <h3>無料相談・3Dシミュレーション</h3>
+          <p>お口の状態を確認し、治療後のシミュレーションをその場でお見せします。費用・期間についても詳しくご説明します。</p>
+          <span class="tl-duration">60 min / 無料</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">Step 02</div>
+        <div class="tl-content">
+          <h3>精密検査</h3>
+          <p>レントゲン・口腔内写真・歯型（3Dスキャン）を撮影。歯・骨格・顎関節の状態を総合的に分析します。</p>
+          <span class="tl-duration">約2週間で結果説明</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">Step 03</div>
+        <div class="tl-content">
+          <h3>治療計画の確定・開始</h3>
+          <p>精密検査の結果をもとに最終的な治療計画を決定。ご納得いただけたら装置を装着して治療開始です。</p>
+          <span class="tl-duration">治療期間：1〜3年（目安）</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">Step 04</div>
+        <div class="tl-content">
+          <h3>定期調整・経過確認</h3>
+          <p>月1〜2回のペースでご来院いただき、歯の動きを確認しながら調整します。Blue Teeth Programの分析も並行して継続します。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">Step 05</div>
+        <div class="tl-content">
+          <h3>保定期間・リテーナー管理</h3>
+          <p>装置を外した後は後戻りを防ぐためのリテーナーを使用。歯並びが安定するまでサポートを続けます。</p>
+          <span class="tl-duration">保定期間：2〜3年</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow center">Track Record</p>
+    <h2 class="center" style="font-size:clamp(26px,4vw,38px);font-weight:700;color:var(--navy);margin-bottom:16px;">実績</h2>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">1,200<span class="stat-unit">+</span></div>
+        <div class="stat-label">矯正治療症例数</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">98<span class="stat-unit">%</span></div>
+        <div class="stat-label">患者満足度</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15<span class="stat-unit">年</span></div>
+        <div class="stat-label">矯正専門の診療歴</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0</div>
+        <div class="stat-label">初回シミュレーション費用</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section" id="cta">
+  <div class="wrap">
+    <p class="eyebrow center" style="color:rgba(255,255,255,0.5);">Free Consultation</p>
+    <h2>まず、シミュレーションで<br />未来の歯並びを見てみる。</h2>
+    <p>相談・シミュレーションは完全無料。治療を始めるかどうかはその後ゆっくり決めていただければ大丈夫です。</p>
+    <div class="cta-btns">
+      <a href="https://lin.ee/example" class="btn btn-primary">LINEで予約する</a>
+      <a href="tel:0000000000" class="btn btn-secondary" style="color:#fff;border-color:rgba(255,255,255,0.4);">電話で問い合わせる</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav class="footer-nav">
+      <a href="/">メインサイト</a>
+      <a href="/whitening/">ホワイトニング</a>
+      <a href="/ortho/">矯正</a>
+      <a href="/map/">プロジェクトマップ</a>
+    </nav>
+    <p>© 2025 モンテ矯正歯科クリニック</p>
+  </div>
+</footer>
+
+</body>
+</html>

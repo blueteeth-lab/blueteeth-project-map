@@ -1,1151 +1,1343 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>BlueTeeth® Project — Brand Structure 2026</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue Teeth Program | モンテ矯正歯科クリニック</title>
+  <meta
+    name="description"
+    content="歯の未来を知る体験。Blue Teeth Programは、歯の現状を丸裸にし、未来リスクまで可視化する精密分析プログラムです。"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
-    :root{
-      --bg:#f4f6fb;--white:#fff;--bg2:#eef1f8;
-      --text:#0f1623;--muted:#5c6880;--muted2:#8898b0;
-      --line:rgba(0,0,0,0.07);--line2:rgba(0,0,0,0.12);
-      --shadow-sm:0 2px 12px rgba(0,0,0,0.05);
-      --shadow:0 6px 32px rgba(0,0,0,0.09);
-      --shadow-lg:0 16px 56px rgba(0,0,0,0.12);
-      --max:1060px;
-      --brand:#0a1f5c;
-      --c1:#0064d0;  /* 患者 */
-      --c2:#0891b2;  /* 医療 */
-      --c3:#059669;  /* 教育 */
-      --c4:#7c3aed;  /* 思想 */
-      --c5:#db2777;  /* 入口 */
-      --r:20px;
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --bg-blue: #eef5ff;
+      --text: #1d1d1f;
+      --sub: #6e6e73;
+      --line: #d2d2d7;
+      --navy: #10233f;
+      --blue: #0071e3;
+      --blue-soft: #e8f1fd;
+      --max: 1160px;
+      --radius: 28px;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+      --font-en: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-jp: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}
-    .container{width:min(calc(100% - 40px),var(--max));margin:0 auto}
 
-    /* ── COVER ── */
-    .cover{background:var(--brand);color:#fff;padding:72px 24px 60px;text-align:center;position:relative;overflow:hidden}
-    .cover::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(0,120,255,0.22),transparent 65%);pointer-events:none}
-    .cover-kicker{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:14px}
-    .cover h1{font-size:clamp(36px,6vw,64px);font-weight:800;letter-spacing:-0.04em;line-height:1.05;position:relative}
-    .cover h1 span{color:#6ec6ff}
-    .cover-copy{font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,0.6);margin:12px auto 0;max-width:520px;line-height:1.65}
-    .cover-movement{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);font-size:12px;font-weight:700;letter-spacing:0.08em;color:rgba(255,255,255,0.75)}
-    .cover-movement::before{content:"";width:7px;height:7px;border-radius:50%;background:#6ec6ff;box-shadow:0 0 10px #6ec6ff;flex-shrink:0}
-    .cover-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:24px;position:relative}
-    .pill{font-size:11px;font-weight:700;letter-spacing:0.1em;padding:5px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.75)}
-    .cover-note{margin-top:20px;font-size:12px;color:rgba(255,255,255,0.35);position:relative}
-
-    /* ── NAV ── */
-    .snav{position:sticky;top:0;z-index:80;background:rgba(255,255,255,0.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
-    .snav-inner{width:min(calc(100% - 32px),var(--max));margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;gap:0}
-    .snav-inner::-webkit-scrollbar{display:none}
-    .snav-link{flex-shrink:0;padding:15px 16px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap;cursor:pointer}
-    .snav-link:hover{color:var(--text)}
-    .snav-link.on{color:var(--brand);border-color:var(--brand)}
-
-    /* ── SECTIONS ── */
-    .sec{padding:88px 0}
-    .sec.alt{background:var(--white)}
-    .eyebrow{font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:10px}
-    .sec-title{font-size:clamp(26px,4.5vw,44px);font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-bottom:14px}
-    .sec-lead{font-size:16px;color:var(--muted);max-width:620px;line-height:1.75;margin-bottom:52px}
-
-    /* ── 3-LAYER HIERARCHY ── */
-    .layer-stack{display:flex;flex-direction:column;gap:0;max-width:780px;margin:0 auto}
-    .layer{
-      padding:28px 36px;border-radius:0;
-      display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;
-      border:1px solid var(--line);border-bottom:none;
-      transition:background .2s;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .layer:first-child{border-radius:var(--r) var(--r) 0 0}
-    .layer:last-child{border-bottom:1px solid var(--line);border-radius:0 0 var(--r) var(--r)}
-    .layer:hover{background:rgba(255,255,255,0.7)}
-    .layer-num{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0}
-    .layer h3{font-size:18px;font-weight:800;letter-spacing:-0.02em;margin-bottom:4px}
-    .layer p{font-size:14px;color:var(--muted);line-height:1.65}
-    .layer-arrow{text-align:center;font-size:22px;color:var(--muted2);padding:4px 0;letter-spacing:2px}
 
-    /* ── MINDMAP SVG ── */
-    #mm-wrap{background:var(--white);border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow-lg);overflow:hidden}
-    #mm-svg{width:100%;height:auto;display:block}
-    .mm-foot{display:flex;flex-wrap:wrap;gap:10px 22px;padding:16px 28px;border-top:1px solid var(--line);background:#fafbff}
-    .mm-leg{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--muted)}
-    .mm-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
-
-    /* ── PILLARS ── */
-    .pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .pillar-grid.cols2{grid-template-columns:repeat(2,1fr)}
-    .pillar-card{border-radius:24px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);padding:30px 26px;transition:transform .3s,box-shadow .3s}
-    .pillar-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-    .p-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-    .p-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex-shrink:0}
-    .p-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:3px}
-    .p-title{font-size:16px;font-weight:800;letter-spacing:-0.01em}
-    .pillar-card > p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:14px}
-    .sub-items{display:grid;gap:8px}
-    .sub-item{padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
-    .sub-item h4{font-size:13px;font-weight:700;margin-bottom:3px}
-    .sub-item p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
-
-    /* ── PYRAMID ── */
-    .pyr-outer{display:grid;grid-template-columns:180px 1fr 180px;gap:20px;align-items:center;margin-top:8px}
-    .pyr-core{display:flex;flex-direction:column;align-items:center;gap:3px}
-    .pyr-row{
-      border-radius:10px;height:60px;
-      display:flex;align-items:center;justify-content:center;
-      color:#fff;font-weight:700;font-size:13.5px;text-decoration:none;
-      text-align:center;gap:8px;padding:0 16px;
-      box-shadow:0 2px 10px rgba(0,0,0,0.13);
-      transition:transform .2s,box-shadow .2s;cursor:default;
-      position:relative;gap:8px;
+    html {
+      scroll-behavior: smooth;
     }
-    a.pyr-row{cursor:pointer}
-    a.pyr-row:hover{transform:scaleX(1.025);box-shadow:0 4px 20px rgba(0,0,0,0.22)}
-    .pyr-row:not(a):hover{transform:scaleX(1.025);box-shadow:0 4px 20px rgba(0,0,0,0.18)}
-    .pyr-link-badge{font-size:10px;background:rgba(255,255,255,0.25);padding:2px 7px;border-radius:10px;font-weight:600;letter-spacing:0.03em;flex-shrink:0}
-    .pyr-soon{font-size:10px;background:rgba(255,255,255,0.15);padding:2px 7px;border-radius:10px;font-weight:600;opacity:0.7;flex-shrink:0}
-    a.pyr-ent{text-decoration:none;transition:opacity .2s}
-    a.pyr-ent:hover{opacity:0.7}
-    .pyr-n{font-size:10px;opacity:.65;font-weight:600;flex-shrink:0}
-    .pyr-caption{text-align:center;font-size:12px;color:var(--muted);margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
-    .pyr-caption strong{color:var(--text)}
-    .pyr-l-col{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
-    .pyr-r-col{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-    .pyr-lbl{font-size:11px;font-weight:700;color:var(--muted);padding:5px 10px;border-radius:999px;background:var(--white);border:1px solid var(--line);text-align:center}
-    .pyr-ent{font-size:11px;font-weight:600;color:var(--muted);padding:5px 12px;border-radius:999px;background:var(--white);border:1px solid var(--line);text-align:right}
-    @media(max-width:760px){.pyr-outer{grid-template-columns:1fr}.pyr-l-col,.pyr-r-col{display:none}}
 
-    /* ── MERMAID CODE ── */
-    .mermaid-wrap{background:#0f1623;border-radius:20px;padding:32px;overflow-x:auto;box-shadow:var(--shadow-lg)}
-    .mermaid-wrap pre{font-family:"SF Mono","Fira Code","Menlo",monospace;font-size:13px;line-height:1.75;color:#c9d1d9}
-    .mermaid-wrap .kw{color:#79c0ff}
-    .mermaid-wrap .str{color:#a5d6ff}
-    .mermaid-wrap .nd{color:#ffa657}
-    .mermaid-wrap .comment{color:#6e7681}
-
-    /* ── ACADEMY ── */
-    .steps-row{display:flex;gap:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin-top:36px}
-    .step{flex:1;padding:24px 16px;background:var(--white);text-align:center;border-right:1px solid var(--line);position:relative}
-    .step:last-child{border-right:none}
-    .step-n{width:34px;height:34px;border-radius:50%;background:var(--c3);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;margin:0 auto 10px}
-    .step h4{font-size:14px;font-weight:800;margin-bottom:4px}
-    .step p{font-size:11px;color:var(--muted);line-height:1.55}
-
-    /* ── SITE STRUCTURE ── */
-    .site-tree{background:var(--white);border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow-sm);overflow:hidden}
-    .tree-header{padding:16px 24px;background:var(--brand);color:#fff;font-size:13px;font-weight:700;letter-spacing:0.08em}
-    .tree-body{padding:24px}
-    .tree-root{display:flex;align-items:center;gap:10px;margin-bottom:20px;padding:12px 16px;background:rgba(0,100,208,0.06);border-radius:12px;border:1px solid rgba(0,100,208,0.15)}
-    .tree-root span{font-size:15px;font-weight:800;color:var(--c1)}
-    .tree-items{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-    .tree-item{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);transition:background .2s}
-    .tree-item:hover{background:var(--bg2)}
-    .tree-url{font-size:12px;font-weight:700;color:var(--accent,#0064d0);font-family:monospace}
-    .tree-desc{font-size:12px;color:var(--muted)}
-    .tree-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-    .tree-sep{font-size:12px;font-weight:600;color:var(--muted2);padding:8px 0 4px;grid-column:span 2}
-
-    /* ── FLOW ── */
-    .flow-row{display:flex;gap:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
-    .flow-col{flex:1;padding:28px 16px;background:var(--white);border-right:1px solid var(--line);text-align:center;position:relative}
-    .flow-col:last-child{border-right:none}
-    .flow-n{width:30px;height:30px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin:0 auto 10px}
-    .flow-col h4{font-size:13px;font-weight:800;margin-bottom:6px}
-    .flow-col p{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:8px}
-    .flow-tags{display:flex;flex-direction:column;gap:4px;align-items:center}
-    .flow-tag{font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px}
-    .flow-arr{position:absolute;right:-1px;top:50%;transform:translateY(-50%);font-size:16px;color:rgba(0,0,0,0.1);z-index:2;background:var(--white);padding:3px 0;line-height:1}
-    .flow-col:last-child .flow-arr{display:none}
-
-    /* ── REVENUE ── */
-    .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .rev-card{border-radius:20px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);padding:26px 22px;transition:transform .3s}
-    .rev-card:hover{transform:translateY(-3px)}
-    .rev-tag{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:3px 10px;border-radius:999px;display:inline-block;margin-bottom:12px}
-    .rev-card h3{font-size:16px;font-weight:800;letter-spacing:-0.02em;margin-bottom:7px}
-    .rev-card>p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px}
-    .rev-list{list-style:none;display:grid;gap:6px}
-    .rev-list li{font-size:12px;color:var(--muted);padding-left:16px;position:relative}
-    .rev-list li::before{content:"→";position:absolute;left:0;font-weight:700}
-
-    /* ── PITCH ── */
-    .pitch{border-radius:28px;background:linear-gradient(135deg,#0a1f5c,#1a3a8a 60%,#0a2a70);padding:52px 44px;box-shadow:var(--shadow-lg);color:#fff}
-    .pitch h2{font-size:clamp(22px,3.5vw,34px);font-weight:800;letter-spacing:-0.03em;margin-bottom:8px}
-    .pitch-lead{font-size:15px;color:rgba(255,255,255,0.6);max-width:560px;margin-bottom:36px;line-height:1.7}
-    .pitch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    .pitch-item{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:22px 18px}
-    .pitch-num{font-size:26px;font-weight:800;color:#6ec6ff;letter-spacing:-0.04em;margin-bottom:5px}
-    .pitch-item h4{font-size:13px;font-weight:700;margin-bottom:5px}
-    .pitch-item p{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.65}
-
-    /* ── ROADMAP ── */
-    .road-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .road-card{border-radius:20px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);padding:26px 22px}
-    .road-phase{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:8px}
-    .road-card h3{font-size:16px;font-weight:800;margin-bottom:9px;letter-spacing:-0.02em}
-    .road-card p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px}
-    .road-list{list-style:none;display:grid;gap:6px}
-    .road-list li{font-size:12px;color:var(--muted);padding-left:16px;position:relative}
-    .road-list li::before{content:"✓";position:absolute;left:0;font-weight:700}
-
-    /* ── PROPOSAL ── */
-    .prop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:8px}
-    .prop-item{padding:22px 20px;border-radius:16px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
-    .prop-num{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px}
-    .prop-item h4{font-size:15px;font-weight:800;letter-spacing:-0.02em;margin-bottom:7px}
-    .prop-item p{font-size:13px;color:var(--muted);line-height:1.7}
-
-    /* ── SUMMARY BOX ── */
-    .summary-box{background:linear-gradient(135deg,#0a1f5c,#1a3a8a);border-radius:28px;padding:48px 44px;color:#fff;box-shadow:var(--shadow-lg)}
-    .summary-box h2{font-size:clamp(22px,3.5vw,32px);font-weight:800;letter-spacing:-0.03em;margin-bottom:24px}
-    .summary-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .summary-item{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:18px 16px}
-    .summary-item h4{font-size:13px;font-weight:700;color:#a8d4ff;margin-bottom:6px}
-    .summary-item p{font-size:12px;color:rgba(255,255,255,0.65);line-height:1.7}
-
-    /* ── FOOTER ── */
-    footer{padding:32px 0;border-top:1px solid var(--line);background:var(--white);text-align:center}
-    footer p{font-size:12px;color:var(--muted)}
-
-    /* ── RESPONSIVE ── */
-    @media(max-width:860px){
-      .pillar-grid,.pillar-grid.cols2,.pitch-grid,.road-grid,.rev-grid{grid-template-columns:1fr}
-      .flow-row{flex-direction:column}
-      .flow-col{border-right:none;border-bottom:1px solid var(--line)}
-      .flow-col:last-child{border-bottom:none}
-      .flow-arr{display:none}
-      .steps-row{flex-direction:column}
-      .step{border-right:none;border-bottom:1px solid var(--line)}
-      .step:last-child{border-bottom:none}
-      .tree-items{grid-template-columns:1fr}
-      .pitch{padding:30px 22px}
-      .summary-box{padding:30px 22px}
-      .summary-row{grid-template-columns:1fr}
-      .prop-grid{grid-template-columns:1fr}
-      [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr !important}
-      [style*="grid-template-columns: 1fr 1fr"]{grid-template-columns:1fr !important}
+    body {
+      font-family: var(--font-jp);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    @media(max-width:560px){.sec{padding:64px 0}.cover{padding:56px 20px 48px}}
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 110px 0;
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sub);
+      margin-bottom: 18px;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 14px 30px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: 0.25s ease;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #0077ed;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      background: transparent;
+    }
+
+    .btn-secondary:hover {
+      background: var(--blue-soft);
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--navy);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,.35);
+      color: #fff;
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,.08);
+    }
+
+    .header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+
+    .header-inner {
+      width: min(1240px, calc(100% - 40px));
+      margin: 0 auto;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+
+    .logo em {
+      color: var(--blue);
+      font-style: normal;
+    }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .nav a:hover {
+      color: var(--blue);
+    }
+
+    .nav-cta {
+      padding: 9px 16px;
+      font-size: 13px;
+    }
+
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(0,113,227,.08), transparent 32%),
+        linear-gradient(180deg, #fff 0%, #f7f9fc 100%);
+      padding-top: 58px;
+    }
+
+    .hero-inner {
+      width: min(1240px, calc(100% - 40px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 64px;
+      align-items: center;
+      padding: 80px 0;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(42px, 7vw, 86px);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .hero-copy .program {
+      font-family: var(--font-en);
+      color: var(--blue);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .hero-copy p {
+      color: var(--sub);
+      font-size: clamp(17px, 1.9vw, 21px);
+      line-height: 2;
+      max-width: 560px;
+      margin-bottom: 34px;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #dfe8f5;
+      aspect-ratio: 4 / 5;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-float {
+      position: absolute;
+      right: -18px;
+      bottom: 24px;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      max-width: 300px;
+    }
+
+    .hero-float small {
+      display: block;
+      font-family: var(--font-en);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--sub);
+      margin-bottom: 8px;
+    }
+
+    .hero-float strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .intro h2,
+    .difference-head h2,
+    .feature-head h2,
+    .risk-head h2,
+    .scope-copy h2,
+    .plans-head h2,
+    .philosophy h2,
+    .cta h2 {
+      font-size: clamp(30px, 4vw, 58px);
+      line-height: 1.28;
+      letter-spacing: -0.035em;
+    }
+
+    .intro p,
+    .difference-head p,
+    .feature-head p,
+    .risk-head p,
+    .plans-head p,
+    .philosophy p,
+    .cta p {
+      font-size: 18px;
+      color: var(--sub);
+      font-weight: 300;
+      line-height: 2.1;
+    }
+
+    .intro p,
+    .difference-head p,
+    .feature-head p,
+    .risk-head p,
+    .philosophy p,
+    .cta p {
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 56px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 34px 28px;
+      background: #fff;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: var(--sub);
+      line-height: 1.9;
+      font-weight: 300;
+    }
+
+    .difference {
+      background: var(--bg-soft);
+    }
+
+    .difference-head {
+      text-align: center;
+      margin-bottom: 46px;
+    }
+
+    .difference-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .panel {
+      border-radius: 30px;
+      padding: 42px 34px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .panel.blue {
+      background: linear-gradient(145deg, #eef5ff 0%, #e8f1fd 100%);
+      border-color: rgba(0,113,227,.14);
+    }
+
+    .panel h3 {
+      font-size: 24px;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .panel ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .panel li {
+      font-size: 15px;
+      color: var(--sub);
+      border-bottom: 1px solid rgba(0,0,0,.05);
+      padding-bottom: 12px;
+    }
+
+    .panel.blue li {
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    .feature-head,
+    .risk-head,
+    .plans-head {
+      text-align: center;
+      margin-bottom: 54px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .feature-item {
+      background: #fff;
+      padding: 34px 22px;
+      text-align: center;
+    }
+
+    .feature-num {
+      font-family: var(--font-en);
+      color: var(--blue);
+      font-size: 12px;
+      letter-spacing: .14em;
+      margin-bottom: 14px;
+    }
+
+    .feature-item h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .feature-item p {
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.9;
+      font-weight: 300;
+    }
+
+    .risk {
+      background: var(--bg-soft);
+    }
+
+    .risk-flex {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .risk-image {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #fff;
+    }
+
+    .risk-image img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .risk-copy h3 {
+      font-size: 28px;
+      line-height: 1.45;
+      margin-bottom: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .risk-copy p {
+      font-size: 17px;
+      line-height: 2.05;
+      color: var(--sub);
+      font-weight: 300;
+      margin-bottom: 18px;
+    }
+
+    .risk-copy strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .scope {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .scope-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .scope-copy p {
+      color: rgba(255,255,255,.72);
+      font-size: 17px;
+      line-height: 2.1;
+      font-weight: 300;
+      margin-top: 24px;
+    }
+
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .scope-main {
+      grid-column: 1 / -1;
+      border-radius: 28px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .scope-sub {
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .scope-main img,
+    .scope-sub img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .plans {
+      background: var(--bg-soft);
+    }
+
+    .price-note {
+      max-width: 720px;
+      margin: 0 auto 56px;
+      text-align: center;
+      font-size: 17px;
+      line-height: 2.1;
+      color: var(--sub);
+      font-weight: 300;
+    }
+
+    .plan-featured {
+      background: linear-gradient(155deg, #f4f8ff 0%, #eaf1fd 100%);
+      border: 1px solid rgba(0,113,227,.14);
+      border-radius: 32px;
+      padding: 54px;
+      margin-bottom: 24px;
+    }
+
+    .plan-featured-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-family: var(--font-en);
+      margin-bottom: 22px;
+    }
+
+    .plan-label {
+      font-family: var(--font-en);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .plan-title {
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .plan-desc {
+      color: var(--sub);
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .plan-price {
+      font-family: var(--font-en);
+      font-size: clamp(36px, 4vw, 50px);
+      letter-spacing: -0.03em;
+      margin-bottom: 28px;
+    }
+
+    .plan-price span {
+      font-size: 14px;
+      color: var(--sub);
+      font-family: var(--font-jp);
+      margin-left: 6px;
+    }
+
+    .plan-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .plan-list li {
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.8;
+      border-bottom: 1px solid rgba(0,0,0,.05);
+      padding-bottom: 10px;
+    }
+
+    .plans-compare {
+      margin-top: 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+    }
+
+    .compare-head,
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1.55fr 0.8fr 0.8fr;
+      align-items: center;
+    }
+
+    .compare-head {
+      background: var(--bg-soft);
+    }
+
+    .compare-plan {
+      padding: 28px 20px;
+      text-align: center;
+      border-left: 1px solid var(--line);
+    }
+
+    .compare-plan h3 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .compare-plan-premium {
+      background: linear-gradient(145deg, #eef5ff 0%, #e8f1fd 100%);
+    }
+
+    .compare-price {
+      font-family: var(--font-en);
+      font-size: 32px;
+      color: var(--text);
+    }
+
+    .compare-price span {
+      font-family: var(--font-jp);
+      font-size: 13px;
+      color: var(--sub);
+      margin-left: 6px;
+    }
+
+    .compare-row {
+      border-top: 1px solid var(--line);
+    }
+
+    .compare-item {
+      padding: 20px 24px;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .compare-mark {
+      text-align: center;
+      padding: 20px 10px;
+      font-size: 22px;
+      color: var(--sub);
+      border-left: 1px solid var(--line);
+    }
+
+    .compare-mark.premium {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .free-note {
+      margin-top: 24px;
+      padding: 16px 22px;
+      background: rgba(0,113,227,.05);
+      border-radius: 14px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    .philosophy {
+      text-align: center;
+      background: #fff;
+    }
+
+    .cta {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+    }
+
+    .cta p {
+      color: rgba(255,255,255,.68);
+      margin-bottom: 44px;
+    }
+
+    .cta-btns {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      background: #111;
+      color: rgba(255,255,255,.7);
+      padding: 60px 0 34px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 50px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 24px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-en);
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      line-height: 1.9;
+      color: rgba(255,255,255,.45);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,.55);
+    }
+
+    .footer-bottom {
+      font-size: 11px;
+      color: rgba(255,255,255,.28);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .line-fab {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 1000;
+      background: #06c755;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 30px rgba(6,199,85,.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 920px) {
+      .nav {
+        display: none;
+      }
+
+      .hero-inner,
+      .difference-grid,
+      .risk-flex,
+      .scope-inner,
+      .plan-featured-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid {
+        display: grid;
+        gap: 1px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-inner {
+        padding: 70px 0 50px;
+      }
+
+      .hero-float {
+        position: static;
+        margin-top: 16px;
+        max-width: none;
+      }
+
+      .scope-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .compare-head,
+      .compare-row {
+        grid-template-columns: 1.4fr 0.8fr 0.8fr;
+      }
+
+      .footer-links {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 84px 0;
+      }
+
+      .intro p,
+      .difference-head p,
+      .feature-head p,
+      .risk-head p,
+      .risk-copy p,
+      .scope-copy p,
+      .plans-head p,
+      .price-note,
+      .philosophy p,
+      .cta p {
+        font-size: 16px;
+      }
+
+      .plan-featured {
+        padding: 36px 24px;
+      }
+
+      .scope-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-btns {
+        flex-direction: column;
+      }
+
+      .compare-item {
+        padding: 16px 14px;
+        font-size: 13px;
+      }
+
+      .compare-mark {
+        font-size: 18px;
+        padding: 16px 8px;
+      }
+
+      .compare-plan h3 {
+        font-size: 22px;
+      }
+
+      .compare-price {
+        font-size: 24px;
+      }
+    }
   </style>
 </head>
 <body>
 
-<!-- COVER -->
-<header class="cover">
-  <div class="cover-movement">歯の価値文化をつくる社会運動型ブランド</div>
-  <h1><span>BlueTeeth®</span> Project</h1>
-  <p class="cover-copy">単なる歯科サービスではない。<br>矯正専門医25年の実臨床から生まれた、歯の価値を社会に届ける社会運動。</p>
-  <p style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:8px;position:relative">Brand Structure Document — For Producers &amp; Investors 2026</p>
-  <div class="cover-pills">
-    <span class="pill">BlueTeeth®</span>
-    <span class="pill">モンテ式®</span>
-    <span class="pill">100歳からの逆算矯正®</span>
-  </div>
-  <a href="shindan.html" style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:14px 32px;border-radius:999px;background:#fff;color:var(--brand);font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,0.2);transition:transform .2s,box-shadow .2s;position:relative" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform=''">🔍 歯の未来年齢診断を受ける →</a>
-  <p class="cover-note">BlueTeeth Academy ｜ モンテ矯正歯科クリニック ｜ Confidential</p>
-</header>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="#hero">Blue <em>Teeth</em> Program</a>
+      <nav class="nav">
+        <a href="#intro">コンセプト</a>
+        <a href="#plans">料金</a>
+        <a href="/whitening/">ホワイトニング</a>
+        <a href="/ortho/">矯正</a>
+        <a href="/shindan/">歯の診断</a>
+        <a href="#cta" class="btn btn-primary nav-cta">相談する</a>
+      </nav>
+    </div>
+  </header>
 
-<!-- NAV -->
-<nav class="snav">
-  <div class="snav-inner">
-    <a class="snav-link" href="shindan.html" style="color:var(--c5);font-weight:800">🔍 歯の未来年齢診断</a>
-    <a class="snav-link on" href="#philosophy">思想の核</a>
-    <a class="snav-link" href="/philosophy" style="color:var(--c4)">思想ページ</a>
-    <a class="snav-link" href="#mindmap">マインドマップ</a>
-    <a class="snav-link" href="#pillars">5つの柱</a>
-    <a class="snav-link" href="#academy">Academy</a>
-    <a class="snav-link" href="#pyramid">教育ピラミッド</a>
-    <a class="snav-link" href="#entry">入口コンテンツ</a>
-    <a class="snav-link" href="#site">サイト構造</a>
-    <a class="snav-link" href="#flow">導線</a>
-    <a class="snav-link" href="#pitch">投資家向け</a>
-    <a class="snav-link" href="#book" style="color:var(--c4)">📖 書籍</a>
-    <a class="snav-link" href="#roadmap">ロードマップ</a>
-    <a class="snav-link" href="#summary">要約</a>
-    <a class="snav-link" href="#merch" style="color:#0891b2">🛍 物販</a>
-    <a class="snav-link" href="sample-lp.html" style="color:var(--c3)">🌐 C向けサンプル</a>
-    <a class="snav-link" href="#links" style="color:var(--c5)">🔗 リンク集</a>
-    <a class="snav-link" href="/join" style="color:var(--c3)">参加する</a>
-  </div>
-</nav>
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">Monte Orthodontic Clinic</div>
+        <div class="program">Blue Teeth Program</div>
+        <h1>
+          歯の未来を、<br>
+          はじめて可視化する。
+        </h1>
+        <p>
+          ただ歯をきれいにするだけでは、歯は守れません。<br>
+          Blue Teeth Program は、歯の現状を丸裸にし、<br>
+          未来リスクまで知るための体験です。
+        </p>
+        <div class="hero-btns">
+          <a href="#plans" class="btn btn-primary">プログラムを見る</a>
+          <a href="#cta" class="btn btn-secondary">LINEで相談する</a>
+        </div>
+      </div>
 
-<!-- ① PHILOSOPHY -->
-<section id="philosophy" class="sec alt">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--c4)">① Brand Philosophy</p>
-    <h2 class="sec-title">ブランドの3層構造</h2>
-    <p class="sec-lead">このプロジェクトは「思想 → 社会運動 → コンテンツ」という3層で成立している。思想がすべての根幹にある点が、他の歯科ビジネスとの決定的な違い。</p>
-    <div class="layer-stack">
-      <div class="layer" style="background:linear-gradient(135deg,rgba(124,58,237,0.06),rgba(124,58,237,0.02))">
-        <div class="layer-num" style="background:var(--c4)">01</div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="images/hero-main.jpg" alt="Blue Teeth Program のイメージ">
+        </div>
+        <div class="hero-float">
+          <small>Visible. Knowable. Actionable.</small>
+          <strong>
+            見えないものが見えると、<br>
+            行動は変わる。
+          </strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section intro" id="intro">
+    <div class="wrap center">
+      <div class="eyebrow">Concept</div>
+      <h2>
+        これは、歯科検診ではありません。<br>
+        歯の現在地と未来を知る体験です。
+      </h2>
+      <p style="margin-top:28px;">
+        積み重なってきた治療の歴史。<br>
+        まだ表に出ていないリスク。<br>
+        これから守るために必要な選択。<br><br>
+        Blue Teeth Program は、あなたの歯のことを
+        隅から隅まで知るための時間です。
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>現状を知る</h3>
+          <p>今、口の中で何が起きているのかを精密に可視化します。</p>
+        </div>
+        <div class="card">
+          <h3>過去を読み解く</h3>
+          <p>これまでの治療の積み重なりが、今にどう影響しているかを見ます。</p>
+        </div>
+        <div class="card">
+          <h3>未来を守る</h3>
+          <p>起こりうる変化を知り、守るための行動につなげます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section difference" id="difference">
+    <div class="wrap">
+      <div class="difference-head">
+        <div class="eyebrow">The Difference</div>
+        <h2>
+          ただ、きれいにするだけでは。<br>
+          歯は、守れない。
+        </h2>
+        <p style="margin-top:20px;">
+          見えていないものがある。<br>
+          そのすべてを知ることが、本当のスタートです。
+        </p>
+      </div>
+
+      <div class="difference-grid">
+        <div class="panel">
+          <h3>一般的なクリーニング</h3>
+          <ul>
+            <li>表面の汚れを落とす</li>
+            <li>今見えている範囲だけ整える</li>
+            <li>その日の爽快感で終わる</li>
+            <li>未来のリスクまでは見えにくい</li>
+          </ul>
+        </div>
+
+        <div class="panel blue">
+          <h3>Blue Teeth Program</h3>
+          <ul>
+            <li>歯の現状を知る</li>
+            <li>過去の治療を知る</li>
+            <li>未来のリスクを知る</li>
+            <li>歯の価値に気づく</li>
+            <li>守り方まで理解する</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="feature">
+    <div class="wrap">
+      <div class="feature-head">
+        <div class="eyebrow">Program Flow</div>
+        <h2>
+          知る。気づく。守る。<br>
+          その流れまで、設計する。
+        </h2>
+        <p style="margin-top:20px;">
+          ただ体験して終わるのではなく、<br>
+          歯を守りたくなるところまでが、このプログラムです。
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-item">
+          <div class="feature-num">01</div>
+          <h3>歯の状態を知る</h3>
+          <p>精密機器で、現在の口腔内を可視化します。</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">02</div>
+          <h3>過去の治療を知る</h3>
+          <p>これまでの治療履歴と影響を読み解きます。</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">03</div>
+          <h3>未来を知る</h3>
+          <p>今後起こりうるリスクと可能性を伝えます。</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">04</div>
+          <h3>価値に気づく</h3>
+          <p>自分の歯を、本当に大切なものとして感じる体験です。</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">05</div>
+          <h3>守りたくなる</h3>
+          <p>知ることで、これからの行動が変わります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section risk" id="risk">
+    <div class="wrap">
+      <div class="risk-head">
+        <div class="eyebrow">Hidden Risk</div>
+        <h2>
+          本当に価値が高いのは、<br>
+          水色が見えること。
+        </h2>
+        <p style="margin-top:20px;">
+          ただビフォーアフターを見るだけでは分からない。<br>
+          濃い青紫の層を落としたとき、はじめてその下に潜んでいた
+          むし歯リスクの高い水色の層が見えてきます。
+        </p>
+      </div>
+
+      <div class="risk-flex">
+        <div class="risk-image">
+          <img src="images/risk-explanation.jpg" alt="新しいプラーク、古いプラーク、水色のむし歯リスクの高いプラークの解説図">
+        </div>
+
+        <div class="risk-copy">
+          <h3>
+            汚れを落としている途中にしか、<br>
+            見えない価値がある。
+          </h3>
+          <p>
+            青紫に見える古いプラークの下には、<br>
+            <strong>むし歯リスクの高い水色の層</strong>が隠れていることがあります。
+          </p>
+          <p>
+            だからこそ、ただきれいになった結果だけを見るのではなく、<br>
+            <strong>落としている過程を見ること</strong>に意味があります。
+          </p>
+          <p>
+            この水色が見えた瞬間、患者さんは初めて、<br>
+            「自分の歯の中で何が起きているのか」を実感できます。
+          </p>
+          <p>
+            それは単なるクリーニングではなく、<br>
+            <strong>未来を守るための気づき</strong>です。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section scope" id="scope">
+    <div class="wrap scope-inner">
+      <div class="scope-copy">
+        <div class="eyebrow" style="color:rgba(255,255,255,.42);">Microscope Experience</div>
+        <h2>
+          見えなかったものが、<br>
+          見える。
+        </h2>
+        <p>
+          百聞は一見に如かず。<br>
+          マイクロスコープで拡大して見たとき、<br>
+          はじめて自分の歯の現状が自分ごとになります。
+        </p>
+        <p>
+          ただ説明を受けるのではなく、<br>
+          実際に見て、知って、守りたくなる。<br>
+          それがこの体験の本質です。
+        </p>
+      </div>
+
+      <div class="scope-grid">
+        <div class="scope-main">
+          <img src="images/microscope.jpg" alt="マイクロスコープによる口腔内の拡大画像">
+        </div>
+        <div class="scope-sub">
+          <img src="images/airflow.jpg" alt="EMSエアフロー施術イメージ">
+        </div>
+        <div class="scope-sub">
+          <img src="images/blue-stain.jpg" alt="青色染色で見えるプラークの状態">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section plans" id="plans">
+    <div class="wrap">
+      <div class="plans-head">
+        <div class="eyebrow">Programs</div>
+        <h2>
+          選べる体験。<br>
+          変わらない本質。
+        </h2>
+        <p style="margin-top:18px;">
+          その場をきれいにするのではなく、歯の未来を守るための3つの体験。
+        </p>
+      </div>
+
+      <div class="price-note">
+        これは、クリーニング費用ではありません。<br>
+        あなたの歯の現在地を知り、未来のリスクに気づき、<br>
+        守るための判断材料を手に入れる時間です。
+      </div>
+
+      <div class="plan-featured">
+        <span class="badge">Most Comprehensive</span>
+        <div class="plan-featured-grid">
+          <div>
+            <div class="plan-label">Blue Teeth Program</div>
+            <h3 class="plan-title">FIRST</h3>
+            <p class="plan-desc">
+              歯の未来設計プログラム。<br>
+              歯の現状、過去、未来までをみっちり知る最上位体験。
+            </p>
+            <div class="plan-price">¥220,000<span>税込</span></div>
+            <a href="#cta" class="btn btn-primary">このプログラムを相談する</a>
+          </div>
+          <div>
+            <ul class="plan-list">
+              <li>資料採得・口腔内写真・顔面写真</li>
+              <li>パノラマ撮影 / CBCT / セファロ / デンタル10枚法</li>
+              <li>現状説明・未来に起こりうるトラブル解説</li>
+              <li>考えられるベストな治療法の説明</li>
+              <li>青色染色 / マイクロスコープ解説</li>
+              <li>EMSエアフロー</li>
+              <li>歯磨き完全攻略トレーニング</li>
+              <li>むし歯・詰め物・歯茎・出血状態の解説</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="plans-compare">
+        <div class="compare-head">
+          <div></div>
+          <div class="compare-plan">
+            <div class="plan-label">Blue Teeth</div>
+            <h3>Standard</h3>
+            <p class="compare-price">¥33,000<span>税込</span></p>
+          </div>
+          <div class="compare-plan compare-plan-premium">
+            <div class="plan-label">Blue Teeth</div>
+            <h3>Premium</h3>
+            <p class="compare-price">¥55,000<span>税込</span></p>
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-item">青色染色による染め出し</div>
+          <div class="compare-mark">✓</div>
+          <div class="compare-mark premium">✓</div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-item">マイクロスコープによる拡大と現状解説</div>
+          <div class="compare-mark">✓</div>
+          <div class="compare-mark premium">✓</div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-item">EMSエアフロー</div>
+          <div class="compare-mark">✓</div>
+          <div class="compare-mark premium">✓</div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-item">バイオフィルム・ステイン除去</div>
+          <div class="compare-mark">✓</div>
+          <div class="compare-mark premium">✓</div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-item">歯肉縁上の汚れのリセット</div>
+          <div class="compare-mark">✓</div>
+          <div class="compare-mark premium">✓</div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-item">歯肉縁下の歯石リセット</div>
+          <div class="compare-mark">—</div>
+          <div class="compare-mark premium">✓</div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-item">歯磨き完全攻略トレーニング</div>
+          <div class="compare-mark">—</div>
+          <div class="compare-mark premium">✓</div>
+        </div>
+      </div>
+
+      <div class="free-note">
+        当院で矯正治療中の患者様は、上記すべてを無料でお受けいただけます。
+      </div>
+    </div>
+  </section>
+
+  <section class="section philosophy" id="philosophy">
+    <div class="wrap center">
+      <div class="eyebrow">Our Philosophy</div>
+      <h2>
+        歯の価値に、<br>
+        気づく場所へ。
+      </h2>
+      <p style="margin-top:28px;">
+        歯が、人生の質を変える。<br><br>
+        多くの人は、歯を失ってはじめてその価値に気づきます。<br>
+        でも本当は、その前に知ることができる。<br><br>
+        Blue Teeth Program は、<br>
+        もっと早く知りたかったという後悔を減らすための体験です。
+      </p>
+    </div>
+  </section>
+
+  <section class="section cta" id="cta">
+    <div class="wrap center">
+      <div class="eyebrow" style="color:rgba(255,255,255,.38);">Take the First Step</div>
+      <h2>
+        その後悔を、<br>
+        なくしたい。
+      </h2>
+      <p style="margin-top:28px;">
+        歯を失った人は、必ずと言っていいほど、こう言います。<br>
+        もっと早く知りたかった、と。<br><br>
+        まずは、知ることから始めてください。
+      </p>
+
+      <div class="cta-btns">
+        <a class="btn btn-white" href="https://line.me/R/ti/p/@796omjow" target="_blank" rel="noopener">LINEで予約・相談する</a>
+        <a class="btn btn-ghost" href="https://line.me/R/ti/p/@796omjow" target="_blank" rel="noopener">問い合わせる</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
         <div>
-          <h3>思想の核 — 100歳からの逆算矯正®</h3>
-          <p>歯を失ってから価値に気づくのではなく、100歳まで歯を守ることを前提に今の治療・予防を逆算して考える思想。商標登録済みの独自概念であり、すべての活動の「Why」。</p>
-        </div>
-      </div>
-      <div class="layer-arrow">↓</div>
-      <div class="layer" style="background:linear-gradient(135deg,rgba(0,100,208,0.06),rgba(0,100,208,0.02))">
-        <div class="layer-num" style="background:var(--brand)">02</div>
-        <div>
-          <h3>社会運動型ブランド — BlueTeeth® Project</h3>
-          <p>「歯の価値を社会に伝える」という使命のもとに動く社会運動型ブランド。単なるサービス販売ではなく、歯の価値文化を広げる活動体であることが差別化の核。</p>
-        </div>
-      </div>
-      <div class="layer-arrow">↓</div>
-      <div class="layer" style="background:linear-gradient(135deg,rgba(5,150,105,0.06),rgba(5,150,105,0.02))">
-        <div class="layer-num" style="background:var(--c3)">03</div>
-        <div>
-          <h3>可視化・教育・体験のコンテンツ群</h3>
-          <p>思想を実体化する5つの事業領域：思想発信・患者向け体験・医療・教育（BlueTeeth Academy）・入口コンテンツ。それぞれが独立して動きながら相互に補強し合う。</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ② MINDMAP -->
-<section id="mindmap" class="sec">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--brand)">② Mind Map</p>
-    <h2 class="sec-title">全体マインドマップ</h2>
-    <p class="sec-lead">5つの領域が「歯の未来を見える化する」という思想のもとで連動。中心に思想があり、外側に向かって実体化されていく構造。</p>
-    <div id="mm-wrap">
-      <svg id="mm-svg" viewBox="0 0 1060 680" xmlns="http://www.w3.org/2000/svg"></svg>
-      <div class="mm-foot" id="mm-foot"></div>
-    </div>
-
-    <!-- Mermaid code display -->
-    <div style="margin-top:28px">
-      <p style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Mermaid 形式（コピーして使用可）</p>
-      <div class="mermaid-wrap">
-        <pre>
-<span class="comment">%%{init:{'theme':'dark','themeVariables':{'primaryColor':'#0064d0'}}}%%</span>
-<span class="kw">mindmap</span>
-  <span class="nd">root</span>((BlueTeeth Project<br>    歯の未来を見える化する))
-    <span class="str">💡 思想発信</span>
-      <span class="nd">100歳からの逆算矯正®</span>
-      Instagram / YouTube
-      書籍・講演
-    <span class="str">👤 患者向けサービス</span>
-      BlueTeeth® Program
-        マイクロスコープ診断
-        青色染色・エアフロー
-        歯の未来リスク可視化
-      WhiteTeeth Program
-        ホワイトニング
-    <span class="str">🏥 医療</span>
-      モンテ矯正歯科クリニック
-        矯正・咬合・メンテ
-        マイクロスコープ診断
-    <span class="str">📚 BlueTeeth Academy</span>
-      モンテ式® 5STEP
-        知る → わかる → 行う → できる → 分かち合う
-      Microscope Academy
-        歯科衛生士向け
-      モンテ矯正職人ラボ
-        矯正臨床サブスク
-    <span class="str">📱 入口コンテンツ</span>
-      歯の未来年齢診断
-      BlueTeeth動画（青色染色）
-      歯の価値ストーリー</pre>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ③ 5 PILLARS -->
-<section id="pillars" class="sec alt">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--c1)">③ Five Pillars</p>
-    <h2 class="sec-title">5つの柱と役割</h2>
-    <p class="sec-lead">各柱は独立しながら、互いに認知・体験・学習・継続の流れで連動する。</p>
-    <div class="pillar-grid" style="grid-template-columns:repeat(3,1fr)">
-
-      <div class="pillar-card" style="border-top:4px solid var(--c4)">
-        <div class="p-head">
-          <div class="p-icon" style="background:rgba(124,58,237,0.1)">💡</div>
-          <div><p class="p-label" style="color:var(--c4)">Pillar 01 — 思想発信</p><h3 class="p-title">文化をつくる発信</h3></div>
-        </div>
-        <p>「100歳からの逆算矯正®」という思想を社会に広める活動。SNS・書籍・講演がブランドの認知エンジンになる。</p>
-        <div class="sub-items">
-          <div class="sub-item" style="border-left:3px solid var(--c4)"><h4>Instagram / YouTube / 記事</h4><p>歯の価値・リスク・未来を可視化するコンテンツ</p></div>
-          <div class="sub-item" style="border-left:3px solid var(--c4)"><h4>書籍・講演</h4><p>権威形成と大規模認知の獲得チャネル</p></div>
-        </div>
-      </div>
-
-      <div class="pillar-card" style="border-top:4px solid var(--c1)">
-        <div class="p-head">
-          <div class="p-icon" style="background:rgba(0,100,208,0.1)">👤</div>
-          <div><p class="p-label" style="color:var(--c1)">Pillar 02 — 患者向けサービス</p><h3 class="p-title">体験から始まる価値</h3></div>
-        </div>
-        <p>患者さんが「歯の未来リスク」を実体験で知る窓口。可視化体験が治療への動機づけになる。</p>
-        <div class="sub-items">
-          <div class="sub-item" style="border-left:3px solid var(--c1)"><h4>BlueTeeth® Program</h4><p>マイクロスコープ・青色染色・エアフローで歯の現在地を可視化</p></div>
-          <div class="sub-item" style="border-left:3px solid #38bdf8"><h4>WhiteTeeth Program</h4><p>ホワイトニング。美と健康の両方から関心を高める入口</p></div>
-        </div>
-      </div>
-
-      <div class="pillar-card" style="border-top:4px solid var(--c2)">
-        <div class="p-head">
-          <div class="p-icon" style="background:rgba(8,145,178,0.1)">🏥</div>
-          <div><p class="p-label" style="color:var(--c2)">Pillar 03 — 医療</p><h3 class="p-title">実績と信頼の源泉</h3></div>
-        </div>
-        <p>すべてのコンテンツの「証拠の場」。25年の矯正専門医としての実臨床が、教育の信頼性を裏付ける。</p>
-        <div class="sub-items">
-          <div class="sub-item" style="border-left:3px solid var(--c2)"><h4>モンテ矯正歯科クリニック</h4><p>100歳から逆算して歯を守る矯正・咬合・メンテナンスを提供</p></div>
-        </div>
-      </div>
-
-      <div class="pillar-card" style="border-top:4px solid var(--c3);grid-column:1/3">
-        <div class="p-head">
-          <div class="p-icon" style="background:rgba(5,150,105,0.1)">📚</div>
-          <div><p class="p-label" style="color:var(--c3)">Pillar 04 — 教育（BlueTeeth Academy）</p><h3 class="p-title">医療者の技術と思想を育てる</h3></div>
-        </div>
-        <p>歯科医師・歯科衛生士向けの教育ブランド。入口から職人レベルまで段差を持った学習設計。</p>
-        <div class="sub-items" style="grid-template-columns:repeat(3,1fr)">
-          <div class="sub-item" style="border-left:3px solid var(--c3)"><h4>モンテ式® 5STEP</h4><p>チームで矯正を成功させる教育。助成金対応</p></div>
-          <div class="sub-item" style="border-left:3px solid #34d399"><h4>Microscope Academy</h4><p>歯科衛生士向けマイクロスコープ専門教育</p></div>
-          <div class="sub-item" style="border-left:3px solid #6ee7b7"><h4>モンテ矯正職人ラボ</h4><p>矯正臨床サブスク。術者視点で丸ごと公開</p></div>
-        </div>
-      </div>
-
-      <div class="pillar-card" style="border-top:4px solid var(--c5)">
-        <div class="p-head">
-          <div class="p-icon" style="background:rgba(219,39,119,0.1)">📱</div>
-          <div><p class="p-label" style="color:var(--c5)">Pillar 05 — 入口コンテンツ</p><h3 class="p-title">気づきを生む入口設計</h3></div>
-        </div>
-        <p>まだ歯の価値に気づいていない人へ「自分の歯の未来」に関心を持ってもらうコンテンツ群。</p>
-        <div class="sub-items">
-          <div class="sub-item" style="border-left:3px solid var(--c5)"><h4>歯の未来年齢診断</h4><p>SNS流入→診断→BlueTeeth Programへ</p></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ④ ACADEMY -->
-<section id="academy" class="sec">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--c3)">④ BlueTeeth Academy</p>
-    <h2 class="sec-title">BlueTeeth Academy — 教育ブランドの3コンテンツ</h2>
-    <p class="sec-lead">すべての教育コンテンツは「BlueTeeth Academy」の傘のもとに統一。入口（助成金セミナー）から深化（サブスク）まで、自然に上位へ誘導される段差設計。</p>
-
-    <div class="sub-items" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px">
-      <div class="sub-item" style="border-left:4px solid var(--c3);padding:20px">
-        <h4 style="font-size:15px;margin-bottom:6px">🎓 BlueTeeth Academy｜モンテ式® 5STEP</h4>
-        <p style="font-size:13px">歯科医院チーム向け。知る→わかる→行う→できる→分かち合う。助成金対応のリアル研修＋動画ハイブリッド。</p>
-      </div>
-      <div class="sub-item" style="border-left:4px solid #34d399;padding:20px">
-        <h4 style="font-size:15px;margin-bottom:6px">🔬 BlueTeeth Academy｜Microscope Academy</h4>
-        <p style="font-size:13px">歯科衛生士向けマイクロスコープ専門教育。BlueTeeth Programと直結する独自ポジション。</p>
-      </div>
-      <div class="sub-item" style="border-left:4px solid #6ee7b7;padding:20px">
-        <h4 style="font-size:15px;margin-bottom:6px">🎬 BlueTeeth Academy｜モンテ矯正職人ラボ</h4>
-        <p style="font-size:13px">矯正臨床を丸ごと公開するサブスク。術者目線・技術・判断・思考まで学べる。月額継続収益モデル。</p>
-      </div>
-    </div>
-
-    <p style="font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--c3);margin-bottom:12px">モンテ式® 5STEP — 教育フレームワーク</p>
-    <div class="steps-row">
-      <div class="step"><div class="step-n">1</div><h4>知る</h4><p>矯正の価値・可能性を知る</p></div>
-      <div class="step"><div class="step-n">2</div><h4>わかる</h4><p>仕組みと根拠を理解する</p></div>
-      <div class="step"><div class="step-n">3</div><h4>行う</h4><p>自院で実践を始める</p></div>
-      <div class="step"><div class="step-n">4</div><h4>できる</h4><p>再現性が生まれる</p></div>
-      <div class="step" style="background:linear-gradient(135deg,rgba(124,58,237,0.05),var(--white))"><div class="step-n" style="background:var(--c4)">5</div><h4>分かち合う</h4><p>成果を発信し文化が広がる</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ⑤ PYRAMID -->
-<section id="pyramid" class="sec alt">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--c3)">⑤ Education Pyramid</p>
-    <h2 class="sec-title">教育成長ピラミッド</h2>
-    <p class="sec-lead">底辺が広く誰でも入れる設計が強さの源泉。思想発信から職人レベルまで、6段階の自然な成長導線。</p>
-
-    <div class="pyr-outer">
-      <div class="pyr-l-col">
-        <div class="pyr-ent">📱 SNS・動画</div>
-        <div class="pyr-ent">📖 書籍・講演</div>
-        <a class="pyr-ent" href="shindan.html" target="_blank" rel="noopener" style="color:var(--c5);border-color:rgba(219,39,119,0.3)">🔍 歯の未来年齢診断 ↗</a>
-        <div style="font-size:11px;font-weight:700;color:var(--c5);padding:6px 12px;border-radius:999px;background:rgba(219,39,119,0.07);border:1px solid rgba(219,39,119,0.2);text-align:right">→ 入口コンテンツ</div>
-      </div>
-
-      <div class="pyr-core">
-        <a class="pyr-row" href="https://ortho-real-view.netlify.app" target="_blank" rel="noopener" style="width:28%;background:var(--c4)"><span class="pyr-n">06</span>職人ラボ<span class="pyr-link-badge">↗ LP</span></a>
-        <div class="pyr-row" style="width:42%;background:var(--c3)"><span class="pyr-n">05</span>モンテ式®<span class="pyr-soon">準備中</span></div>
-        <div class="pyr-row" style="width:56%;background:var(--c2)"><span class="pyr-n">04</span>Microscope Academy<span class="pyr-soon">準備中</span></div>
-        <div class="pyr-row" style="width:70%;background:var(--c1)"><span class="pyr-n">03</span>BlueTeeth® Program<span class="pyr-soon">準備中</span></div>
-        <a class="pyr-row" href="shindan.html" target="_blank" rel="noopener" style="width:85%;background:var(--c5)"><span class="pyr-n">02</span>入口コンテンツ・診断<span class="pyr-link-badge">↗ 診断</span></a>
-        <div class="pyr-row" style="width:100%;background:var(--brand)"><span class="pyr-n">01</span>思想発信（SNS・書籍・動画）</div>
-        <p class="pyr-caption">↑ 底辺から頂点へ：<strong>「知る」から「職人」まで全員に居場所がある</strong> ／ <span style="color:var(--c5)">↗ = リンクあり</span></p>
-      </div>
-
-      <div class="pyr-r-col">
-        <div class="pyr-lbl" style="border-left:3px solid var(--c4);color:var(--c4)">矯正医・上位者</div>
-        <div class="pyr-lbl" style="border-left:3px solid var(--c3);color:var(--c3)">歯科医院チーム</div>
-        <div class="pyr-lbl" style="border-left:3px solid var(--c2);color:var(--c2)">歯科衛生士</div>
-        <div class="pyr-lbl" style="border-left:3px solid var(--c1);color:var(--c1)">患者・一般</div>
-        <div class="pyr-lbl" style="border-left:3px solid var(--c5);color:var(--c5)">関心層（無料）</div>
-        <div class="pyr-lbl" style="border-left:3px solid var(--brand);color:var(--brand)">全員（認知）</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ⑥ ENTRY CONTENTS -->
-<section id="entry" class="sec">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--c5)">⑥ Entry Contents</p>
-    <h2 class="sec-title">入口コンテンツの3設計</h2>
-    <p class="sec-lead">まだ歯の価値に気づいていない人に「自分の歯の未来」への関心を持ってもらう入口。ここからピラミッドへ自然につながる。</p>
-
-    <div class="pillar-grid">
-      <div class="pillar-card" style="border-top:4px solid var(--c5)">
-        <div style="font-size:32px;margin-bottom:14px">🔍</div>
-        <h3 style="font-size:18px;font-weight:800;letter-spacing:-0.02em;margin-bottom:10px">歯の未来年齢診断</h3>
-        <p>「あなたの歯は100歳まで残る？」SNSから流入した人が自分のリスクを数値で知る。診断結果からBlueTeeth® Programへ自然に誘導される設計。</p>
-        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-          <span style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(219,39,119,0.1);color:var(--c5)">13問・2分</span>
-          <span style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(219,39,119,0.1);color:var(--c5)">カテゴリ別スコア</span>
-          <span style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(219,39,119,0.1);color:var(--c5)">→ Program誘導</span>
-        </div>
-      </div>
-
-      <div class="pillar-card" style="border-top:4px solid var(--c1)">
-        <div style="font-size:32px;margin-bottom:14px">🔵</div>
-        <h3 style="font-size:18px;font-weight:800;letter-spacing:-0.02em;margin-bottom:10px">BlueTeeth動画</h3>
-        <p>青色染色でプラークを可視化する衝撃映像。「見えない汚れ」が青く染まることで共感と危機感が生まれる。SNSで最も拡散力が高い入口コンテンツ。</p>
-        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-          <span style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(0,100,208,0.1);color:var(--c1)">Instagram Reels</span>
-          <span style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(0,100,208,0.1);color:var(--c1)">→ Microscope Academy誘導</span>
-        </div>
-      </div>
-
-      <div class="pillar-card" style="border-top:4px solid var(--c4)">
-        <div style="font-size:32px;margin-bottom:14px">💬</div>
-        <h3 style="font-size:18px;font-weight:800;letter-spacing:-0.02em;margin-bottom:10px">歯の価値ストーリー</h3>
-        <p>「歯を失ってから気づく価値」「100歳まで歯を残した人の話」など、感情に訴えるストーリー発信。共感から始まる学びへの動機づけ。</p>
-        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-          <span style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(124,58,237,0.1);color:var(--c4)">記事・SNS投稿</span>
-          <span style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(124,58,237,0.1);color:var(--c4)">→ 全体認知</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ⑦ SITE STRUCTURE -->
-<section id="site" class="sec alt">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--brand)">⑦ Site Structure</p>
-    <h2 class="sec-title">サイト構造の提案</h2>
-    <p class="sec-lead">blueteeth.jp を統合ブランドサイトとし、各コンテンツがそこからぶら下がる構造。医療サイトは信頼性のため独立が望ましい。</p>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
-      <div class="site-tree">
-        <div class="tree-header">🌐 blueteeth.jp — メインブランドサイト</div>
-        <div class="tree-body">
-          <div class="tree-root"><span>/ トップページ</span><span style="font-size:12px;color:var(--muted);margin-left:auto">BlueTeeth Project</span></div>
-          <div class="tree-items">
-            <div class="tree-sep">患者向け</div>
-            <div class="tree-item"><div class="tree-dot" style="background:var(--c1)"></div><div><div class="tree-url">/blueteeth-program</div><div class="tree-desc">BlueTeeth® Program 可視化体験</div></div></div>
-            <div class="tree-item"><div class="tree-dot" style="background:#38bdf8"></div><div><div class="tree-url">/whiteteeth</div><div class="tree-desc">WhiteTeeth Program ホワイトニング</div></div></div>
-            <div class="tree-item"><div class="tree-dot" style="background:var(--c5)"></div><div><div class="tree-url">/tooth-future-diagnosis</div><div class="tree-desc">歯の未来年齢診断</div></div></div>
-            <div class="tree-sep">教育・Academy</div>
-            <div class="tree-item"><div class="tree-dot" style="background:var(--c3)"></div><div><div class="tree-url">/microscope-academy</div><div class="tree-desc">Microscope Academy</div></div></div>
-            <div class="tree-item"><div class="tree-dot" style="background:#34d399"></div><div><div class="tree-url">/monte-method</div><div class="tree-desc">モンテ式® 5STEP</div></div></div>
-            <div class="tree-item"><div class="tree-dot" style="background:#6ee7b7"></div><div><div class="tree-url">/monte-ortho-lab</div><div class="tree-desc">モンテ矯正職人ラボ</div></div></div>
-            <div class="tree-sep">思想・コンテンツ</div>
-            <div class="tree-item"><div class="tree-dot" style="background:var(--c4)"></div><div><div class="tree-url">/philosophy</div><div class="tree-desc">100歳からの逆算矯正® 思想</div></div></div>
-            <div class="tree-item"><div class="tree-dot" style="background:var(--muted2)"></div><div><div class="tree-url">/articles</div><div class="tree-desc">記事・コンテンツ一覧</div></div></div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="site-tree" style="margin-bottom:16px">
-          <div class="tree-header" style="background:var(--c2)">🏥 monte-clinic.jp — 医療サイト（独立推奨）</div>
-          <div class="tree-body">
-            <div class="tree-root" style="background:rgba(8,145,178,0.06);border-color:rgba(8,145,178,0.2)"><span style="color:var(--c2)">/ モンテ矯正歯科クリニック</span></div>
-            <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-top:12px">医療機関のサイトはブランドサイトと分離することで、医療広告ガイドラインへの対応と信頼性確保が両立する。blueteeth.jpからのリンクで連携。</p>
+          <div class="footer-logo">Blue Teeth Program</div>
+          <div class="footer-text">
+            医療法人ICC<br>
+            モンテ矯正歯科クリニック<br><br>
+            〒813-0044 福岡市東区千早5-13-1-2F<br>
+            平日 10:30〜17:30 / 土曜 9:30〜16:00
           </div>
         </div>
 
-        <div style="background:var(--white);border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow-sm);padding:24px">
-          <p style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--c5);margin-bottom:12px">💡 改善提案</p>
-          <div style="display:grid;gap:10px">
-            <div style="padding:12px;background:var(--bg);border-radius:12px;font-size:13px;color:var(--muted)"><strong style="color:var(--text);display:block;margin-bottom:3px">/tooth-future-diagnosis を最優先で公開</strong>入口コンテンツとしてSNSと直結させる最重要ページ</div>
-            <div style="padding:12px;background:var(--bg);border-radius:12px;font-size:13px;color:var(--muted)"><strong style="color:var(--text);display:block;margin-bottom:3px">/philosophy を独立ページに</strong>思想が分かるページが信頼と差別化の核になる</div>
-            <div style="padding:12px;background:var(--bg);border-radius:12px;font-size:13px;color:var(--muted)"><strong style="color:var(--text);display:block;margin-bottom:3px">全ページのCTA統一</strong>「BlueTeeth Programを体験する」に集約</div>
-          </div>
+        <div class="footer-links">
+          <a href="#hero">トップ</a>
+          <a href="#plans">料金</a>
+          <a href="/whitening/">ホワイトニング</a>
+          <a href="/ortho/">矯正</a>
+          <a href="/shindan/">歯の診断</a>
+          <a href="/map/">プロジェクトマップ</a>
+          <a href="https://line.me/R/ti/p/@796omjow" target="_blank" rel="noopener">LINE予約・相談</a>
+          <a href="https://www.instagram.com/monte_orthodontic_clinic?igsh=NHY0b3p0aHZxdTNu&utm_source=qr" target="_blank" rel="noopener">Instagram</a>
         </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2025 Monte Orthodontic Clinic. All rights reserved.</div>
+        <div>本サイトは一般的な情報提供を目的としています。</div>
       </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- ⑧ FLOW -->
-<section id="flow" class="sec">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--c4)">⑧ Business Flow</p>
-    <h2 class="sec-title">ビジネス導線</h2>
-    <p class="sec-lead">SNSで思想に共鳴した人が、自然に患者・学習者・上位コンテンツへ流れていく5ステップ設計。</p>
-    <div class="flow-row">
-      <div class="flow-col">
-        <div class="flow-arr">›</div>
-        <div class="flow-n" style="background:var(--c4)">1</div>
-        <h4>思想に出会う</h4>
-        <p>SNS・書籍で「100歳からの逆算矯正」を知り共鳴</p>
-        <div class="flow-tags">
-          <span class="flow-tag" style="background:rgba(124,58,237,0.1);color:var(--c4)">Instagram</span>
-          <span class="flow-tag" style="background:rgba(124,58,237,0.1);color:var(--c4)">YouTube/書籍</span>
-        </div>
-      </div>
-      <div class="flow-col">
-        <div class="flow-arr">›</div>
-        <div class="flow-n" style="background:var(--c5)">2</div>
-        <h4>リスクに気づく</h4>
-        <p>診断・動画で「自分の歯の未来」への関心が生まれる</p>
-        <div class="flow-tags">
-          <span class="flow-tag" style="background:rgba(219,39,119,0.1);color:var(--c5)">未来年齢診断</span>
-          <span class="flow-tag" style="background:rgba(219,39,119,0.1);color:var(--c5)">BlueTeeth動画</span>
-        </div>
-      </div>
-      <div class="flow-col">
-        <div class="flow-arr">›</div>
-        <div class="flow-n" style="background:var(--c1)">3</div>
-        <h4>体験する</h4>
-        <p>クリニックで歯の価値を体験し、治療・学習動機が生まれる</p>
-        <div class="flow-tags">
-          <span class="flow-tag" style="background:rgba(0,100,208,0.1);color:var(--c1)">BlueTeeth® Program</span>
-          <span class="flow-tag" style="background:rgba(0,100,208,0.1);color:var(--c1)">WhiteTeeth</span>
-        </div>
-      </div>
-      <div class="flow-col">
-        <div class="flow-arr">›</div>
-        <div class="flow-n" style="background:var(--c3)">4</div>
-        <h4>学び深化する</h4>
-        <p>医療者として同じ思想のもとで学び、技術と再現性を習得</p>
-        <div class="flow-tags">
-          <span class="flow-tag" style="background:rgba(5,150,105,0.1);color:var(--c3)">モンテ式®</span>
-          <span class="flow-tag" style="background:rgba(5,150,105,0.1);color:var(--c3)">職人ラボ</span>
-        </div>
-      </div>
-      <div class="flow-col">
-        <div class="flow-n" style="background:var(--c4)">5</div>
-        <h4>文化を広める</h4>
-        <p>学んだ医療者が発信・紹介し、自走するサイクルへ</p>
-        <div class="flow-tags">
-          <span class="flow-tag" style="background:rgba(124,58,237,0.1);color:var(--c4)">口コミ・紹介</span>
-          <span class="flow-tag" style="background:rgba(124,58,237,0.1);color:var(--c4)">文化の拡散</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  <a class="line-fab" href="https://line.me/R/ti/p/@796omjow" target="_blank" rel="noopener">
+    LINE相談
+  </a>
 
-<!-- ⑨ REVENUE -->
-<section class="sec alt">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--c2)">⑨ Revenue Model</p>
-    <h2 class="sec-title">3つの収益軸</h2>
-    <p class="sec-lead">単発・継続・ブランドIPの3軸で収益が分散し、強い構造をつくる。</p>
-    <div class="rev-grid">
-      <div class="rev-card" style="border-top:4px solid var(--c1)">
-        <span class="rev-tag" style="background:rgba(0,100,208,0.1);color:var(--c1)">Clinic</span>
-        <h3>患者向け収益</h3>
-        <p>クリニック直接収益。高単価・長期関係。</p>
-        <ul class="rev-list"><li>矯正治療（高単価・長期）</li><li>BlueTeeth® Program（体験型）</li><li>WhiteTeeth（ホワイトニング）</li></ul>
-      </div>
-      <div class="rev-card" style="border-top:4px solid var(--c3)">
-        <span class="rev-tag" style="background:rgba(5,150,105,0.1);color:var(--c3)">Education</span>
-        <h3>教育・講座収益</h3>
-        <p>B2B教育。地理的制限なく全国展開可能。</p>
-        <ul class="rev-list"><li>モンテ式® セミナー（助成金対応）</li><li>Microscope Academy</li><li>職人ラボ（月額サブスク）</li></ul>
-      </div>
-      <div class="rev-card" style="border-top:4px solid var(--c4)">
-        <span class="rev-tag" style="background:rgba(124,58,237,0.1);color:var(--c4)">Brand / IP</span>
-        <h3>ブランド・IP収益</h3>
-        <p>商標・書籍・講演で模倣不可の資産を収益化。</p>
-        <ul class="rev-list"><li>書籍・電子書籍</li><li>講演・メディア出演</li><li>将来的なライセンス展開</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ⑩ PITCH -->
-<section id="pitch" class="sec">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--brand)">⑩ For Investors &amp; Producers</p>
-    <h2 class="sec-title" style="margin-bottom:36px">このブランドが強い6つの理由</h2>
-    <div class="pitch">
-      <h2>「代替不可能な専門家ブランド」の証拠</h2>
-      <p class="pitch-lead">投資・プロデュースに値するブランドが持つ条件を、BlueTeeth Projectはすでに備えている。</p>
-      <div class="pitch-grid">
-        <div class="pitch-item"><div class="pitch-num">25年</div><h4>実臨床という証拠</h4><p>矯正専門医25年の実績がすべての教育の信頼性を裏付ける。「リアルを見せられる」講師は極めて少ない。</p></div>
-        <div class="pitch-item"><div class="pitch-num">3商標</div><h4>登録済みIPが競合を防ぐ</h4><p>BlueTeeth®・モンテ式®・100歳からの逆算矯正®。価格競争に巻き込まれない独自資産。</p></div>
-        <div class="pitch-item"><div class="pitch-num">5STEP</div><h4>設計された学習導線</h4><p>知る→わかる→行う→できる→分かち合う。単発受講者を継続顧客に育てる仕組みが内包。</p></div>
-        <div class="pitch-item"><div class="pitch-num">2市場</div><h4>医師＋衛生士のW展開</h4><p>矯正医向け（職人ラボ）と歯科衛生士向け（Microscope）で市場規模が2倍。</p></div>
-        <div class="pitch-item"><div class="pitch-num">月額</div><h4>サブスクで収益積み上げ</h4><p>職人ラボは月額モデル。会員が増えるほど収益が積み上がる最強の収益設計。</p></div>
-        <div class="pitch-item"><div class="pitch-num">社会運動</div><h4>ブランドが自走する思想</h4><p>「歯の価値文化をつくる」という使命は、単なるビジネス以上の共感と拡散を生む。</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 📖 BOOK PROJECT — 書籍最優先プロジェクト -->
-<section id="book" class="sec">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--c4)">Priority Project</p>
-    <h2 class="sec-title">書籍「100歳からの逆算矯正」</h2>
-    <p class="sec-lead">書籍は最強の名刺であり、最強の集客装置。ブランドの権威性と信頼性を一気に底上げする最優先プロジェクト。</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch">
-      <div style="background:linear-gradient(135deg,#0a1f5c,#1a3a8a 60%,#0a2a70);border-radius:28px;padding:44px;color:#fff;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;justify-content:center">
-        <div style="font-size:48px;margin-bottom:16px">📖</div>
-        <h3 style="font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-0.03em;margin-bottom:12px">100歳からの逆算矯正®</h3>
-        <p style="font-size:15px;color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:20px">矯正専門医25年の実臨床から生まれた「歯の未来を逆算して守る」という思想を、一冊にまとめる。出版により講演依頼・メディア露出・権威性が一気に確立される。</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <span style="font-size:11px;font-weight:700;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)">思想の体系化</span>
-          <span style="font-size:11px;font-weight:700;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)">権威性の確立</span>
-          <span style="font-size:11px;font-weight:700;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)">集客装置</span>
-        </div>
-      </div>
-      <div style="display:grid;gap:14px">
-        <div style="background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow-sm)">
-          <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--c4);margin-bottom:8px">Why — なぜ書籍か</p>
-          <h4 style="font-size:15px;font-weight:800;margin-bottom:6px">「最強の名刺」として機能する</h4>
-          <p style="font-size:13px;color:var(--muted);line-height:1.7">出版は講演依頼・メディア露出・投資家説得のすべてに効く。教育コンテンツ全体の信頼性が書籍一冊で底上げされる。</p>
-        </div>
-        <div style="background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow-sm)">
-          <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--c2);margin-bottom:8px">Impact — 期待される効果</p>
-          <h4 style="font-size:15px;font-weight:800;margin-bottom:6px">権威性 × 集客の二重効果</h4>
-          <p style="font-size:13px;color:var(--muted);line-height:1.7">書籍読者がSNSフォロワーに、フォロワーが診断利用者に、診断利用者がBlueTeeth® Programの体験者になる導線が完成する。</p>
-        </div>
-        <div style="background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow-sm)">
-          <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--c3);margin-bottom:8px">Timeline — スケジュール</p>
-          <h4 style="font-size:15px;font-weight:800;margin-bottom:6px">Phase 2（6ヶ月〜1.5年）での出版を目標</h4>
-          <p style="font-size:13px;color:var(--muted);line-height:1.7">Phase 1で入口コンテンツと教育を固め、Phase 2で書籍出版によりオーソリティを確立。</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ⑪ ROADMAP -->
-<section id="roadmap" class="sec alt">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--c3)">⑪ Roadmap</p>
-    <h2 class="sec-title">3フェーズロードマップ</h2>
-    <p class="sec-lead">今すぐできることから3年後の文化創造まで。段階的に拡大するシナリオ。</p>
-    <div class="road-grid">
-      <div class="road-card" style="border-top:4px solid var(--c3)">
-        <p class="road-phase" style="color:var(--c3)">Phase 1 — 今すぐ〜6ヶ月</p>
-        <h3>型を固め、入口を作る</h3>
-        <p>コンテンツ体系化＋歯の未来年齢診断で安定した集客フローを確立する。</p>
-        <ul class="road-list">
-          <li>歯の未来年齢診断ページ公開</li>
-          <li>モンテ式® 5STEP 体系化・販売開始</li>
-          <li>職人ラボ 正式ローンチ</li>
-          <li>SNS → 診断 → Program の導線1本化</li>
-        </ul>
-      </div>
-      <div class="road-card" style="border-top:4px solid #d97706">
-        <p class="road-phase" style="color:#b45309">Phase 2 — 6ヶ月〜1.5年</p>
-        <h3>コミュニティ化・スケール</h3>
-        <p>単発→継続→コミュニティへ。顧客LTVを最大化し収益を安定させる。</p>
-        <ul class="road-list">
-          <li>BlueTeeth Academy ブランドに統一</li>
-          <li>会員コミュニティ設計（月1ライブ）</li>
-          <li>書籍出版でオーソリティ確立</li>
-          <li>卒業生が講師になるエコシステム</li>
-        </ul>
-      </div>
-      <div class="road-card" style="border-top:4px solid var(--c4)">
-        <p class="road-phase" style="color:var(--c4)">Phase 3 — 1.5〜3年</p>
-        <h3>文化創造・業界変革</h3>
-        <p>「BlueTeeth Academy」を歯科業界の新スタンダードにする。</p>
-        <ul class="road-list">
-          <li>BlueTeeth認定制度の確立</li>
-          <li>業界講演・メディア出演で権威化</li>
-          <li>海外展開・英語コンテンツ</li>
-          <li>ライセンスモデルの構築</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ⑫ IMPROVEMENT PROPOSALS -->
-<section class="sec">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--c5)">⑫ Suggestions</p>
-    <h2 class="sec-title">気づいた改善提案 6点 <span style="font-size:14px;font-weight:700;color:#059669;background:rgba(5,150,105,0.1);padding:4px 12px;border-radius:999px;vertical-align:middle;margin-left:8px">✓ 反映済み</span></h2>
-    <p class="sec-lead">ブランドとして成功する構造にするための改善案。名称整理と優先度の観点から。以下の6点はサイト全体に反映済み。</p>
-    <div class="prop-grid">
-      <div class="prop-item" style="border-left:4px solid var(--c5)">
-        <p class="prop-num" style="color:var(--c5)">提案 01 — 入口の最優先化</p>
-        <h4>「歯の未来年齢診断」を最初に公開する</h4>
-        <p>SNS→診断→BlueTeeth Programの導線が完成すると集客が自動化される。他のコンテンツより先に、この入口だけを完成させることが最も効果的。</p>
-      </div>
-      <div class="prop-item" style="border-left:4px solid var(--c4)">
-        <p class="prop-num" style="color:var(--c4)">提案 02 — 思想ページの独立</p>
-        <h4>/philosophy ページを最初期に作る</h4>
-        <p>「100歳からの逆算矯正®」の思想を丁寧に語るページが、プロデューサー・投資家・医療者への最強の説得ページになる。ここがブランドの差別化の核。</p>
-      </div>
-      <div class="prop-item" style="border-left:4px solid var(--c3)">
-        <p class="prop-num" style="color:var(--c3)">提案 03 — 教育ブランドの一本化</p>
-        <h4>全教育を「BlueTeeth Academy」に統一する</h4>
-        <p>モンテ式®・Microscope Academy・職人ラボは現在バラバラに見える。「BlueTeeth Academyのコンテンツ」として統一することでブランドの厚みが増す。</p>
-      </div>
-      <div class="prop-item" style="border-left:4px solid var(--c1)">
-        <p class="prop-num" style="color:var(--c1)">提案 04 — 導線のCTAを統一する</p>
-        <h4>全ページのゴールを「体験する」に集約</h4>
-        <p>現在コンテンツが多岐にわたるため、読んだ人が何をすべきか迷う可能性がある。すべてのページの最終CTAを「BlueTeeth® Programを体験する」に統一することで転換率が上がる。</p>
-      </div>
-      <div class="prop-item" style="border-left:4px solid var(--c2)">
-        <p class="prop-num" style="color:var(--c2)">提案 05 — 書籍を最優先プロジェクトに</p>
-        <h4>「100歳からの逆算矯正」の書籍化</h4>
-        <p>書籍は最強の名刺かつ集客装置。出版することで講演依頼・メディア露出・権威性が一気に上がり、すべての教育コンテンツの信頼性が底上げされる。</p>
-      </div>
-      <div class="prop-item" style="border-left:4px solid var(--c4)">
-        <p class="prop-num" style="color:var(--c4)">提案 06 — 「社会運動」のポジションを全面に出す</p>
-        <h4>単なるサービス販売ではないことを強調する</h4>
-        <p>「歯の価値文化をつくる社会運動型ブランド」というポジションは非常に強い差別化軸。この言葉をサイト・資料の最初の一文に入れるだけで、ブランドの受け取られ方が大きく変わる。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ⑬ PRODUCER SUMMARY -->
-<section id="summary" class="sec alt">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--brand)">⑬ Producer Summary</p>
-    <h2 class="sec-title" style="margin-bottom:36px">講座ビジネスプロデューサー向け要約</h2>
-    <div class="summary-box">
-      <h2>一目で理解できる要点</h2>
-      <div class="summary-row">
-        <div class="summary-item"><h4>このブランドは何か</h4><p>矯正専門医25年の実臨床と3つの商標登録を持つ「歯の価値文化をつくる社会運動型ブランド」。単なる歯科サービスではなく、思想から教育まで一気通貫した独自生態系。</p></div>
-        <div class="summary-item"><h4>なぜ今プロデュースすべきか</h4><p>ブランドの核（思想・実績・商標）はすでに揃っている。不足しているのは「構造化」と「導線設計」だけ。プロデュースが入ることで一気に爆発できるフェーズにある。</p></div>
-        <div class="summary-item"><h4>収益の構造はどうなるか</h4><p>患者向け（高単価）・教育講座（スケーラブル）・サブスク（月額積み上げ）・IP（書籍/講演）の4軸。単発から継続、高単価から広域展開まで幅広い収益設計が可能。</p></div>
-        <div class="summary-item"><h4>最初に何をすべきか</h4><p>①歯の未来年齢診断ページの公開（入口確立）②モンテ式® 5STEPの体系化（教育商品確立）③SNS→診断→Programの導線完成（集客自動化）。この3点を先に固める。</p></div>
-        <div class="summary-item"><h4>競合との違いは何か</h4><p>「リアルな実臨床を見せられる講師」＋「思想ブランド（商標登録済み）」＋「患者体験から教育まで一気通貫の生態系」は組み合わせとして国内に競合が存在しない。</p></div>
-        <div class="summary-item"><h4>3年後のビジョン</h4><p>「BlueTeeth Academy」が歯科業界の新スタンダードとなり、100歳まで歯を守る文化が社会に浸透している状態。講座・書籍・認定資格・海外展開まで含む包括的な教育ブランドへ。</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ⑭ MERCH & PRODUCTS -->
-<section id="merch" class="sec">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--c2)">⑭ Merch &amp; Products</p>
-    <h2 class="sec-title">思想を、手に取る。</h2>
-    <p class="sec-lead">BlueTeeth®は物を売らない。「100歳まで歯を守る人の哲学」を、プロダクトという形で届ける。りんかの紫に勝てるのは、本物の思想から生まれた本物の青だけ。</p>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:40px">
-
-      <div style="background:linear-gradient(135deg,rgba(0,64,208,0.06),rgba(0,145,178,0.04));border:1px solid rgba(8,145,178,0.2);border-radius:24px;padding:28px 24px">
-        <div style="font-size:36px;margin-bottom:12px">🔵</div>
-        <p style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--c2);margin-bottom:6px">Core Product</p>
-        <h3 style="font-size:17px;font-weight:800;margin-bottom:8px">BlueTeeth Home Staining Kit</h3>
-        <p style="font-size:13px;color:var(--muted);line-height:1.7">青色染め出しを家で体験するキット。「自分の歯磨きの真実を見てください」。SNS映えと教育が一体化した、最強の入口プロダクト。</p>
-        <div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap">
-          <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(8,145,178,0.12);color:var(--c2)">SNS拡散型</span>
-          <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(8,145,178,0.12);color:var(--c2)">入口→Program誘導</span>
-        </div>
-      </div>
-
-      <div style="background:linear-gradient(135deg,rgba(5,150,105,0.06),rgba(5,150,105,0.02));border:1px solid rgba(5,150,105,0.2);border-radius:24px;padding:28px 24px">
-        <div style="font-size:36px;margin-bottom:12px">🪥</div>
-        <p style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--c3);margin-bottom:6px">Collaboration</p>
-        <h3 style="font-size:17px;font-weight:800;margin-bottom:8px">フロアフロス コラボ</h3>
-        <p style="font-size:13px;color:var(--muted);line-height:1.7">オーラルケアブランドとの共同開発。「矯正専門医が25年間患者に勧め続けたフロス」という文脈で売る。製品ではなく、推薦の思想を売る。</p>
-        <div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap">
-          <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(5,150,105,0.12);color:var(--c3)">コラボ開発</span>
-          <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(5,150,105,0.12);color:var(--c3)">権威性訴求</span>
-        </div>
-      </div>
-
-      <div style="background:linear-gradient(135deg,rgba(124,58,237,0.06),rgba(124,58,237,0.02));border:1px solid rgba(124,58,237,0.2);border-radius:24px;padding:28px 24px">
-        <div style="font-size:36px;margin-bottom:12px">📦</div>
-        <p style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--c4);margin-bottom:6px">Subscription</p>
-        <h3 style="font-size:17px;font-weight:800;margin-bottom:8px">BlueTeeth Ritual Box</h3>
-        <p style="font-size:13px;color:var(--muted);line-height:1.7">月額サブスクのオーラルケアボックス。「100歳まで歯を守る人の毎朝の儀式」をキュレーション。成分・理由・思想を全部語る設計。</p>
-        <div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap">
-          <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(124,58,237,0.12);color:var(--c4)">月額継続収益</span>
-          <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(124,58,237,0.12);color:var(--c4)">思想ブランディング</span>
-        </div>
-      </div>
-
-      <div style="background:linear-gradient(135deg,rgba(219,39,119,0.06),rgba(219,39,119,0.02));border:1px solid rgba(219,39,119,0.2);border-radius:24px;padding:28px 24px">
-        <div style="font-size:36px;margin-bottom:12px">🦷</div>
-        <p style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--c5);margin-bottom:6px">Original</p>
-        <h3 style="font-size:17px;font-weight:800;margin-bottom:8px">BlueTeeth オリジナル歯磨き粉</h3>
-        <p style="font-size:13px;color:var(--muted);line-height:1.7">りんかの紫に対する「本物の答え」。成分全公開・思想全語り・歯科医師監修の正直な歯磨き粉。映えより本質で勝負する。</p>
-        <div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap">
-          <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(219,39,119,0.12);color:var(--c5)">差別化</span>
-          <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(219,39,119,0.12);color:var(--c5)">歯科医師支持</span>
-        </div>
-      </div>
-
-    </div>
-
-    <div style="text-align:center;padding:32px;background:linear-gradient(135deg,rgba(8,145,178,0.08),rgba(0,100,208,0.04));border-radius:24px;border:1px solid rgba(8,145,178,0.15)">
-      <p style="font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--c2);margin-bottom:10px">詳細ページ</p>
-      <h3 style="font-size:22px;font-weight:800;margin-bottom:10px">物販・プロダクト戦略 LP</h3>
-      <p style="font-size:14px;color:var(--muted);max-width:480px;margin:0 auto 20px;line-height:1.7">構想・設計・他業界からの原理原則・「歯に興味ない人」への言語化まで、詳しくはこちら。</p>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-        <a href="merch.html" style="display:inline-flex;align-items:center;gap:8px;padding:13px 32px;border-radius:999px;background:var(--c2);color:#fff;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 6px 24px rgba(8,145,178,0.35);transition:transform .2s" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform=''">物販戦略ページ →</a>
-        <a href="sample-lp.html" style="display:inline-flex;align-items:center;gap:8px;padding:13px 32px;border-radius:999px;background:transparent;color:var(--c2);font-size:15px;font-weight:700;text-decoration:none;border:1.5px solid rgba(8,145,178,0.4);transition:transform .2s" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform=''">C向けサイト サンプルを見る →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LINKS -->
-<section id="links" class="sec alt">
-  <div class="container">
-    <p class="eyebrow" style="color:var(--c5)">🔗 Site Links</p>
-    <h2 class="sec-title">サービス・コンテンツ一覧</h2>
-    <p class="sec-lead">BlueTeeth® Project および関連するホワイトニングサービスへのリンク集。</p>
-
-    <p style="font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">— 一般向けサイト —</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:40px">
-
-      <a href="https://blueteeth.netlify.app/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--c1);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--text);transition:transform .18s,box-shadow .18s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 30px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-        <div style="width:48px;height:48px;border-radius:12px;background:rgba(0,100,208,0.1);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🦷</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-size:11px;font-weight:700;color:var(--c1);letter-spacing:0.08em;margin-bottom:3px">BLUETEETH® PROGRAM</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:4px">BlueTeeth® 一般向けサイト</div>
-          <div style="font-size:12px;color:var(--muted)">患者・一般向けBlueTeethプログラム</div>
-        </div>
-        <div style="font-size:18px;opacity:0.3">›</div>
-      </a>
-
-      <a href="shindan.html" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--c5);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--text);transition:transform .18s,box-shadow .18s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 30px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-        <div style="width:48px;height:48px;border-radius:12px;background:rgba(219,39,119,0.1);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🔍</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-size:11px;font-weight:700;color:var(--c5);letter-spacing:0.08em;margin-bottom:3px">DIAGNOSIS</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:4px">歯の未来年齢診断</div>
-          <div style="font-size:12px;color:var(--muted)">13問で歯の現状・リスクを診断</div>
-        </div>
-        <div style="font-size:18px;opacity:0.3">›</div>
-      </a>
-
-      <a href="https://monte-whitening.netlify.app" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;background:var(--white);border:1px solid var(--line);border-left:4px solid #c9a84c;border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--text);transition:transform .18s,box-shadow .18s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 30px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-        <div style="width:48px;height:48px;border-radius:12px;background:#f9f3e3;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">✨</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-size:11px;font-weight:700;color:#b8860b;letter-spacing:0.08em;margin-bottom:3px">WHITENING LP</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:4px">ホワイトニング LP</div>
-          <div style="font-size:12px;color:var(--muted)">患者向けホワイトニング訴求ページ</div>
-        </div>
-        <div style="font-size:18px;opacity:0.3">›</div>
-      </a>
-
-    </div>
-
-    <p style="font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">— 医療従事者向けサイト —</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:40px">
-
-      <a href="https://ortho-real-view.netlify.app" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--c2);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--text);transition:transform .18s,box-shadow .18s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 30px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-        <div style="width:48px;height:48px;border-radius:12px;background:rgba(8,145,178,0.1);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🎬</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-size:11px;font-weight:700;color:var(--c2);letter-spacing:0.08em;margin-bottom:3px">ORTHO REAL VIEW</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:4px">矯正リアルビュー LP</div>
-          <div style="font-size:12px;color:var(--muted)">歯科医師向け矯正動画サブスク</div>
-        </div>
-        <div style="font-size:18px;opacity:0.3">›</div>
-      </a>
-
-      <a href="https://blueteeth-project-map.netlify.app" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--c4);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--text);transition:transform .18s,box-shadow .18s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 30px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-        <div style="width:48px;height:48px;border-radius:12px;background:rgba(124,58,237,0.1);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🗺</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-size:11px;font-weight:700;color:var(--c4);letter-spacing:0.08em;margin-bottom:3px">BRAND MAP</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:4px">BlueTeeth® ブランドマップ</div>
-          <div style="font-size:12px;color:var(--muted)">ブランド構造・収益モデル全体図（本ページ）</div>
-        </div>
-        <div style="font-size:18px;opacity:0.3">›</div>
-      </a>
-
-    </div>
-
-    <p style="font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">— 参考・連携サービス —</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px">
-
-      <a href="https://poririn-whitening.jp/" target="_blank" rel="noopener" style="display:block;background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--text);transition:transform .18s,box-shadow .18s" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 14px 36px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-        <div style="height:6px;background:linear-gradient(90deg,#0071e3,#38bdf8)"></div>
-        <div style="padding:20px 22px">
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-            <div style="width:50px;height:50px;border-radius:13px;background:#e8f1fb;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">💎</div>
-            <div>
-              <div style="font-size:11px;font-weight:700;color:#0071e3;letter-spacing:0.08em;margin-bottom:3px">POLYPHOSPHATE</div>
-              <div style="font-size:16px;font-weight:700">ポリリン酸ホワイトニング</div>
-            </div>
-          </div>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px">食品添加物レベルの安全なポリリン酸を使用。痛みが少なく、施術後の食事制限なし。国際特許取得のハイブリッドシステム。</p>
-          <div style="display:flex;flex-wrap:wrap;gap:6px">
-            <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:#e8f1fb;color:#0071e3">痛み少ない</span>
-            <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:#e8f1fb;color:#0071e3">食事制限なし</span>
-            <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:#e8f1fb;color:#0071e3">歯質強化</span>
-          </div>
-        </div>
-        <div style="padding:10px 22px 12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:12px;color:var(--muted);font-family:monospace">poririn-whitening.jp</span>
-          <span style="font-size:12px;font-weight:700;color:#0071e3">公式サイト →</span>
-        </div>
-      </a>
-
-      <a href="https://beaute8.com/white/" target="_blank" rel="noopener" style="display:block;background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--text);transition:transform .18s,box-shadow .18s" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 14px 36px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-        <div style="height:6px;background:linear-gradient(90deg,#db2777,#f472b6)"></div>
-        <div style="padding:20px 22px">
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-            <div style="width:50px;height:50px;border-radius:13px;background:#fdf2f8;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🌸</div>
-            <div>
-              <div style="font-size:11px;font-weight:700;color:#db2777;letter-spacing:0.08em;margin-bottom:3px">BEAUTÉ STYLE</div>
-              <div style="font-size:16px;font-weight:700">ボーテ式ホワイトニング</div>
-            </div>
-          </div>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px">国家資格者が60時間以上の研修後に施術。アパタイト配合ペーストでコーティング、施術直後からコーヒーもOK。</p>
-          <div style="display:flex;flex-wrap:wrap;gap:6px">
-            <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:#fdf2f8;color:#db2777">歯科衛生士施術</span>
-            <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:#fdf2f8;color:#db2777">アパタイト配合</span>
-            <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:#fdf2f8;color:#db2777">施術後飲食OK</span>
-          </div>
-        </div>
-        <div style="padding:10px 22px 12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:12px;color:var(--muted);font-family:monospace">beaute8.com</span>
-          <span style="font-size:12px;font-weight:700;color:#db2777">公式サイト →</span>
-        </div>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div style="text-align:center;padding:48px 24px;background:linear-gradient(135deg,#0a1f5c,#1a3a8a 60%,#0a2a70)">
-    <p style="font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:12px">歯の価値文化をつくる社会運動型ブランド</p>
-    <h2 style="font-size:clamp(22px,3.5vw,32px);font-weight:800;color:#fff;letter-spacing:-0.03em;margin-bottom:10px">BlueTeeth® Programを体験する</h2>
-    <p style="font-size:15px;color:rgba(255,255,255,0.6);max-width:480px;margin:0 auto 24px;line-height:1.7">マイクロスコープと青色染色で、あなたの歯の現状を可視化。100歳まで歯を守る第一歩を踏み出しましょう。</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="https://blueteeth.netlify.app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:999px;background:#fff;color:var(--brand);font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,0.2);transition:transform .2s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform=''">BlueTeeth® Programを体験する →</a>
-      <a href="shindan.html" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:999px;background:transparent;color:#fff;font-size:15px;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,0.3);transition:background .2s" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🔍 まず歯の未来年齢を診断する</a>
-    </div>
-  </div>
-  <p style="padding:24px 0;text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:var(--white)">BlueTeeth® Project — Brand Structure Document 2026 ｜ Confidential ｜ 無断転載禁止</p>
-</footer>
-
-<script>
-// ── MINDMAP ── (balanced pentagon, 5 nodes)
-const svg = document.getElementById('mm-svg');
-const NS = 'http://www.w3.org/2000/svg';
-const W=1060, H=680, cx=530, cy=340;
-
-function rad(d){return d*Math.PI/180}
-function pt(r,a){return{x:cx+r*Math.cos(rad(a)),y:cy+r*Math.sin(rad(a))}}
-function el(t,a,txt){
-  const e=document.createElementNS(NS,t);
-  for(const[k,v] of Object.entries(a))e.setAttribute(k,v);
-  if(txt!==undefined)e.textContent=txt;
-  return e;
-}
-
-const defs=el('defs',{});
-const g1=el('radialGradient',{id:'cg',cx:'40%',cy:'35%',r:'65%'});
-g1.appendChild(el('stop',{offset:'0%','stop-color':'#1a4aad'}));
-g1.appendChild(el('stop',{offset:'100%','stop-color':'#081840'}));
-defs.appendChild(g1);
-const f1=el('filter',{id:'fs',x:'-25%',y:'-25%',width:'150%',height:'150%'});
-f1.appendChild(el('feDropShadow',{dx:'0',dy:'3',stdDeviation:'5','flood-color':'rgba(0,0,0,0.14)'}));
-defs.appendChild(f1);
-svg.appendChild(defs);
-
-svg.appendChild(el('rect',{x:0,y:0,width:W,height:H,fill:'#f7f9ff'}));
-[150,260,385].forEach(r=>svg.appendChild(el('circle',{cx,cy,r,fill:'none',stroke:'rgba(0,60,200,0.04)','stroke-width':'1','stroke-dasharray':'5 5'})));
-
-// 5 main nodes, pentagon layout (72° intervals), starting at -90°
-const nodes=[
-  {label:'💡 思想発信',    color:'#7c3aed', angle:-90,
-   subs:['100歳からの逆算矯正®','SNS・書籍・講演','文化をつくる発信']},
-  {label:'📱 入口コンテンツ', color:'#db2777', angle:-18,
-   subs:['歯の未来年齢診断','BlueTeeth動画','歯の価値ストーリー']},
-  {label:'👤 患者向け',    color:'#0064d0', angle:54,
-   subs:['BlueTeeth® Program','WhiteTeeth Program','リスク可視化体験']},
-  {label:'📚 Academy',     color:'#059669', angle:126,
-   subs:['モンテ式® 5STEP','Microscope Academy','矯正職人ラボ']},
-  {label:'🏥 医療',         color:'#0891b2', angle:198,
-   subs:['モンテ矯正歯科クリニック','矯正・咬合・メンテ','マイクロスコープ診断']},
-];
-
-nodes.forEach(n=>{
-  const m=pt(235,n.angle);
-  // Connector line
-  svg.appendChild(el('line',{x1:cx,y1:cy,x2:m.x,y2:m.y,stroke:n.color,'stroke-width':'2.2','stroke-opacity':'0.38'}));
-
-  // Sub-nodes: fan out at ±26° from main angle, at r=370
-  n.subs.forEach((s,i)=>{
-    const sa=n.angle+(i-1)*26;
-    const sp=pt(372,sa);
-    svg.appendChild(el('line',{x1:m.x,y1:m.y,x2:sp.x,y2:sp.y,stroke:n.color,'stroke-width':'1.4','stroke-opacity':'0.22','stroke-dasharray':'3 3'}));
-
-    // Sub node pill
-    const tw=Math.max(s.length*7.2+20,80);
-    const clippedW=Math.min(tw,138);
-    svg.appendChild(el('rect',{x:sp.x-clippedW/2,y:sp.y-12,width:clippedW,height:24,rx:12,fill:'#fff',stroke:n.color,'stroke-width':'1','stroke-opacity':'0.3',filter:'url(#fs)'}));
-    const txt=el('text',{x:sp.x,y:sp.y+4.5,'text-anchor':'middle','font-size':'10.5','font-family':'-apple-system,Hiragino Sans,sans-serif','font-weight':'600',fill:n.color});
-    txt.textContent=s.length>13?s.slice(0,12)+'…':s;
-    svg.appendChild(txt);
-  });
-
-  // Main node circle
-  const g=el('g',{cursor:'default'});
-  g.appendChild(el('circle',{cx:m.x,cy:m.y,r:42,fill:n.color,filter:'url(#fs)'}));
-  g.appendChild(el('circle',{cx:m.x,cy:m.y-13,r:40,fill:'rgba(255,255,255,0.09)'}));
-  // Emoji
-  g.appendChild(el('text',{x:m.x,y:m.y-2,'text-anchor':'middle','font-size':'19','font-family':'Apple Color Emoji,Segoe UI Emoji,sans-serif'},n.label.split(' ')[0]));
-  // Label
-  const words=n.label.split(' ').slice(1).join('');
-  g.appendChild(el('text',{x:m.x,y:m.y+14,'text-anchor':'middle','font-size':'11','font-family':'-apple-system,Hiragino Sans,sans-serif','font-weight':'700',fill:'#fff'},words));
-  svg.appendChild(g);
-});
-
-// Center node
-const cg=el('g',{});
-cg.appendChild(el('circle',{cx,cy,r:76,fill:'url(#cg)',filter:'url(#fs)'}));
-[
-  {t:'BlueTeeth®',y:-14,fs:'15',fw:'800',fc:'#fff'},
-  {t:'Project',y:4,fs:'15',fw:'800',fc:'#fff'},
-  {t:'歯の未来を、見える化する。',y:22,fs:'9.5',fw:'500',fc:'rgba(255,255,255,0.55)'},
-].forEach(l=>{
-  cg.appendChild(el('text',{x:cx,y:cy+l.y,'text-anchor':'middle','font-size':l.fs,'font-family':'-apple-system,Hiragino Sans,sans-serif','font-weight':l.fw,fill:l.fc},l.t));
-});
-svg.appendChild(cg);
-
-// Legend
-const foot=document.getElementById('mm-foot');
-nodes.forEach(n=>{
-  const d=document.createElement('div');
-  d.className='mm-leg';
-  d.innerHTML=`<span class="mm-dot" style="background:${n.color}"></span>${n.label}`;
-  foot.appendChild(d);
-});
-
-// ── NAV ACTIVE ──
-const links=document.querySelectorAll('.snav-link');
-const secs=document.querySelectorAll('section[id]');
-window.addEventListener('scroll',()=>{
-  let cur='';
-  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-100)cur=s.id;});
-  links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+cur));
-},{passive:true});
-</script>
 </body>
 </html>
